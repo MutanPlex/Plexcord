@@ -202,8 +202,9 @@ export default definePlugin({
     ],
 
     async start() {
-        if (this.shouldReplace)
+        if (this.shouldReplace) {
             cachedCategories = await this.provider.getCategories() ?? cachedCategories;
+        }
     },
 
     get shouldReplace() {

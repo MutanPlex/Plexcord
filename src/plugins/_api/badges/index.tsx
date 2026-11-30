@@ -123,6 +123,7 @@ async function loadAllBadges(noCache = false) {
         ...donor,
         ...plexcord,
     };
+    DirectoryBadges = {};
 }
 
 let intervalId: any;

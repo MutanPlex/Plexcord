@@ -85,7 +85,7 @@ function LanguageSelector() {
 }
 
 function Switches() {
-    const settingsState = useSettings(["useQuickCss", "enableReactDevtools", "mainWindowFrameless", "frameless", "nativeTitleBar", "noRoundCorners", "transparent", "winCtrlQ", "disableMinSize"]);
+    const settingsState = useSettings(["useQuickCss", "disableBackgroundOptimization", "enableReactDevtools", "mainWindowFrameless", "frameless", "nativeTitleBar", "noRoundCorners", "transparent", "winCtrlQ", "disableMinSize"]);
     const { disableAnalytics } = NoTrack.settings.use(["disableAnalytics"]);
 
     const Switches = [
@@ -105,10 +105,10 @@ function Switches() {
             description: t(plugin.noTrack.option.disableAnalytics.description),
             restartRequired: NoTrack.settings.def.disableAnalytics.restartNeeded,
         },
-        !IS_WEB && {
-            key: "enableBackgroundRendering",
-            title: t(settings.switches.enableBackgroundRendering.label),
-            description: t(settings.switches.enableBackgroundRendering.description),
+        IS_DISCORD_DESKTOP && {
+            key: "disableBackgroundOptimization",
+            title: t(settings.switches.disableBackgroundOptimization.label),
+            description: t(settings.switches.disableBackgroundOptimization.description),
             restartRequired: true
         },
         (!IS_WEB && !IS_DISCORD_DESKTOP || !IS_WINDOWS) && {

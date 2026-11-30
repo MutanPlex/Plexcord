@@ -8,7 +8,7 @@
 import { plugin, t } from "@api/i18n";
 import { showNotification } from "@api/Notifications";
 import { settings } from "@plugins/musicControls/settings";
-import { getLyrics, lyricFetchers, providers, updateLyrics } from "@plugins/musicControls/spotify/lyrics/api";
+import { getLyrics, lyricFetchers, updateLyrics } from "@plugins/musicControls/spotify/lyrics/api";
 import { SpotifyStore, type Track } from "@plugins/musicControls/spotify/SpotifyStore";
 import { proxyLazyWebpack } from "@webpack";
 import { Flux, FluxDispatcher } from "@webpack/common";
@@ -76,8 +76,7 @@ export const SpotifyLrcStore = proxyLazyWebpack(() => {
             }
 
             if (provider === Provider.Translated || provider === Provider.Romanized) {
-                const originalLyrics = currentInfo?.lyricsVersions[settings.store.lyricsProvider] ||
-                    providers.map(p => currentInfo?.lyricsVersions[p]).find(Boolean);
+                const originalLyrics = currentInfo?.lyricsVersions[Provider.Lyrica];
 
                 if (!originalLyrics || !currentInfo) {
                     showNotif(t(plugin.musicControls.alert.noLyrics), `${t(plugin.musicControls.alert.noLyricsTo, { translated: provider === Provider.Translated ? t(plugin.musicControls.alert.translate) : t(plugin.musicControls.alert.romanize) })}`);
@@ -89,7 +88,7 @@ export const SpotifyLrcStore = proxyLazyWebpack(() => {
                 if (provider === Provider.Romanized && !/[^\u0000-\u007F]/.test(lyricsCheckText)) {
                     lyricsInfo = {
                         ...currentInfo,
-                        useLyric: settings.store.lyricsProvider,
+                        useLyric: Provider.Lyrica,
                         lyricsVersions: {
                             ...currentInfo.lyricsVersions,
                         },

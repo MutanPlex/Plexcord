@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "Deaktiver minimum vinduesstørrelse",
                 description: "Gør det muligt at ændre vinduets størrelse til enhver størrelse, selv mindre end Discords minimumsstørrelse"
             },
-            enableBackgroundRendering: {
-                label: "Aktivér baggrundsrendering",
-                description: "Holder appvinduet opdateret, selv når det ikke er helt i fokus"
+            disableBackgroundOptimization: {
+                label: "Deaktiver baggrundsoptimering",
+                description: "Holder appvinduet opdateret, selv når det ikke er helt i fokus. Løser at Discord aflæses / mister forbindelsen"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "Patch-hjælper",
-        description: "Et udviklerværktøj til at hjælpe dig med at oprette patches til Plexcord-plugins.",
         fullPatch: {
             label: "Fuld Patch",
-            description: "Indsæt din fulde JSON-patch her for at udfylde felterne"
+            description: "Indsæt et komplet patch her. Erstatnings-arrays redigeres i dette felt."
         },
         find: "Find",
         match: "Match",
         replacement: "Erstatning",
-        preview: "Forhåndsvisning",
-        generatedCode: "Genereret kode",
         group: "Gruppe",
-        diff: "Forskel",
         module: "Modul",
         compile: "Kompiler",
         compiled: "Kompilering lykkedes",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "Intet match fundet. Er dette modul måske lazy loaded?",
             multipleMatch: "Flere matches fundet. Brug venligst et mere specifikt søgemønster.",
-            noFind: "'Find'-feltet mangler.",
-            noReplacement: "'Erstatning'-feltet mangler.",
-            invalidReplacement: "'Erstatning'-feltet er ugyldigt",
-            replacementMatch: "'replacement.match'-feltet mangler",
-            replacementReplace: "'replacement.replace'-feltet mangler",
-            replacementMustFunction: "'Erstatning' skal være en funktion"
+            replacementMustFunction: "'Erstatning' skal være en funktion",
+            invalidFind: "Forventede en streng eller RegExp i 'find'",
+            noReplacements: "Ingen erstatninger at teste",
+            replacementInvalidMatch: "Erstatning {{index}} skal have en streng eller RegExp som match",
+            replacementInvalidReplace: "Erstatning {{index}} skal have en streng eller funktion som erstatning",
+            noEffect: "Havde ingen effekt"
         },
         cheatSheet: {
-            title: "Huskeark",
+            title: "Erstatningssyntaks",
             identifiers: "Speciel regex-escape-sekvens, der matcher identifikatorer (varnavne, klassenavne osv.)",
             dollar: "Indsæt et $",
             entireMatch: "Indsæt hele matchet",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "Behandl erstatning som funktion",
             description: "'Erstatning' vil blive evalueret som en funktion, hvis dette er aktiveret"
-        }
+        },
+        compileAll: "Kompilér alle erstatninger",
+        replacementIndex: "Erstatning {{index}}",
+        replacementPreview: "Forhåndsvisning af erstatning",
+        diffTruncated: "Diff-forhåndsvisning afkortet.",
+        code: "Kode"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "Genstart nu",
                 cancel: "Senere!"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "Lader @time tage varigheder som 24m eller 2 hours og tider med tidszone som UTC 02:45, 0300 GMT+2 eller Europe/Berlin 15:00."
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,9 +3628,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "Tilføj en fuldt tilpasselig Rich Presence (spilstatus) til din Discord-profil",
             goTo: "Gå til {{portal}} for at oprette en applikation og få applikations-ID'et.",
-            upload: "Upload billeder i Rich Presence-fanen for at få billednøglerne.",
-            image: "Hvis du vil bruge et billedlink, skal du downloade dit billede og uploade det igen til {{imgur}} og få linket ved at højreklikke på billedet og vælge 'Kopier billedadresse'.",
-            button: "Du kan ikke se dine egne knapper på din profil, men alle andre kan se dem fint.",
+            button: "Du kan ikke se dine egne knapper på din profil, men alle andre kan sagtens se dem.",
             font: "Visse mærkelige unicode-tegn ('skrifttyper' 𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘) kan få din rich presence til ikke at blive vist. Prøv at bruge normale bogstaver i stedet.",
             placeholder: "Indtast en værdi",
             select: "Vælg en mulighed",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "App-ID",
-                    description: "Applikations-ID (påkrævet)"
+                    label: "App-ID (valgfri)",
+                    description: "Applikations-ID (valgfri)"
                 },
                 appName: {
                     label: "App-navn",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Aktivér aktivitet"
                 }
             },
-            toast: {
-                savedPresetName: "Forudindstillingen {{name}} er gemt.",
-                loadedPresetName: "Forudindstillingen {{name}} er indlæst.",
-                deletedPresetSelectedpreset: "Forudindstillingen {{selectedPreset}} er slettet."
-            },
             text: {
-                presetName: "Navn på forudindstilling",
-                selectAPreset: "Vælg en forudindstilling",
                 streamLinkTwitchOr: "Stream-link (Twitch eller YouTube, kun hvis aktivitetstypen er Streaming)",
-                presets: "Forudindstillinger",
-                save: "Gem",
-                load: "Indlæs",
                 delete: "Slet",
-                noSavedPresetsYet: "Ingen gemte forudindstillinger endnu.",
                 showCustomRpc: "Vis brugerdefineret RPC",
                 customRpcDisabled: "Brugerdefineret RPC er slået fra",
                 theEnablePresenceSetting: "Indstillingen \"Aktivér aktivitet\" er slået fra, så din aktivitet bliver ikke vist. Hvis det var utilsigtet, så aktivér den nedenfor.",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Discords udviklerportal",
                 imgur: "Imgur",
                 enableActivitySharing: "Aktivér aktivitetsdeling"
+            },
+            profile: {
+                newProfile: "Ny profil",
+                deleteProfile: "Slet profil",
+                deleteConfirm: "Slet \"{{name}}\"?",
+                profile: "Profil",
+                selectProfile: "Vælg en profil",
+                unnamed: "Unavngiven profil",
+                addProfile: "Tilføj profil",
+                profileName: "Profilnavn",
+                rpcProfile: "RPC-profil"
+            },
+            help: {
+                images: "Billeder",
+                imageLinkIntro: "For at bruge et billedlink skal du først uploade det til Imgur:",
+                imageLinkStep1: "Gå til {{imgur}} og upload dit billede.",
+                imageLinkStep2: "Når det er uploadet, højreklik på billedet og klik på 'Kopiér billedadresse'.",
+                imageLinkStep3: "Brug det kopierede link som dit billedlink.",
+                assetsIntro: "For at bruge applikationsressourcer:",
+                assetsStep2: "Gå til fanen 'Rich Presence' og upload dine billeder.",
+                warning: "Advarsel"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "server"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "Visningsnavn",
+                avatar: "Avatar",
+                banner: "Banner",
+                profile: "Profil"
+            },
+            guild: {
+                hideNicknames: "Skjul server-kaldenavne",
+                preferNicknames: "Foretræk server-kaldenavne frem for tilsidesættelsen",
+                hideAvatars: "Skjul server-avatarer",
+                preferAvatars: "Foretræk server-avatarer frem for tilsidesættelsen",
+                hideBanners: "Skjul server-bannere",
+                preferBanners: "Foretræk server-bannere frem for tilsidesættelsen"
+            },
+            tag: {
+                default: "Standard",
+                app: "App",
+                official: "Officiel",
+                server: "Server",
+                originalPoster: "Oprindelig opslagsforfatter",
+                hide: "Skjul tag"
+            },
+            modal: {
+                resetColour: "Nulstil farve",
+                chooseImage: "Vælg billede",
+                resetImage: "Nulstil billede",
+                avatarImage: "Avatarbillede",
+                bannerImage: "Bannerbillede",
+                avatarPreview: "Avatar-forhåndsvisning",
+                bannerPreview: "Banner-forhåndsvisning",
+                avatarUrl: "Avatarbillede-URL",
+                bannerUrl: "Bannerbillede-URL",
+                avatarUrlPlaceholder: "Valgfri avatar-URL",
+                bannerUrlPlaceholder: "Valgfri banner-URL",
+                usernameColour: "Brugernavnsfarve",
+                overrideRoleColour: "Tilsidesæt serverrollefarver",
+                overrideRoleColourDescription: "Brug den brugerdefinerede brugernavnsfarve, selv når brugeren har en farvet rolle.",
+                defaultAvatarPreview: "Forhåndsvisning af standardavatar",
+                usingDefaultAvatar: "Bruger Discords standardavatar.",
+                useDefaultAvatar: "Brug Discords standardavatar",
+                useDefaultAvatarDescription: "Vis Discords standardavatar for denne bruger på alle servere og i alle DM'er.",
+                bannerColour: "Bannerfarve",
+                pronouns: "Pronominer",
+                pronounsPlaceholder: "Indtast pronominer",
+                messageTag: "Beskedtag",
+                title: "Rediger bruger {{username}}",
+                resetAll: "Nulstil alt",
+                save: "Gem"
+            },
+            error: {
+                urlScheme: "Billed-URL'er skal starte med http:// eller https://.",
+                imageType: "Vælg et PNG-, JPEG-, GIF-, WebP- eller AVIF-billede.",
+                imageSize: "Billeder skal være 10 MB eller mindre.",
+                imageDecode: "Den valgte fil kunne ikke afkodes som et billede.",
+                backupImageUrl: "Sikkerhedskopien indeholder en ugyldig billed-URL.",
+                backupFormat: "Sikkerhedskopien skal være et JSON-objekt, der knytter bruger-ID'er til billeder.",
+                backupUserId: "Sikkerhedskopien indeholder et ugyldigt bruger-ID.",
+                backupEntry: "Hver post i sikkerhedskopien skal indeholde en avatar eller et banner."
+            },
+            toast: {
+                saved: "Brugerændringer gemt."
+            },
+            backup: {
+                description: "Sikkerhedskopiér lokale avatarer og bannere. Import erstatter matchende billeder efter bruger-ID.",
+                import: "Importér billeder",
+                importedOne: "Importerede billeder for 1 bruger.",
+                imported: "Importerede billeder for {{count}} brugere.",
+                export: "Eksportér billeder"
+            },
+            cosmetics: {
+                decoration: "Avatardekoration",
+                profileEffect: "Profileffekt",
+                nameplate: "Navneskilt",
+                profileFrame: "Profilramme",
+                reset: "Nulstil",
+                error: {
+                    noLink: "Indsæt et delingslink fra Discord Shop eller indtast et SKU-ID.",
+                    shopItem: "Kunne ikke indlæse den butiksvare.",
+                    unsupported: "Den butiksvare har ingen understøttede kosmetiske effekter.",
+                    noUserId: "Indtast et Discord-bruger-ID.",
+                    noCosmetics: "Den bruger har ingen udstyrede kosmetiske effekter at kopiere.",
+                    profile: "Kunne ikke indlæse brugerens profil."
+                },
+                title: "Kosmetiske tilsidesættelser",
+                shopTitle: "Tilføj fra butikken",
+                shopLink: "Butikslink eller SKU-ID",
+                applyItem: "Anvend vare",
+                copyTitle: "Kopiér fra en bruger",
+                userId: "Bruger-ID",
+                copy: "Kopiér kosmetik"
+            },
+            context: {
+                editUser: "Rediger bruger"
+            },
+            name: "EditUsers",
+            description: "Tilpas, hvordan brugere vises i din Discord-klient."
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "Over afspilleren",
                     below: "Under afspilleren"
                 },
-                lyricsProvider: {
-                    label: "Sangtekst-udbyder",
-                    description: "Hvor sangtekster hentes fra",
-                    spotify: "Spotify (Musixmatch)",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "Basis-URL til Spotify Lyrics API",
-                    description: "Basis-URL for brugerdefineret instans (for eksempel: http://localhost:8080)."
-                },
                 translateTo: {
                     label: "Oversæt til",
                     description: "Oversæt sangtekster til dette sprog",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "Ingen",
                     translate: "Oversæt",
                     romanize: "Romaniser"
-                },
-                fallbackProvider: {
-                    label: "Fallback-udbyder",
-                    description: "Prøv andre kilder, hvis den primære fejler"
                 },
                 showFailedToasts: {
                     label: "Vis fejl-beskeder",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "Fuldfør nu",
                 complete: "Fuldfør ({{time}})",
                 resume: "Genoptag ({{time}})",
-                completed: "Fuldført"
+                completed: "Fuldført",
+                startingIn: "Starter om {{time}}",
+                waiting: "Venter ({{time}})"
             },
             reward: {
                 orbs: "{{status}} for {{orbQuantity}} Orbs.",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "Indikator for ikke-indløste:",
                     unclaimedIndicatorTooltip: "Pille viser Discords ulæst-markering ved siden af Quest-knappen.\n\nBadge viser antallet af relevante ikke-indløste Quest-belønninger.\n\nBegge viser pille og badge sammen.\n\nIngen skjuler indikatorerne.",
                     badgeColor: "Badgefarve:",
-                    relevancy: "Quest-relevans",
-                    includedRewardTypes: "Medtagne belønningstyper:",
-                    includedRewardTypesTooltip: "Tæl kun Quests med disse belønningstyper som ikke indløst, når knappens synlighed, badgetal og advarsler bestemmes.",
-                    includedQuestTypes: "Medtagne Quest-typer:",
-                    includedQuestTypesTooltip: "Tæl kun Quests med disse opgavetyper som ikke indløst, når knappens synlighed, badgetal og advarsler bestemmes.",
                     display: {
                         always: "Altid",
                         unclaimed: "Ikke indløst",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "Slå Quest-funktionaliteten helt fra:",
                     disableEverythingTooltip: "Dette slår alle plugin-forbedringer fra, skjuler Quest-siden og Quest-elementer i hele Discord og forhindrer Discord i at hente Quest-data. Butikken påvirkes ikke, da Orbs som sekundær valuta er for tæt knyttet til den.",
                     disableSpecific: "Slå bestemte funktioner fra:",
-                    disableSpecificTooltip: "Sponsoreret banner er et betalt Quest-banner øverst på Quest-siden.\n\nFlyttemeddelelser er indikatorer, f.eks. på Opdag-siden, om at Quests er flyttet til DM'er.\n\nVenneliste-promo er et kort i sektionen \"Aktiv nu\" på din venneliste, mens en bruger, du deler en server med, spiller et spil med en aktiv Quest.\n\nMedlemsliste-promo er et ikon ved medlemmer i en servers medlemsliste, mens de spiller et spil med en aktiv Quest.\n\nKontopanel-promo er en betalt Quest-promovering over dit kontopanel.\n\nKontopanel-fremskridt er det aktive eller fuldførte Quest-fremskridt over dit kontopanel.\n\nQuest- og Orbs-badges er badges på profiler for dem, der har fuldført mindst én Quest eller købt Orbs-badget.",
+                    disableSpecificTooltip: "Sponsoreret banner er et betalt Quest-banner øverst på Quests-siden.\n\nVenneliste-promo er et kort, der vises i sektionen \"Aktiv nu\" på din venneliste, mens en bruger, du deler en server med, spiller et spil med en aktiv Quest.\n\nMedlemsliste-promo er et ikon, der vises ved medlemmer på en servers medlemsliste, mens de spiller et spil med en aktiv Quest.\n\nKontopanel-promo er en betalt Quest-promovering, der vises over dit brugerkontopanel.\n\nKontopanel-fremskridt er det aktive eller fuldførte Quest-fremskridt, der vises over dit brugerkontopanel.\n\nQuest- & Orbs-badges er badges på brugerprofiler, når nogen har fuldført mindst én Quest eller købt Orbs-badget.",
                     disableOptions: {
                         sponsoredBanner: "Sponsoreret banner",
-                        relocationNotices: "Flyttemeddelelser",
                         friendsListPromo: "Venneliste-promo",
                         membersListPromo: "Medlemsliste-promo",
                         accountPanelPromo: "Kontopanel-promo",
@@ -8567,11 +8660,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                     resumeInterrupted: "Genoptag afbrudte automatiske fuldførelser efter genindlæsning eller genstart:",
                     resumeInterruptedTooltip: "Denne indstilling genoptager automatisk fuldførelser, der er afbrudt af genindlæsninger eller genstarter, inklusive at sætte Quests i kø igen, som stod i kø men endnu ikke var startet.",
                     autoProcess: "Behandl automatisk kompatible Quests til automatisk fuldførelse:",
-                    autoProcessTooltip: "Fuldfør kvalificerede, uindløste, ikke-ignorerede og ikke-udløbne Quests, der er omfattet af dine belønnings- og Quest-typefiltre, og som registreres, mens Discord kører. Kun understøttede opgavetyper, der er slået til nedenfor, medtages.\n\nTilmelder sig automatisk kompatible Quests, før de sættes i kø til automatisk fuldførelse. Venter på kendte rate-limit-pauser. Stopper ved ukendte fejl, rate limits uden ventetid eller gentagne tilmeldingsfejl.",
+                    autoProcessTooltip: "Fuldfør kvalificerede, synlige, ikke-indløste, ikke-ignorerede og ikke-udløbne Quests, der registreres, mens Discord kører. Kun understøttede belønnings- og opgavekombinationer, der er aktiveret nedenfor, medtages.\n\nTilmelder automatisk kompatible Quests, før de sættes i kø til automatisk fuldførelse. Venter på kendte rate-limit-nedkølinger. Stopper ved ukendte fejl, rate limits uden genforsøgsforsinkelse eller gentagne tilmeldingsfejl.",
                     autoEnroll: "Tilmeld automatisk kompatible Quests.",
-                    autoEnrollTooltip: "Tilmeld kvalificerede, uindløste, ikke-ignorerede og ikke-udløbne Quests, der er omfattet af dine belønnings- og Quest-typefiltre, og som registreres, mens Discord kører.\n\nTilmelder Quests uden at sætte dem i kø til automatisk fuldførelse. Venter på kendte rate-limit-pauser. Stopper ved ukendte fejl, rate limits uden ventetid eller gentagne tilmeldingsfejl.",
-                    autoCompleteTypes: "Fuldfør bestemte Quest-typer automatisk:",
-                    autoCompleteTypesTooltip: "\"Se video på mobil\"-Quests virker kun for mobile Quests, man kan tilmelde sig på computer. Er tilmelding begrænset til mobil, skal du først tilmelde dig på din mobil, før du vender tilbage til computeren og opdaterer dine Quests.\n\nAlle videorelaterede Quests sender normalt et stack trace med fremskridtsrapporterne. Discord ved altså præcis, hvilke funktioner der blev kaldt, og kan kontrollere, at deres egne funktioner startede fremskridtet. Questify sletter dette stack trace, men fraværet afslører lige så meget som tilstedeværelsen.\n\n\"Spil på computer\", \"Spil på PlayStation\", \"Spil på Xbox\", \"Spil aktivitet\" og \"Præstation i aktivitet\"-Quests er kun tilgængelige i officielle computerklienter på grund af en begrænsning fra Discord. Tredjepartsklienter som webudvidelser, Plextron og andre understøtter ikke automatisk fuldførelse af disse typer.\n\nAlle spilrelaterede Quests sender normalt et spilfingeraftryk med heartbeat-rapporterne. Discord kan derfor bruge data fra titusindvis af brugere til at afgøre, om andre sandsynligvis bruger et rigtigt spil eller emulerer den eksekverbare fil. Der er ingen fornuftig måde at forfalske værdien på, så Questify lader den stå tom, men fraværet afslører lige så meget som en dårlig forfalskning.\n\nAutomatisk fuldførelse starter fra Quest-knapperne på Quest-siden eller fra automatisk behandling. Quests fuldføres i den rækkefølge, de blev sat i kø, medmindre samtidig fuldførelse er slået til ovenfor.\n\nAutomatisk fuldførelse af Quests er den mest risikable af de farlige indstillinger. Slå den til på egen risiko."
+                    autoEnrollTooltip: "Tilmeld kvalificerede, synlige, ikke-indløste, ikke-ignorerede og ikke-udløbne Quests, der registreres, mens Discord kører.\n\nTilmelder Quests uden at sætte dem i kø til automatisk fuldførelse. Venter på kendte rate-limit-nedkølinger. Stopper ved ukendte fejl, rate limits uden genforsøgsforsinkelse eller gentagne tilmeldingsfejl.",
+                    autoCompleteTypes: "Fuldfør automatisk Quests med disse belønnings- og opgavekombinationer:",
+                    autoCompleteTypesTooltip: "Se video på mobil-Quests virker kun på mobil-Quests, der kan tilmeldes på desktop. Hvis en Quest er låst til tilmelding på mobil, skal du først tilmelde den på din mobilenhed, før du vender tilbage til desktop og opdaterer dine Quests.\n\nAlle videorelaterede Quests sender normalt et stack trace med fremskridtsrapporterne. Det betyder, at Discord ved præcis, hvilke funktioner der blev kaldt, og derfor kan bekræfte, at deres egne funktioner startede fremskridtet. Questify fjerner dette stack trace, men fraværet af det er lige så afslørende som tilstedeværelsen.\n\nSpil på desktop-, Spil på PlayStation-, Spil på Xbox-, Spil aktivitet- og Præstation i aktivitet-Quests er kun tilgængelige på officielle desktopklienter på grund af en begrænsning fra Discord. Tredjepartsklienter som webudvidelser, Plextron og andre understøtter ikke automatisk fuldførelse af disse Quest-typer.\n\nAlle spilrelaterede Quests sender normalt et spilfingeraftryk med heartbeat-rapporterne. Det betyder, at Discord kan bruge data fra titusindvis af brugere til at afgøre, om andre brugere sandsynligvis bruger et rigtigt spil eller emulerer den eksekverbare fil. Der findes ingen rimelig metode til at forfalske denne værdi, så Questify lader den være tom, men fraværet af den er lige så afslørende som en dårligt forfalsket værdi.\n\nValgte belønnings- og opgavekombinationer gælder både for manuelt køede og automatisk startede Quests. Automatisk fuldførelse starter fra Quest-knapper på Quests-siden eller automatisk behandling. Quests fuldføres i den rækkefølge, de blev sat i kø, medmindre samtidig fuldførelse er aktiveret ovenfor.\n\nAutomatisk fuldførelse af Quests er den mest risikable farlige indstilling. Aktivér den på eget ansvar.",
+                    stagger: "Spred Quests, der fuldføres automatisk efter hinanden, med forsinkelser på 5s-3m:",
+                    staggerTooltip: "Venter en tilfældig forsinkelse mellem 5 sekunder og 3 minutter, efter en Quest er færdig, før den næste Quest i køen startes.\n\nDenne indstilling gælder kun for sekventiel automatisk fuldførelse og har ingen effekt, når samtidig fuldførelse er aktiveret nedenfor.",
+                    autoCompleteTypesPlaceholder: "Søg i belønnings- og opgavekombinationer..."
                 },
                 questNotifications: {
                     title: "Quest-notifikationer",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "Vis en notifikation, når nye Quests findes:",
                     soundOnNew: "Afspil en lyd, når nye Quests findes:",
                     notifyOnNewExcluded: "Vis en notifikation, når nye udelukkede Quests findes:",
-                    notifyOnNewExcludedTooltip: "Visse Quests er udelukket fra din liste over tilgængelige Quests på grund af regions- eller platformsbegrænsninger.\n\nNår det er slået til, henter Questify deres konfigurationer, anvender dine filtre for Quest- og belønningstyper, skriver de udelukkede Quests' data til konsollen og viser en separat notifikation for matchende udelukkede Quests.",
+                    notifyOnNewExcludedTooltip: "Nogle Quests er udelukket fra din liste over tilgængelige Quests på grund af region- eller platformbegrænsninger.\n\nNår aktiveret, henter Questify deres Quest-konfigurationer, anvender dine Quest-relevansfiltre, udskriver de fundne data for udelukkede Quests i konsollen og viser en separat notifikation for matchende udelukkede Quests.",
                     soundOnNewExcluded: "Afspil en lyd, når nye udelukkede Quests findes:",
-                    soundOnNewExcludedTooltip: "Visse Quests er udelukket fra din liste over tilgængelige Quests på grund af regions- eller platformsbegrænsninger.\n\nNår en lyd er valgt, henter Questify deres konfigurationer, anvender dine filtre for Quest- og belønningstyper, skriver de udelukkede Quests' data til konsollen og afspiller denne lyd for matchende udelukkede Quests.",
+                    soundOnNewExcludedTooltip: "Nogle Quests er udelukket fra din liste over tilgængelige Quests på grund af region- eller platformbegrænsninger.\n\nNår en lyd er valgt, henter Questify deres Quest-konfigurationer, anvender dine Quest-relevansfiltre, udskriver de fundne data for udelukkede Quests i konsollen og afspiller denne lyd for matchende udelukkede Quests.",
                     fetchInterval: "Interval for hentning af Quests:",
                     fetchIntervalTooltip: "Discord henter kun Quests ved opstart, og når du besøger Quest-siden.\n\nDette interval henter Quests løbende, så længe klienten er åben, så Quest-knappens indikatorer og advarsler om nye Quests holdes opdateret hele dagen.\n\nDet kører kun, hvis det er slået til, og hvis Quest-knappens eller Quest-notifikationernes indstillinger gør periodisk hentning meningsfuld.",
                     disabled: "SLÅET FRA",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "Når det er slået fra, åbner Quest-siden hver gang med Questify-sorteringen.",
                     rememberFilters: "Husk de valgte filtre på Quest-siden:",
                     rememberFiltersTooltip: "Når det er slået fra, åbner Quest-siden hver gang uden opgave- eller belønningsfiltre."
+                },
+                questRelevancy: {
+                    termsTooltip: "Adskil termer med kommaer. Der skelnes ikke mellem store og små bogstaver.\n\nValgfrie strenge præfikser begrænser en term til ét felt:\nname: eller quest: matcher Quest-navn.\ngame: eller title: matcher spiltitel.\npub: eller publisher: matcher spiludgiver.\n\nTermer uden et matchende præfiks tjekker alle tre felter.",
+                    title: "Quest-relevans",
+                    description: "Filtrer hvilke Quests der er kvalificerede til forskellige Questify-indstillinger. Quests, der er i kø, fuldføres automatisk, er fuldførte eller har brugerfremskridt, er undtaget fra disse filtre.",
+                    preventNotifications: "Forhindr notifikationer",
+                    hideQuests: "Skjul Quests",
+                    preventCombinations: "Quests, der matcher de valgte belønnings- og opgavekombinationer, ignoreres af Quest-knappens synlighed, badge-tæller og advarsler om nye Quests.",
+                    preventTerms: "Quests, hvis Quest-navn, spiltitel eller udgiver indeholder en af disse termer, ignoreres af Quest-knappens synlighed, badge-tæller og advarsler om nye Quests.",
+                    hiddenCombinations: "Quests, der matcher de valgte belønnings- og opgavekombinationer, skjules fra Quests-siden og ignoreres af alle Questify-indstillinger, inklusive advarsler og automatisk fuldførelse.",
+                    hiddenTerms: "Quests, hvis Quest-navn, spiltitel eller udgiver indeholder en af disse termer, skjules fra Quests-siden og ignoreres af alle Questify-indstillinger, inklusive advarsler og automatisk fuldførelse.",
+                    termsPlaceholder: "Adskil termer med kommaer. Der skelnes ikke mellem store og små bogstaver."
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "Slå alt fra",
                     description: "Slår alle Quest-funktioner fra."
-                },
-                disableRelocationNotices: {
-                    label: "Slå flyttemeddelelser fra",
-                    description: "Slår Quest-flyttemeddelelser på Opdag-siden fra."
                 },
                 disableSponsoredBanner: {
                     label: "Slå sponsoreret banner fra",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "Fuldfør samtidigt",
-                    description: "Fuldfører Quests samtidigt i stedet for efter hinanden."
+                    description: "Fuldfør Quests automatisk samtidigt i stedet for efter hinanden."
                 },
                 completeVideoQuestsQuicker: {
                     label: "Fuldfør video-Quests hurtigere",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "Quest-typer til automatisk fuldførelse",
-                    description: "Hvilke Quest-typer der fuldføres automatisk i baggrunden."
+                    description: "Hvilke belønnings- og opgavekombinationer der skal fuldføres automatisk."
                 },
                 questButton: {
                     label: "Quest-knap",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Visning af Quest-knap",
                     description: "Hvilken visningstype Quest-knappen i serverlisten bruger."
-                },
-                questButtonIncludedTypes: {
-                    label: "Medtagne typer for Quest-knap",
-                    description: "Hvilke belønnings- og Quest-typer der medtages i antallet på Quest-knappen."
                 },
                 questButtonIndicator: {
                     label: "Quest-knappens indikator",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "Fuldfør Quests automatisk",
                     description: "Tilmeld og fuldfør automatisk kvalificerede tilgængelige Quests med understøttede og aktiverede opgavetyper ved vellykkede hentninger, mens Discord kører."
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "Spred sekventielle automatiske fuldførelser",
+                    description: "Spred Quests, der fuldføres automatisk efter hinanden, med forsinkelser på 5s-3m."
+                },
+                questRelevancy: {
+                    label: "Quest-relevans",
+                    description: "Filtrer hvilke Quests der er kvalificerede til forskellige Questify-indstillinger."
+                },
+                preventNotificationCombinations: {
+                    label: "Kombinationer uden notifikationer",
+                    description: "Belønnings- og opgavekombinationer, der ignoreres af Quest-knappens synlighed, badge-tæller og advarsler om nye Quests."
+                },
+                preventNotificationTerms: {
+                    label: "Termer uden notifikationer",
+                    description: "Kommaseparerede termer, der ignoreres af Quest-knappens synlighed, badge-tæller og advarsler om nye Quests."
+                },
+                hiddenQuestCombinations: {
+                    label: "Skjulte Quest-kombinationer",
+                    description: "Belønnings- og opgavekombinationer, der skjules fra Quests-siden og ignoreres af alle Questify-indstillinger."
+                },
+                hiddenQuestTerms: {
+                    label: "Skjulte Quest-termer",
+                    description: "Kommaseparerede termer, der skjules fra Quests-siden og ignoreres af alle Questify-indstillinger."
                 }
             },
             text: {
                 clearQuestQueue: "Ryd quest-kø",
-                hideIncompleteQuestsWith: "Skjul ufuldførte quests med status ikke-indløst eller ignoreret, når ingen auto-fuldførelsesopgave understøttes på denne platform og er aktiveret i rullemenuen for quest-typer. Indløste, udløbne og fuldførte quests er undtaget. Brug indstillingerne for skjult statusrækkefølge til at skjule disse quests.",
+                hideIncompleteQuestsWith: "Skjul ufuldførte Quests med status ikke-indløst eller ignoreret, når ingen belønnings- og opgavekombination understøttes på denne platform og er aktiveret i rullemenuen for automatisk fuldførelse. Indløste, udløbne, fuldførte, køede, automatisk fuldførende og påbegyndte Quests er undtaget. Brug indstillingerne for skjult statusrækkefølge til at skjule disse Quests.",
                 discordForcesYouTo: "Discord tvinger dig til at have klienten i fokus, for at videoquests kan afspille deres video.",
                 hideNonAutoCompletable: "Skjul quests, der ikke kan auto-fuldføres:",
                 preventVideoQuestsFrom: "Forhindr videoquests i at pause, når fokus mistes:",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "Straffen består af midlertidigt eller permanent tab af adgang til quests og deres belønninger.",
                 questBanSystem: "Discord har indført et quest-ban-system, som midlertidigt eller permanent begrænser din adgang til at fuldføre quests og hente belønninger, hvis det opdages, at du fuldfører dem på uofficielle måder. At ændre fuldførelsen af quests er imod deres",
                 begunPunishing: "Discord er begyndt at straffe brugere af scripts og plugins, der ændrer fuldførelsen af quests. At ændre fuldførelsen af quests er imod deres",
-                dueToRateLimits: " på grund af hastighedsbegrænsning"
+                dueToRateLimits: " på grund af hastighedsbegrænsning",
+                showHiddenQuests: "Vis skjulte Quests"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "WebScreenShareFixes",
-            description: "Fjerner bithastighedsgrænsen på 2500kbps på Chromium- og Vesktop-klienter, aktiverer stereo-streamlyd med højere bithastighed, hæver streams' startbithastighed, bruger hardware-H264-kodning og retter CPU-forbrug, der vokser uendeligt under skærmdeling.",
+            description: "Fjerner bitrate-loftet på 2500 kbps i Chromium- og Vesktop-klienter, aktiverer stereo-streamlyd med højere bitrate, hæver startbitraten for streams, bruger hardware-H264-kodning, retter CPU-forbrug, der vokser uendeligt under skærmdeling, og forhindrer lokal lydafspilning under generering af miniaturer.",
             option: {
                 experimentalAV1Support: {
                     label: "Eksperimentel AV1-understøttelse",

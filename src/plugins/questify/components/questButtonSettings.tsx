@@ -6,22 +6,15 @@
  */
 
 import { plugin, t } from "@api/i18n";
-import { QuestRewardType, QuestTaskType } from "@plexcord/discord-types/enums";
 import type { JSX } from "react";
 
 import { enabledOnStartup } from "..";
 import { getQuestifySettings, useQuestifySettings } from "../settings/access";
-import { type QuestButtonAction, type QuestButtonDisplayMode, type QuestButtonIncludedTypes, type QuestButtonIndicatorMode } from "../settings/def";
+import { type QuestButtonAction, type QuestButtonDisplayMode, type QuestButtonIndicatorMode } from "../settings/def";
 import { startAutoFetchingQuests } from "../settings/fetching";
-import { validateIgnoredQuests } from "../settings/ignoredQuests";
 import { canShowBadge, canShowButton, canShowPill } from "../utils/ui";
 import { DummyQuestButton } from "./questButton";
 import { type ManaSelectOption, SettingsCard, SettingsColorPicker, SettingsDescription, SettingsHeader, SettingsRow, SettingsRowItem, SettingsSelect, SettingsSubheader } from "./shared";
-
-interface QuestButtonIncludedTypeOption {
-    label: string;
-    value: QuestTaskType | QuestRewardType;
-}
 
 function getQuestButtonDisplayOptions() {
     return [
@@ -49,31 +42,6 @@ function getQuestButtonClickOptions() {
     ] as const satisfies readonly { label: string; value: QuestButtonAction; }[];
 }
 
-function getQuestButtonRewardTypeOptions(): QuestButtonIncludedTypeOption[] {
-    return [
-        { label: t(plugin.questify.settings.questButton.rewardTypes.orbs), value: QuestRewardType.VIRTUAL_CURRENCY },
-        { label: t(plugin.questify.settings.questButton.rewardTypes.nitroCodes), value: QuestRewardType.FRACTIONAL_PREMIUM },
-        { label: t(plugin.questify.settings.questButton.rewardTypes.rewardCodes), value: QuestRewardType.REWARD_CODE },
-        { label: t(plugin.questify.settings.questButton.rewardTypes.inGameItems), value: QuestRewardType.IN_GAME },
-        { label: t(plugin.questify.settings.questButton.rewardTypes.profileCollectibles), value: QuestRewardType.COLLECTIBLE },
-    ];
-}
-
-function getQuestButtonQuestTypeOptions(): QuestButtonIncludedTypeOption[] {
-    return [
-        { label: t(plugin.questify.questTypes.watchVideo), value: QuestTaskType.WATCH_VIDEO },
-        { label: t(plugin.questify.questTypes.watchVideoOnMobile), value: QuestTaskType.WATCH_VIDEO_ON_MOBILE },
-        { label: t(plugin.questify.questTypes.achievementInActivity), value: QuestTaskType.ACHIEVEMENT_IN_ACTIVITY },
-        { label: t(plugin.questify.questTypes.achievementInGame), value: QuestTaskType.ACHIEVEMENT_IN_GAME },
-        { label: t(plugin.questify.questTypes.playActivity), value: QuestTaskType.PLAY_ACTIVITY },
-        { label: t(plugin.questify.questTypes.playOnDesktop), value: QuestTaskType.PLAY_ON_DESKTOP },
-        { label: t(plugin.questify.questTypes.playOnDesktopV2), value: QuestTaskType.PLAY_ON_DESKTOP_V2 },
-        { label: t(plugin.questify.questTypes.streamOnDesktop), value: QuestTaskType.STREAM_ON_DESKTOP },
-        { label: t(plugin.questify.questTypes.playOnPlayStation), value: QuestTaskType.PLAY_ON_PLAYSTATION },
-        { label: t(plugin.questify.questTypes.playOnXbox), value: QuestTaskType.PLAY_ON_XBOX },
-    ];
-}
-
 function toManaOptions<T extends string | number>(options: readonly { label: string; value: T; }[]): ManaSelectOption[] {
     return options.map(({ label, value }) => ({
         id: String(value),
@@ -86,7 +54,6 @@ export function QuestButtonSetting(): JSX.Element {
     const questButton = useQuestifySettings([
         "disableQuestsEverything",
         "questButtonDisplay",
-        "questButtonIncludedTypes",
         "questButtonIndicator",
         "questButtonBadgeCount",
         "questButtonBadgeColor",
@@ -96,23 +63,10 @@ export function QuestButtonSetting(): JSX.Element {
     ]);
 
     const disabled = questButton.disableQuestsEverything;
-    const includedTypes = questButton.questButtonIncludedTypes as QuestButtonIncludedTypes;
 
-    const questButtonRewardTypeOptions = getQuestButtonRewardTypeOptions();
-    const questButtonQuestTypeOptions = getQuestButtonQuestTypeOptions();
     const questButtonDisplayManaOptions = toManaOptions(getQuestButtonDisplayOptions());
     const questButtonIndicatorManaOptions = toManaOptions(getQuestButtonIndicatorOptions());
     const questButtonClickManaOptions = toManaOptions(getQuestButtonClickOptions());
-    const questButtonRewardTypeManaOptions = toManaOptions(questButtonRewardTypeOptions);
-    const questButtonQuestTypeManaOptions = toManaOptions(questButtonQuestTypeOptions);
-
-    const selectedRewardTypes = questButtonRewardTypeOptions
-        .filter(({ value }) => includedTypes[value])
-        .map(({ value }) => String(value));
-
-    const selectedQuestTypes = questButtonQuestTypeOptions
-        .filter(({ value }) => includedTypes[value])
-        .map(({ value }) => String(value));
 
     function updateQuestButtonDisplay(value: string | string[] | null) {
         if (typeof value !== "string") return;
@@ -136,18 +90,6 @@ export function QuestButtonSetting(): JSX.Element {
 
     function updateBadgeColor(value: number | null) {
         getQuestifySettings().questButtonBadgeColor = value;
-    }
-
-    function updateIncludedTypes(options: readonly QuestButtonIncludedTypeOption[], value: string | string[] | null) {
-        const selectedValues = new Set(Array.isArray(value) ? value : value ? [value] : []);
-        const nextIncludedTypes = { ...getQuestifySettings().questButtonIncludedTypes };
-
-        for (const option of options) {
-            nextIncludedTypes[option.value] = selectedValues.has(String(option.value));
-        }
-
-        getQuestifySettings().questButtonIncludedTypes = nextIncludedTypes;
-        validateIgnoredQuests();
     }
 
     return (
@@ -247,40 +189,6 @@ export function QuestButtonSetting(): JSX.Element {
                     />
                 </SettingsRowItem>
             </SettingsRow>
-            <SettingsSubheader>{t(plugin.questify.settings.questButton.relevancy)}</SettingsSubheader>
-            <SettingsSelect
-                label={t(plugin.questify.settings.questButton.includedRewardTypes)}
-                wrapTags={true}
-                options={questButtonRewardTypeManaOptions}
-                value={selectedRewardTypes}
-                closeOnSelect={false}
-                maxOptionsVisible={questButtonRewardTypeManaOptions.length}
-                selectionMode="multiple"
-                disabled={disabled}
-                fullWidth={true}
-                onSelectionChange={value => updateIncludedTypes(questButtonRewardTypeOptions, value)}
-                tooltip={{
-                    position: "top",
-                    text: t(plugin.questify.settings.questButton.includedRewardTypesTooltip)
-                }}
-            />
-            <SettingsSelect
-                label={t(plugin.questify.settings.questButton.includedQuestTypes)}
-                labelClassName="margin-top-9"
-                wrapTags={true}
-                options={questButtonQuestTypeManaOptions}
-                value={selectedQuestTypes}
-                closeOnSelect={false}
-                maxOptionsVisible={questButtonQuestTypeManaOptions.length}
-                selectionMode="multiple"
-                disabled={disabled}
-                fullWidth={true}
-                onSelectionChange={value => updateIncludedTypes(questButtonQuestTypeOptions, value)}
-                tooltip={{
-                    position: "top",
-                    text: t(plugin.questify.settings.questButton.includedQuestTypesTooltip)
-                }}
-            />
         </SettingsCard>
     );
 }

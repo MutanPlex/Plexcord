@@ -1,0 +1,13 @@
+.pc-patch-helper-diff pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.pc-patch-helper-disclosure > summary {
+    color: var(--text-default);
+    cursor: pointer;
+}
+
+.pc-patch-helper-disclosure[open] > summary {
+    margin-bottom: 8px;
+}

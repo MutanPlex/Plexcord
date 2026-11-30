@@ -1,187 +1,191 @@
 /*
  * Plexcord, a modification for Discord's desktop app
- * Copyright (c) 2022 Vendicated and contributors
+ * Copyright (c) 2025 Vendicated and contributors
  * Copyright (c) 2025 MutanPlex
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-*/
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import "./styles.css";
 
 import { patchHelper, t } from "@api/i18n";
 import { Button } from "@components/Button";
 import { CodeBlock } from "@components/CodeBlock";
-import { Divider } from "@components/Divider";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
-import { Paragraph } from "@components/Paragraph";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
-import { Span } from "@components/Span";
+import { findPatchTarget, PatchTarget } from "@debug/testPatch";
 import { debounce } from "@shared/debounce";
 import { copyWithToast } from "@utils/discord";
-import { Margins } from "@utils/margins";
-import { stripIndent } from "@utils/text";
-import { ReplaceFn } from "@utils/types";
-import { search } from "@webpack";
+import { Patch, PatchReplacement } from "@utils/types";
 import { React, TextInput, useMemo, useState } from "@webpack/common";
 
 import { FullPatchInput } from "./FullPatchInput";
 import { PatchPreview } from "./PatchPreview";
-import { ReplacementInput } from "./ReplacementInput";
+import { isReplacementMethod, ReplacementDraft, ReplacementInput } from "./ReplacementInput";
 
-const findCandidates = debounce(function ({ find, setModule, setError }) {
-    const candidates = search(find);
-    const keys = Object.keys(candidates);
-    const len = keys.length;
+function formatReplacement({ match, replace }: PatchReplacement, indent: string) {
+    const matchCode = match instanceof RegExp ? match.toString() : JSON.stringify(match);
+    const replaceCode = typeof replace === "function" ? replace.toString() : JSON.stringify(replace);
+    const replacementLine = typeof replace === "function" && isReplacementMethod(replaceCode)
+        ? replaceCode
+        : `replace: ${replaceCode}`;
 
-    if (len === 0)
+    return [
+        "{",
+        `${indent}    match: ${matchCode},`,
+        `${indent}    ${replacementLine}`,
+        `${indent}}`
+    ].join("\n");
+}
+
+const findCandidates = debounce(function ({ find, setTarget, setError }) {
+    if (!find) {
+        return;
+    }
+
+    const result = findPatchTarget(find);
+    if (result.ok) {
+        setTarget(result.target);
+    } else if (result.matchCount === 0) {
         setError(t(patchHelper.error.noMatch));
-    else if (len !== 1)
+    } else {
         setError(t(patchHelper.error.multipleMatch));
-    else
-        setModule([keys[0], candidates[keys[0]]]);
+    }
 });
 
 function PatchHelper() {
     const [find, setFind] = useState("");
     const [match, setMatch] = useState("");
-    const [replacement, setReplacement] = useState<string | ReplaceFn>("");
+    const [replacement, setReplacement] = useState<ReplacementDraft>({ value: "", isFunction: false });
+    const [replacementArray, setReplacementArray] = useState<PatchReplacement[]>();
 
     const [parsedFind, setParsedFind] = useState<string | RegExp>("");
+    const [parsedMatch, setParsedMatch] = useState<PatchReplacement["match"]>();
 
     const [findError, setFindError] = useState<string>();
     const [matchError, setMatchError] = useState<string>();
-    const [replacementError, setReplacementError] = useState<string>();
+    const [target, setTarget] = useState<PatchTarget>();
 
-    const [module, setModule] = useState<[number, Function]>();
+    const replacements = useMemo(() => {
+        if (replacementArray) {
+            return replacementArray;
+        }
+        return parsedMatch && !replacement.error
+            ? [{ match: parsedMatch, replace: replacement.value }]
+            : [];
+    }, [parsedMatch, replacement, replacementArray]);
 
     const code = useMemo(() => {
+        if (!parsedFind || !replacements.length) {
+            return "";
+        }
+
         const find = parsedFind instanceof RegExp ? parsedFind.toString() : JSON.stringify(parsedFind);
-        const replace = typeof replacement === "function" ? replacement.toString() : JSON.stringify(replacement);
+        let replacementCode: string;
+        if (replacementArray) {
+            const entries = replacements.map(entry => "        " + formatReplacement(entry, "        "));
+            replacementCode = `[\n${entries.join(",\n")}\n    ]`;
+        } else {
+            replacementCode = formatReplacement(replacements[0], "    ");
+        }
 
-        return stripIndent`
-            {
-                find: ${find},
-                replacement: {
-                    match: /${match.replace(/(?<!\\)\//g, "\\/")}/,
-                    replace: ${replace}
-                }
-            }
-        `;
-    }, [parsedFind, match, replacement]);
+        return `{\n    find: ${find},\n    replacement: ${replacementCode}\n}`;
+    }, [parsedFind, replacements, replacementArray]);
 
-    function onFindChange(v: string) {
+    function onFindChange(v: string, parsed?: Patch["find"]) {
         setFind(v);
+        setTarget(undefined);
 
         try {
-            let parsedFind = v as string | RegExp;
-            if (/^\/.+?\/$/.test(v)) parsedFind = new RegExp(v.slice(1, -1));
-
+            const find = parsed ?? (/^\/.+?\/$/.test(v) ? new RegExp(v.slice(1, -1)) : v);
             setFindError(void 0);
-            setParsedFind(parsedFind);
-
-            if (v.length) {
-                findCandidates({ find: parsedFind, setModule, setError: setFindError });
-            }
+            setParsedFind(find);
+            findCandidates({ find, setTarget, setError: setFindError });
         } catch (e: any) {
+            setParsedFind("");
+            findCandidates({ find: "", setTarget, setError: setFindError });
             setFindError((e as Error).message);
         }
     }
 
-    function onMatchChange(v: string) {
+    function onMatchChange(v: string, parsed?: PatchReplacement["match"]) {
         setMatch(v);
 
         try {
-            new RegExp(v);
+            setParsedMatch(v ? parsed ?? new RegExp(v) : undefined);
             setMatchError(void 0);
         } catch (e: any) {
+            setParsedMatch(undefined);
             setMatchError((e as Error).message);
         }
     }
 
+    function onFullPatch(patch: Pick<Patch, "find" | "replacement"> | undefined) {
+        onFindChange(patch?.find.toString() ?? "", patch?.find);
+        const replacement = patch?.replacement;
+        if (!replacement || Array.isArray(replacement)) {
+            setReplacementArray(replacement);
+            onMatchChange("");
+            setReplacement({ value: "", isFunction: false });
+            return;
+        }
+
+        setReplacementArray(undefined);
+        const { match, replace } = replacement;
+        onMatchChange(match instanceof RegExp ? match.source : match, match);
+        setReplacement({ value: replace, isFunction: typeof replace === "function" });
+    }
+
     return (
         <SettingsTab>
-            <Heading className={Margins.bottom8}>{t(patchHelper.title)}</Heading>
-            <Paragraph className={Margins.bottom16}>{t(patchHelper.description)}</Paragraph>
+            <Flex flexDirection="column" gap={24}>
+                <Flex flexDirection="column" gap={8}>
+                    <Heading tag="h4">{t(patchHelper.fullPatch.label)}</Heading>
+                    <FullPatchInput onPatch={onFullPatch} />
+                </Flex>
 
-            <Heading className={Margins.bottom8}>{t(patchHelper.fullPatch.label)}</Heading>
-            <Paragraph className={Margins.bottom8}>
-                {t(patchHelper.fullPatch.description)}
-            </Paragraph>
-            <FullPatchInput
-                setFind={onFindChange}
-                setParsedFind={setParsedFind}
-                setMatch={onMatchChange}
-                setReplacement={setReplacement}
-            />
-
-            <div className={Margins.top20}>
-                <Heading className={Margins.bottom8}>{t(patchHelper.find)}</Heading>
-                <TextInput
-                    type="text"
-                    value={find}
-                    onChange={onFindChange}
-                    error={findError}
-                />
-            </div>
-
-            <div className={Margins.top20}>
-                <Heading className={Margins.bottom8}>{t(patchHelper.match)}</Heading>
-                <TextInput
-                    type="text"
-                    value={match}
-                    onChange={onMatchChange}
-                    error={matchError}
-                />
-            </div>
-
-            <div className={Margins.top20}>
-                <ReplacementInput
-                    replacement={replacement}
-                    setReplacement={setReplacement}
-                    replacementError={replacementError}
-                />
-            </div>
-
-            {module && (
-                <>
-                    <Divider className={Margins.top16 + " " + Margins.bottom16} />
-                    <Span size="md" weight="medium" color="text-strong">{t(patchHelper.preview)}</Span>
-                    <PatchPreview
-                        module={module}
-                        match={match}
-                        replacement={replacement}
-                        setReplacementError={setReplacementError}
+                <Flex flexDirection="column" gap={8}>
+                    <Heading>{t(patchHelper.find)}</Heading>
+                    <TextInput
+                        type="text"
+                        aria-label={t(patchHelper.find)}
+                        value={find}
+                        onChange={v => onFindChange(v)}
+                        error={findError}
                     />
-                </>
-            )}
+                </Flex>
 
-            {!!(find && match && replacement) && (
-                <>
-                    <Divider className={Margins.top16 + " " + Margins.bottom16} />
-                    <Span size="md" weight="medium" color="text-strong">{t(patchHelper.generatedCode)}</Span>
-                    <div style={{ width: "100%", marginTop: 8 }}>
+                {!replacementArray && (
+                    <>
+                        <Flex flexDirection="column" gap={8}>
+                            <Heading>{t(patchHelper.match)}</Heading>
+                            <TextInput
+                                type="text"
+                                aria-label={t(patchHelper.match)}
+                                value={match}
+                                onChange={v => onMatchChange(v)}
+                                error={matchError}
+                            />
+                        </Flex>
+                        <ReplacementInput draft={replacement} onChange={setReplacement} />
+                    </>
+                )}
+
+                {target && replacements.length > 0 && (
+                    <PatchPreview target={target} replacements={replacements} />
+                )}
+
+                {code && (
+                    <Flex flexDirection="column" gap={12}>
+                        <Heading tag="h4">{t(patchHelper.code)}</Heading>
                         <CodeBlock lang="js" content={code} />
-                    </div>
-                    <Flex className={Margins.top8} gap="8px">
-                        <Button size="small" onClick={() => copyWithToast(code)}>
-                            {t(patchHelper.copy.clipboard)}
-                        </Button>
-                        <Button size="small" onClick={() => copyWithToast("```ts\n" + code + "\n```")}>
-                            {t(patchHelper.copy.codeblock)}
-                        </Button>
+                        <Flex flexWrap="wrap" gap={8}>
+                            <Button onClick={() => copyWithToast(code)}>{t(patchHelper.copy.clipboard)}</Button>
+                            <Button onClick={() => copyWithToast("```ts\n" + code + "\n```")}>{t(patchHelper.copy.codeblock)}</Button>
+                        </Flex>
                     </Flex>
-                </>
-            )}
+                )}
+            </Flex>
         </SettingsTab>
     );
 }

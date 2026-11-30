@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "Désactiver la taille minimale de la fenêtre",
                 description: "Permet de redimensionner la fenêtre à n'importe quelle taille, même plus petite que la taille minimale de Discord"
             },
-            enableBackgroundRendering: {
-                label: "Activer le rendu en arrière-plan",
-                description: "Garde la fenêtre de l'application à jour même lorsqu'elle n'est pas entièrement au premier plan"
+            disableBackgroundOptimization: {
+                label: "Désactiver l'optimisation en arrière-plan",
+                description: "Garde la fenêtre de l'application à jour même lorsqu'elle n'est pas entièrement au premier plan. Évite que Discord se décharge / se déconnecte"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "Aide au correctif (Patch Helper)",
-        description: "Un outil pour développeurs pour aider à créer des correctifs pour les plugins Plexcord.",
         fullPatch: {
             label: "Correctif complet",
-            description: "Collez votre correctif JSON complet ici pour remplir les champs"
+            description: "Colle un patch complet ici. Les tableaux de remplacements se modifient dans ce champ."
         },
         find: "Rechercher",
         match: "Correspondance",
         replacement: "Remplacement",
-        preview: "Aperçu",
-        generatedCode: "Code généré",
         group: "Groupe",
-        diff: "Différence",
         module: "Module",
         compile: "Compiler",
         compiled: "Compilation réussie",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "Aucune correspondance trouvée. Ce module est-il chargé tardivement ?",
             multipleMatch: "Plusieurs correspondances trouvées. Utilisez un motif plus spécifique.",
-            noFind: "Le champ 'Rechercher' est manquant.",
-            noReplacement: "Le champ 'Remplacement' est manquant.",
-            invalidReplacement: "Le champ 'Remplacement' est invalide",
-            replacementMatch: "Le champ 'replacement.match' est manquant",
-            replacementReplace: "Le champ 'replacement.replace' est manquant",
-            replacementMustFunction: "'Remplacement' doit être une fonction"
+            replacementMustFunction: "'Remplacement' doit être une fonction",
+            invalidFind: "Une chaîne ou une RegExp est attendue dans 'find'",
+            noReplacements: "Aucun remplacement à tester",
+            replacementInvalidMatch: "Le remplacement {{index}} nécessite une chaîne ou une RegExp comme correspondance",
+            replacementInvalidReplace: "Le remplacement {{index}} nécessite une chaîne ou une fonction comme remplacement",
+            noEffect: "N'a eu aucun effet"
         },
         cheatSheet: {
-            title: "Aide-mémoire",
+            title: "Syntaxe de remplacement",
             identifiers: "Séquence d'échappement regex spéciale pour les identifiants (variables, classes, etc.)",
             dollar: "Insérer un $",
             entireMatch: "Insérer toute la correspondance",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "Traiter le remplacement comme une fonction",
             description: "'Remplacement' sera évalué comme une fonction si activé"
-        }
+        },
+        compileAll: "Compiler tous les remplacements",
+        replacementIndex: "Remplacement {{index}}",
+        replacementPreview: "Aperçu du remplacement",
+        diffTruncated: "Aperçu du diff tronqué.",
+        code: "Code"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "Redémarrer maintenant",
                 cancel: "Plus tard !"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "Permet à @time d'accepter des durées comme 24m ou 2 hours et des heures avec fuseau comme UTC 02:45, 0300 GMT+2 ou Europe/Berlin 15:00."
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,9 +3628,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "Ajoutez une Rich Presence (statut de jeu) entièrement personnalisable à votre profil Discord",
             goTo: "Allez sur le {{portal}} pour créer une application et obtenir l'ID d'application.",
-            upload: "Téléchargez des images dans l'onglet Rich Presence pour obtenir les clés d'image.",
-            image: "Si vous voulez un lien image, hébergez-la sur {{imgur}} et faites un clic droit pour 'Copier l'adresse de l'image'.",
-            button: "Vous ne verrez pas vos propres boutons, mais tous les autres utilisateurs le pourront.",
+            button: "Tu ne peux pas voir tes propres boutons sur ton profil, mais tout le monde les voit sans problème.",
             font: "Certains caractères unicode spéciaux (𝖆𝖎𝖓𝖘𝖎) peuvent empêcher l'affichage, utilisez des lettres normales.",
             placeholder: "Entrez une valeur",
             select: "Sélectionnez une option",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "ID de l'application",
-                    description: "ID de l'application (requis)"
+                    label: "ID de l'app (facultatif)",
+                    description: "ID de l'application (facultatif)"
                 },
                 appName: {
                     label: "Nom de l'application",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Activer la présence"
                 }
             },
-            toast: {
-                savedPresetName: "Préréglage {{name}} enregistré.",
-                loadedPresetName: "Préréglage {{name}} chargé.",
-                deletedPresetSelectedpreset: "Préréglage {{selectedPreset}} supprimé."
-            },
             text: {
-                presetName: "Nom du préréglage",
-                selectAPreset: "Choisir un préréglage",
                 streamLinkTwitchOr: "Lien du stream (Twitch ou YouTube, uniquement si le type d'activité est Streaming)",
-                presets: "Préréglages",
-                save: "Enregistrer",
-                load: "Charger",
                 delete: "Supprimer",
-                noSavedPresetsYet: "Aucun préréglage enregistré pour le moment.",
                 showCustomRpc: "Afficher le RPC personnalisé",
                 customRpcDisabled: "RPC personnalisé désactivé",
                 theEnablePresenceSetting: "Le paramètre « Activer la présence » est désactivé, ta présence ne s'affichera donc pas. Si ce n'était pas voulu, active-le ci-dessous.",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Portail des développeurs Discord",
                 imgur: "Imgur",
                 enableActivitySharing: "Activer le partage d'activité"
+            },
+            profile: {
+                newProfile: "Nouveau profil",
+                deleteProfile: "Supprimer le profil",
+                deleteConfirm: "Supprimer « {{name}} » ?",
+                profile: "Profil",
+                selectProfile: "Sélectionner un profil",
+                unnamed: "Profil sans nom",
+                addProfile: "Ajouter un profil",
+                profileName: "Nom du profil",
+                rpcProfile: "Profil RPC"
+            },
+            help: {
+                images: "Images",
+                imageLinkIntro: "Pour utiliser un lien d'image, tu dois d'abord la téléverser sur Imgur :",
+                imageLinkStep1: "Va sur {{imgur}} et téléverse ton image.",
+                imageLinkStep2: "Une fois téléversée, fais un clic droit sur l'image et clique sur 'Copier l'adresse de l'image'.",
+                imageLinkStep3: "Utilise le lien copié comme lien d'image.",
+                assetsIntro: "Pour utiliser les ressources de l'application :",
+                assetsStep2: "Va dans l'onglet 'Rich Presence' et téléverse tes images.",
+                warning: "Avertissement"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "serveur"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "Nom d'affichage",
+                avatar: "Avatar",
+                banner: "Bannière",
+                profile: "Profil"
+            },
+            guild: {
+                hideNicknames: "Masquer les pseudos de serveur",
+                preferNicknames: "Préférer les pseudos de serveur à la modification",
+                hideAvatars: "Masquer les avatars de serveur",
+                preferAvatars: "Préférer les avatars de serveur à la modification",
+                hideBanners: "Masquer les bannières de serveur",
+                preferBanners: "Préférer les bannières de serveur à la modification"
+            },
+            tag: {
+                default: "Par défaut",
+                app: "App",
+                official: "Officiel",
+                server: "Serveur",
+                originalPoster: "Auteur original",
+                hide: "Masquer le tag"
+            },
+            modal: {
+                resetColour: "Réinitialiser la couleur",
+                chooseImage: "Choisir une image",
+                resetImage: "Réinitialiser l'image",
+                avatarImage: "Image d'avatar",
+                bannerImage: "Image de bannière",
+                avatarPreview: "Aperçu de l'avatar",
+                bannerPreview: "Aperçu de la bannière",
+                avatarUrl: "URL de l'image d'avatar",
+                bannerUrl: "URL de l'image de bannière",
+                avatarUrlPlaceholder: "URL d'avatar facultative",
+                bannerUrlPlaceholder: "URL de bannière facultative",
+                usernameColour: "Couleur du pseudo",
+                overrideRoleColour: "Remplacer les couleurs de rôle du serveur",
+                overrideRoleColourDescription: "Utiliser la couleur de pseudo personnalisée même si l'utilisateur a un rôle coloré.",
+                defaultAvatarPreview: "Aperçu de l'avatar par défaut",
+                usingDefaultAvatar: "Utilise l'avatar par défaut de Discord.",
+                useDefaultAvatar: "Utiliser l'avatar par défaut de Discord",
+                useDefaultAvatarDescription: "Afficher l'avatar par défaut de Discord pour cet utilisateur sur tous les serveurs et en MP.",
+                bannerColour: "Couleur de la bannière",
+                pronouns: "Pronoms",
+                pronounsPlaceholder: "Saisir des pronoms",
+                messageTag: "Tag de message",
+                title: "Modifier l'utilisateur {{username}}",
+                resetAll: "Tout réinitialiser",
+                save: "Enregistrer"
+            },
+            error: {
+                urlScheme: "Les URL d'image doivent commencer par http:// ou https://.",
+                imageType: "Choisis une image PNG, JPEG, GIF, WebP ou AVIF.",
+                imageSize: "Les images doivent faire 10 Mo ou moins.",
+                imageDecode: "Le fichier sélectionné n'a pas pu être décodé comme image.",
+                backupImageUrl: "La sauvegarde contient une URL d'image invalide.",
+                backupFormat: "La sauvegarde doit être un objet JSON associant des ID utilisateur à des images.",
+                backupUserId: "La sauvegarde contient un ID utilisateur invalide.",
+                backupEntry: "Chaque entrée de la sauvegarde doit contenir un avatar ou une bannière."
+            },
+            toast: {
+                saved: "Modifications de l'utilisateur enregistrées."
+            },
+            backup: {
+                description: "Sauvegarde les avatars et bannières locaux. L'importation remplace les images correspondantes selon l'ID utilisateur.",
+                import: "Importer des images",
+                importedOne: "Images importées pour 1 utilisateur.",
+                imported: "Images importées pour {{count}} utilisateurs.",
+                export: "Exporter des images"
+            },
+            cosmetics: {
+                decoration: "Décoration d'avatar",
+                profileEffect: "Effet de profil",
+                nameplate: "Plaque de nom",
+                profileFrame: "Cadre de profil",
+                reset: "Réinitialiser",
+                error: {
+                    noLink: "Colle un lien de partage de la boutique Discord ou saisis un ID de SKU.",
+                    shopItem: "Impossible de charger cet article de la boutique.",
+                    unsupported: "Cet article de la boutique n'a aucun cosmétique pris en charge.",
+                    noUserId: "Saisis un ID utilisateur Discord.",
+                    noCosmetics: "Cet utilisateur n'a aucun cosmétique équipé à copier.",
+                    profile: "Impossible de charger le profil de cet utilisateur."
+                },
+                title: "Cosmétiques modifiés",
+                shopTitle: "Ajouter depuis la boutique",
+                shopLink: "Lien de la boutique ou ID de SKU",
+                applyItem: "Appliquer l'article",
+                copyTitle: "Copier depuis un utilisateur",
+                userId: "ID utilisateur",
+                copy: "Copier les cosmétiques"
+            },
+            context: {
+                editUser: "Modifier l'utilisateur"
+            },
+            name: "EditUsers",
+            description: "Personnalise l'apparence des utilisateurs dans ton client Discord."
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "Au-dessus du lecteur",
                     below: "En-dessous du lecteur"
                 },
-                lyricsProvider: {
-                    label: "Source des paroles",
-                    description: "D'où proviennent les paroles",
-                    spotify: "Spotify (Musixmatch)",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "URL de base de l'API de paroles Spotify",
-                    description: "URL de base d'une instance personnalisée (par exemple : http://localhost:8080)."
-                },
                 translateTo: {
                     label: "Traduire vers",
                     description: "Langue de traduction (videra les traductions existantes)",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "Aucune",
                     translate: "Traduire",
                     romanize: "Romaniser"
-                },
-                fallbackProvider: {
-                    label: "Source de secours",
-                    description: "Essayer d'autres sources si la principale échoue"
                 },
                 showFailedToasts: {
                     label: "Toasts d'erreur",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "Compléter maintenant",
                 complete: "Compléter ({{time}})",
                 resume: "Reprendre ({{time}})",
-                completed: "Complétée"
+                completed: "Complétée",
+                startingIn: "Démarre dans {{time}}",
+                waiting: "En attente ({{time}})"
             },
             reward: {
                 orbs: "{{status}} pour {{orbQuantity}} Orbs.",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "Indicateur non réclamé :",
                     unclaimedIndicatorTooltip: "Pastille affiche le marqueur de type non lu de Discord à côté du bouton des quêtes.\n\nBadge affiche le nombre de récompenses de quête pertinentes non réclamées.\n\nLes deux affiche la pastille et le badge ensemble.\n\nAucun masque les indicateurs.",
                     badgeColor: "Couleur du badge :",
-                    relevancy: "Pertinence des quêtes",
-                    includedRewardTypes: "Types de récompenses inclus :",
-                    includedRewardTypesTooltip: "Ne compter comme non réclamées que les quêtes avec ces types de récompenses pour la visibilité du bouton, le nombre du badge et le comportement des alertes.",
-                    includedQuestTypes: "Types de quêtes inclus :",
-                    includedQuestTypesTooltip: "Ne compter comme non réclamées que les quêtes avec ces types de tâches pour la visibilité du bouton, le nombre du badge et le comportement des alertes.",
                     display: {
                         always: "Toujours",
                         unclaimed: "Non réclamée",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "Désactiver complètement les fonctionnalités des quêtes :",
                     disableEverythingTooltip: "Cela désactive toutes les améliorations du plugin, masque la page des quêtes et les éléments de quête dans Discord, et empêche Discord de récupérer les données des quêtes. La boutique n'est pas affectée, car les Orbs y sont trop intimement liés en tant que monnaie secondaire.",
                     disableSpecific: "Désactiver des fonctionnalités spécifiques :",
-                    disableSpecificTooltip: "La bannière sponsorisée est une bannière de quête payante en haut de la page des quêtes.\n\nLes avis de déplacement sont des indicateurs, comme sur la page Découvrir, signalant que les quêtes ont été déplacées dans les MP.\n\nLa promo de la liste d'amis est une carte affichée dans la section \"En ligne maintenant\" de votre liste d'amis lorsqu'un utilisateur avec qui vous partagez un serveur joue à un jeu ayant une quête active.\n\nLa promo de la liste des membres est une icône affichée sur les membres de la liste d'un serveur lorsqu'ils jouent à un jeu ayant une quête active.\n\nLa promo du panneau de compte est une promotion de quête payante affichée au-dessus de votre panneau de compte.\n\nLa progression du panneau de compte est la progression de la quête active ou complétée affichée au-dessus de votre panneau de compte.\n\nLes badges Quête & Orbs sont des badges sur les profils indiquant que quelqu'un a complété au moins une quête ou acheté le badge Orbs.",
+                    disableSpecificTooltip: "La bannière sponsorisée est une bannière de quête payante en haut de la page des quêtes.\n\nLa promo de la liste d'amis est une carte affichée dans la section « En ligne maintenant » de ta liste d'amis lorsqu'un utilisateur avec qui tu partages un serveur joue à un jeu ayant une quête active.\n\nLa promo de la liste des membres est une icône affichée à côté des membres dans la liste des membres d'un serveur lorsqu'ils jouent à un jeu ayant une quête active.\n\nLa promo du panneau de compte est une promotion de quête payante qui apparaît au-dessus de ton panneau de compte.\n\nLa progression du panneau de compte est la progression de quête active ou terminée affichée au-dessus de ton panneau de compte.\n\nLes badges Quête & Orbs sont des badges de profil attribués lorsqu'une personne a terminé au moins une quête ou acheté le badge Orbs, respectivement.",
                     disableOptions: {
                         sponsoredBanner: "Bannière sponsorisée",
-                        relocationNotices: "Avis de déplacement",
                         friendsListPromo: "Promo de la liste d'amis",
                         membersListPromo: "Promo de la liste des membres",
                         accountPanelPromo: "Promo du panneau de compte",
@@ -8567,11 +8660,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                     resumeInterrupted: "Reprendre les auto-complétions interrompues après un rechargement ou un redémarrage :",
                     resumeInterruptedTooltip: "Ce paramètre reprend automatiquement les auto-complétions interrompues par des rechargements ou des redémarrages, y compris la remise en file des quêtes qui étaient en attente mais n'avaient pas encore commencé.",
                     autoProcess: "Traiter automatiquement les quêtes compatibles pour l'auto-complétion :",
-                    autoProcessTooltip: "Complète les quêtes éligibles, non réclamées, non ignorées et non expirées incluses par vos filtres de récompense et de type de quête, détectées pendant que Discord est ouvert. Seuls les types de tâches pris en charge activés ci-dessous sont inclus.\n\nS'inscrit automatiquement aux quêtes compatibles avant de les mettre en file pour l'auto-complétion. Attend les délais de limitation connus. S'arrête en cas d'erreur inconnue, de limitation sans délai de nouvelle tentative ou d'échecs d'inscription répétés.",
+                    autoProcessTooltip: "Termine les quêtes éligibles, visibles, non réclamées, non ignorées et non expirées détectées pendant que Discord est ouvert. Seules les combinaisons de récompense et de tâche prises en charge et activées ci-dessous sont incluses.\n\nS'inscrit automatiquement aux quêtes compatibles avant de les mettre en file pour l'auto-complétion. Attend les délais de limitation connus. S'arrête en cas d'erreurs inconnues, de limitations sans délai de nouvelle tentative ou d'échecs d'inscription répétés.",
                     autoEnroll: "S'inscrire automatiquement aux quêtes compatibles.",
-                    autoEnrollTooltip: "S'inscrit aux quêtes éligibles, non réclamées, non ignorées et non expirées incluses par vos filtres de récompense et de type de quête, détectées pendant que Discord est ouvert.\n\nS'inscrit aux quêtes sans les mettre en file pour l'auto-complétion. Attend les délais de limitation connus. S'arrête en cas d'erreur inconnue, de limitation sans délai de nouvelle tentative ou d'échecs d'inscription répétés.",
-                    autoCompleteTypes: "Auto-compléter certains types de quêtes :",
-                    autoCompleteTypesTooltip: "Les quêtes \"Regarder une vidéo sur mobile\" ne fonctionnent qu'avec les quêtes mobiles permettant l'inscription sur ordinateur. Si l'inscription est limitée au mobile, vous devez d'abord vous inscrire sur votre appareil mobile avant de revenir sur ordinateur et d'actualiser vos quêtes.\n\nToutes les quêtes liées aux vidéos envoient habituellement une trace de pile avec les rapports de progression. Discord sait donc exactement quelles fonctions ont été appelées et peut vérifier que ses propres fonctions ont initié la progression. Questify efface cette trace, mais son absence est tout aussi révélatrice que sa présence.\n\nLes quêtes \"Jouer sur ordinateur\", \"Jouer sur PlayStation\", \"Jouer sur Xbox\", \"Jouer à une activité\" et \"Succès dans une activité\" ne sont disponibles que sur les clients de bureau officiels en raison d'une limitation imposée par Discord. Les clients tiers comme les extensions web, Plextron et d'autres ne prennent pas en charge leur auto-complétion.\n\nToutes les quêtes liées aux jeux envoient habituellement une empreinte du jeu avec les rapports de heartbeat. Discord peut ainsi utiliser les données de dizaines de milliers d'utilisateurs pour déterminer si d'autres utilisent probablement un vrai jeu ou émulent l'exécutable. Il n'existe aucune méthode raisonnable pour falsifier cette valeur ; Questify la laisse donc vide, mais son absence est tout aussi révélatrice qu'une mauvaise falsification.\n\nL'auto-complétion démarre depuis les boutons de quête de la page des quêtes ou via le traitement automatique. Les quêtes sont complétées dans l'ordre de mise en file, sauf si la complétion simultanée est activée ci-dessus.\n\nL'auto-complétion des quêtes est le paramètre dangereux le plus risqué. Activez-le à vos propres risques."
+                    autoEnrollTooltip: "S'inscrit aux quêtes éligibles, visibles, non réclamées, non ignorées et non expirées détectées pendant que Discord est ouvert.\n\nS'inscrit aux quêtes sans les mettre en file pour l'auto-complétion. Attend les délais de limitation connus. S'arrête en cas d'erreurs inconnues, de limitations sans délai de nouvelle tentative ou d'échecs d'inscription répétés.",
+                    autoCompleteTypes: "Terminer automatiquement les quêtes ayant ces combinaisons de récompense et de tâche :",
+                    autoCompleteTypesTooltip: "Les quêtes Regarder une vidéo sur mobile ne fonctionnent que pour les quêtes mobiles auxquelles on peut s'inscrire sur ordinateur. Si l'inscription à une quête est limitée au mobile, tu dois d'abord t'y inscrire sur ton appareil mobile avant de revenir sur ordinateur et d'actualiser tes quêtes.\n\nToutes les quêtes liées aux vidéos envoient normalement une trace de pile avec les rapports de progression. Discord sait donc exactement quelles fonctions ont été appelées et peut vérifier que ses propres fonctions ont déclenché la progression. Questify efface cette trace de pile, mais son absence est tout aussi révélatrice que sa présence.\n\nLes quêtes Jouer sur ordinateur, Jouer sur PlayStation, Jouer sur Xbox, Jouer à une activité et Succès dans une activité ne sont disponibles que sur les clients de bureau officiels en raison d'une limitation imposée par Discord. Les clients tiers comme les extensions web, Plextron et d'autres ne permettent pas l'auto-complétion de ces types de quêtes.\n\nToutes les quêtes liées aux jeux envoient normalement une empreinte du jeu avec les rapports de heartbeat. Discord peut donc utiliser les données de dizaines de milliers d'utilisateurs pour déterminer si d'autres utilisateurs utilisent probablement un vrai jeu ou émulent l'exécutable. Il n'existe aucune méthode raisonnable pour falsifier cette valeur, donc Questify la laisse vide, mais son absence est tout aussi révélatrice qu'une valeur mal falsifiée.\n\nLes combinaisons de récompense et de tâche sélectionnées s'appliquent aux quêtes mises en file manuellement comme à celles démarrées automatiquement. L'auto-complétion démarre depuis les boutons de quête de la page des quêtes ou via le traitement automatique. Les quêtes sont terminées dans l'ordre de mise en file, sauf si la complétion simultanée est activée ci-dessus.\n\nL'auto-complétion des quêtes est le paramètre dangereux le plus risqué. Active-le à tes risques et périls.",
+                    stagger: "Échelonner les quêtes auto-complétées successivement avec des délais de 5s à 3m :",
+                    staggerTooltip: "Attend un délai aléatoire de 5 secondes à 3 minutes après la fin d'une quête avant de démarrer la quête suivante de la file.\n\nCe paramètre ne s'applique qu'à l'auto-complétion successive et n'a aucun effet lorsque la complétion simultanée est activée ci-dessous.",
+                    autoCompleteTypesPlaceholder: "Rechercher des combinaisons de récompense et de tâche..."
                 },
                 questNotifications: {
                     title: "Notifications des quêtes",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "Afficher une notification lorsque de nouvelles quêtes sont détectées :",
                     soundOnNew: "Jouer un son lorsque de nouvelles quêtes sont détectées :",
                     notifyOnNewExcluded: "Afficher une notification lorsque de nouvelles quêtes exclues sont détectées :",
-                    notifyOnNewExcludedTooltip: "Certaines quêtes sont exclues de votre liste de quêtes disponibles en raison de restrictions régionales ou de plateforme.\n\nLorsque cette option est activée, Questify récupère leurs configurations, applique vos filtres de types de quêtes et de récompenses, affiche les données résolues des quêtes exclues dans la console et montre une notification distincte pour les quêtes exclues correspondantes.",
+                    notifyOnNewExcludedTooltip: "Certaines quêtes sont exclues de ta liste de quêtes disponibles en raison de restrictions de région ou de plateforme.\n\nLorsque cette option est activée, Questify récupère leurs configurations de quête, applique tes filtres de pertinence des quêtes, affiche dans la console les données résolues des quêtes exclues et affiche une notification séparée pour les quêtes exclues correspondantes.",
                     soundOnNewExcluded: "Jouer un son lorsque de nouvelles quêtes exclues sont détectées :",
-                    soundOnNewExcludedTooltip: "Certaines quêtes sont exclues de votre liste de quêtes disponibles en raison de restrictions régionales ou de plateforme.\n\nLorsqu'un son est sélectionné, Questify récupère leurs configurations, applique vos filtres de types de quêtes et de récompenses, affiche les données résolues des quêtes exclues dans la console et joue ce son pour les quêtes exclues correspondantes.",
+                    soundOnNewExcludedTooltip: "Certaines quêtes sont exclues de ta liste de quêtes disponibles en raison de restrictions de région ou de plateforme.\n\nLorsqu'un son est sélectionné, Questify récupère leurs configurations de quête, applique tes filtres de pertinence des quêtes, affiche dans la console les données résolues des quêtes exclues et joue ce son pour les quêtes exclues correspondantes.",
                     fetchInterval: "Intervalle de récupération des quêtes :",
                     fetchIntervalTooltip: "Discord ne récupère les quêtes qu'au chargement et lorsque vous visitez la page des quêtes.\n\nCet intervalle récupère périodiquement les quêtes tant que le client reste ouvert, afin que les indicateurs du bouton des quêtes et les alertes de nouvelles quêtes restent à jour tout au long de la journée.\n\nCela ne fonctionne que s'il est activé et si les paramètres du bouton ou des notifications des quêtes rendent une récupération périodique utile.",
                     disabled: "DÉSACTIVÉ",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "Si désactivé, la page des quêtes s'ouvre à chaque fois avec l'option de tri Questify.",
                     rememberFilters: "Mémoriser les filtres sélectionnés de la page des quêtes :",
                     rememberFiltersTooltip: "Si désactivé, la page des quêtes s'ouvre à chaque fois sans filtre de tâche ou de récompense."
+                },
+                questRelevancy: {
+                    termsTooltip: "Sépare les termes par des virgules. La correspondance ne tient pas compte de la casse.\n\nDes préfixes stricts facultatifs limitent un terme à un champ :\nname: ou quest: correspond au nom de la quête.\ngame: ou title: correspond au titre du jeu.\npub: ou publisher: correspond à l'éditeur du jeu.\n\nLes termes sans préfixe correspondant vérifient les trois champs.",
+                    title: "Pertinence des quêtes",
+                    description: "Filtre les quêtes éligibles aux différents paramètres de Questify. Les quêtes en file d'attente, en cours d'auto-complétion, terminées ou ayant une progression de l'utilisateur sont exemptées de ces filtres.",
+                    preventNotifications: "Empêcher les notifications",
+                    hideQuests: "Masquer des quêtes",
+                    preventCombinations: "Les quêtes correspondant aux combinaisons de récompense et de tâche sélectionnées seront ignorées par la visibilité du bouton de quêtes, le compteur du badge et les alertes de nouvelles quêtes.",
+                    preventTerms: "Les quêtes dont le nom, le titre du jeu ou l'éditeur contient l'un de ces termes seront ignorées par la visibilité du bouton de quêtes, le compteur du badge et les alertes de nouvelles quêtes.",
+                    hiddenCombinations: "Les quêtes correspondant aux combinaisons de récompense et de tâche sélectionnées seront masquées de la page des quêtes et ignorées par tous les paramètres de Questify, y compris les alertes et l'auto-complétion.",
+                    hiddenTerms: "Les quêtes dont le nom, le titre du jeu ou l'éditeur contient l'un de ces termes seront masquées de la page des quêtes et ignorées par tous les paramètres de Questify, y compris les alertes et l'auto-complétion.",
+                    termsPlaceholder: "Sépare les termes par des virgules. La correspondance ne tient pas compte de la casse."
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "Tout désactiver",
                     description: "Désactive toutes les fonctionnalités des quêtes."
-                },
-                disableRelocationNotices: {
-                    label: "Désactiver les avis de déplacement",
-                    description: "Désactive les avis de déplacement des quêtes sur la page Découvrir."
                 },
                 disableSponsoredBanner: {
                     label: "Désactiver la bannière sponsorisée",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "Auto-compléter simultanément",
-                    description: "Complète les quêtes simultanément plutôt que successivement."
+                    description: "Auto-compléter les quêtes simultanément plutôt que successivement."
                 },
                 completeVideoQuestsQuicker: {
                     label: "Compléter les quêtes vidéo plus vite",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "Types de quêtes à auto-compléter",
-                    description: "Les types de quêtes à auto-compléter en arrière-plan."
+                    description: "Quelles combinaisons de récompense et de tâche auto-compléter."
                 },
                 questButton: {
                     label: "Bouton des quêtes",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Affichage du bouton des quêtes",
                     description: "Le type d'affichage du bouton des quêtes dans la liste des serveurs."
-                },
-                questButtonIncludedTypes: {
-                    label: "Types inclus du bouton des quêtes",
-                    description: "Les types de récompenses et de quêtes à inclure dans le décompte affiché sur le bouton des quêtes."
                 },
                 questButtonIndicator: {
                     label: "Indicateur du bouton des quêtes",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "Complétion automatique des quêtes",
                     description: "S'inscrire automatiquement aux quêtes disponibles éligibles avec des types de tâches pris en charge et activés, puis les compléter, lors des récupérations réussies pendant que Discord est ouvert."
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "Échelonner les auto-complétions successives",
+                    description: "Échelonner les quêtes auto-complétées successivement avec des délais de 5s à 3m."
+                },
+                questRelevancy: {
+                    label: "Pertinence des quêtes",
+                    description: "Filtre les quêtes éligibles aux différents paramètres de Questify."
+                },
+                preventNotificationCombinations: {
+                    label: "Combinaisons sans notification",
+                    description: "Combinaisons de récompense et de tâche ignorées par la visibilité du bouton de quêtes, le compteur du badge et les alertes de nouvelles quêtes."
+                },
+                preventNotificationTerms: {
+                    label: "Termes sans notification",
+                    description: "Termes séparés par des virgules ignorés par la visibilité du bouton de quêtes, le compteur du badge et les alertes de nouvelles quêtes."
+                },
+                hiddenQuestCombinations: {
+                    label: "Combinaisons de quêtes masquées",
+                    description: "Combinaisons de récompense et de tâche masquées de la page des quêtes et ignorées par tous les paramètres de Questify."
+                },
+                hiddenQuestTerms: {
+                    label: "Termes de quêtes masqués",
+                    description: "Termes séparés par des virgules masqués de la page des quêtes et ignorés par tous les paramètres de Questify."
                 }
             },
             text: {
                 clearQuestQueue: "Vider la file des quêtes",
-                hideIncompleteQuestsWith: "Masquer les quêtes incomplètes au statut non réclamé ou ignoré quand aucune tâche d'achèvement automatique n'est prise en charge sur cette plateforme et activée dans la liste des types de quête. Les quêtes réclamées, expirées et terminées sont exclues. Utilise les options d'ordre des statuts masqués pour masquer celles-ci.",
+                hideIncompleteQuestsWith: "Masquer les quêtes incomplètes au statut non réclamé ou ignoré lorsqu'aucune combinaison de récompense et de tâche n'est prise en charge sur cette plateforme et activée dans la liste d'auto-complétion. Les quêtes réclamées, expirées, terminées, en file d'attente, en cours d'auto-complétion et en cours sont exemptées. Utilise les options d'états masqués de l'ordre pour masquer ces quêtes.",
                 discordForcesYouTo: "Discord t'oblige à garder le client au premier plan pour que les quêtes vidéo lisent leur vidéo.",
                 hideNonAutoCompletable: "Masquer les quêtes non achevables automatiquement :",
                 preventVideoQuestsFrom: "Empêcher les quêtes vidéo de se mettre en pause en cas de perte de focus :",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "La sanction consiste en une perte temporaire ou permanente de l'accès aux quêtes et à leurs récompenses.",
                 questBanSystem: "Discord a mis en place un système de bannissement des quêtes qui limitera temporairement ou définitivement votre accès aux quêtes et à leurs récompenses s'il détecte que vous les complétez par des moyens non officiels. Modifier la complétion des quêtes va à l'encontre de leurs",
                 begunPunishing: "Discord a commencé à sanctionner les utilisateurs de scripts et de plugins qui modifient la complétion des quêtes. Modifier la complétion des quêtes va à l'encontre de leurs",
-                dueToRateLimits: " en raison des limites de débit"
+                dueToRateLimits: " en raison des limites de débit",
+                showHiddenQuests: "Afficher les quêtes masquées"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "Correctifs de partage d'écran Web",
-            description: "Supprime la limite de débit de 2500 kbps sur les clients Chromium et Vesktop, active l'audio stéréo des streams avec un débit plus élevé, augmente le débit de départ des streams, utilise l'encodage H264 matériel et corrige l'utilisation du CPU qui augmente sans fin pendant le partage d'écran.",
+            description: "Supprime la limite de débit de 2500 kbps sur les clients Chromium et Vesktop, active l'audio stéréo des streams avec un débit plus élevé, augmente le débit initial des streams, utilise l'encodage matériel H264, corrige l'utilisation du CPU qui augmente sans fin pendant le partage d'écran et empêche la lecture audio locale pendant la génération des miniatures.",
             option: {
                 experimentalAV1Support: {
                     label: "Support expérimental AV1",

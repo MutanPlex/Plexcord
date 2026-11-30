@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "Minimum pencere boyutunu devre dışı bırak",
                 description: "Pencereyi Discord'un minimum boyutundan bile küçük olacak şekilde istediğin boyuta getirmeni sağlar"
             },
-            enableBackgroundRendering: {
-                label: "Arka Planda Oluşturmayı Etkinleştir",
-                description: "Uygulama penceresi tam olarak odakta olmasa bile güncellenmeye devam eder"
+            disableBackgroundOptimization: {
+                label: "Arka Plan Optimizasyonunu Devre Dışı Bırak",
+                description: "Uygulama penceresi tam odakta olmasa bile güncellenmeye devam eder. Discord'un bellekten atılması / bağlantının kopması sorununu çözer"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "Yama Yardımcısı",
-        description: "Plexcord eklentileri için yamalar oluşturmanıza yardımcı olan bir geliştirici aracı.",
         fullPatch: {
             label: "Tam Yama",
-            description: "Alanları doldurmak için tam JSON yamanızı buraya yapıştırın"
+            description: "Tam bir patch'i buraya yapıştır. Değiştirme dizileri bu alanda düzenlenir."
         },
         find: "Bul",
         match: "Eşleşme",
         replacement: "Değiştir",
-        preview: "Önizleme",
-        generatedCode: "Oluşturulan Kod",
         group: "Grup",
-        diff: "Fark",
         module: "Modül",
         compile: "Derle",
         compiled: "Derleme başarılı",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "Eşleşme bulunamadı. Belki de o modül tembel (lazy) yükleniyordur.",
             multipleMatch: "Birden fazla eşleşme bulundu. Lütfen daha spesifik bir arama deseni kullanın.",
-            noFind: "'Bul' alanı yok.",
-            noReplacement: "'Değiştir' alanı yok.",
-            invalidReplacement: "Değiştir alanı geçersiz",
-            replacementMatch: "'replacement.match' alanı yok",
-            replacementReplace: "'replacement.replace' alanı yok",
-            replacementMustFunction: "Değiştirme bir fonksiyon olmalıdır"
+            replacementMustFunction: "Değiştirme bir fonksiyon olmalıdır",
+            invalidFind: "'find' içinde bir string veya RegExp bekleniyordu",
+            noReplacements: "Test edilecek değiştirme yok",
+            replacementInvalidMatch: "{{index}}. değiştirme için eşleşme olarak bir string veya RegExp gerekli",
+            replacementInvalidReplace: "{{index}}. değiştirme için değiştirme değeri olarak bir string veya fonksiyon gerekli",
+            noEffect: "Hiçbir etkisi olmadı"
         },
         cheatSheet: {
-            title: "Kopya Kağıdı",
+            title: "Değiştirme sözdizimi",
             identifiers: "Tanımlayıcılarla (değişken adları, sınıf adları vb.) eşleşen özel regex kaçış dizisi",
             dollar: "$ ekler",
             entireMatch: "Tüm eşleşmeyi ekler",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "Değiştirmeyi fonksiyon olarak işle",
             description: "'Değiştirme' bu etkinleştirildiğinde bir fonksiyon olarak değerlendirilecektir."
-        }
+        },
+        compileAll: "Tüm değiştirmeleri derle",
+        replacementIndex: "Değiştirme {{index}}",
+        replacementPreview: "Değiştirme önizlemesi",
+        diffTruncated: "Diff önizlemesi kısaltıldı.",
+        code: "Kod"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "Şimdi yeniden başlat",
                 cancel: "Daha sonra!"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "@time'ın 24m veya 2 hours gibi süreleri ve UTC 02:45, 0300 GMT+2 veya Europe/Berlin 15:00 gibi saat dilimli zamanları almasını sağlar."
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,9 +3628,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "Discord profilinize tamamen özelleştirilebilir bir Rich Presence (Oyun durumu) ekleyin",
             goTo: "{{portal}} adresine giderek bir uygulama oluşturun ve uygulama kimliğini (Application ID) alın.",
-            upload: "Rich Presence sekmesinden görseller yükleyerek görsel anahtarlarını (image key) alın.",
-            image: "Bir görsel bağlantısı kullanmak istiyorsanız, görselinizi indirin ve {{imgur}} sitesine yükleyin, ardından görselin üzerine sağ tıklayıp 'Resim adresini kopyala' seçeneğini kullanarak bağlantıyı alın.",
-            button: "Profilinizde kendi butonlarınızı göremezsiniz, ancak diğer herkes onları normal şekilde görebilir.",
+            button: "Kendi butonlarını profilinde göremezsin ama diğer herkes onları sorunsuz görebilir.",
             font: "Bazı garip unicode yazılar ('𝖇ö𝖞𝖑𝖊 𝖞𝖆𝖟ı𝖑𝖆𝖗') Rich Presence’in görünmemesine neden olabilir, bunun yerine normal harfler kullanmayı deneyin.",
             placeholder: "Bir değer girin",
             select: "Bir seçenek seçin",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "Uygulama Kimliği",
-                    description: "Uygulama kimliği (zorunlu)"
+                    label: "Uygulama ID (isteğe bağlı)",
+                    description: "Uygulama ID'si (isteğe bağlı)"
                 },
                 appName: {
                     label: "Uygulama Adı",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Durumu Etkinleştir"
                 }
             },
-            toast: {
-                savedPresetName: "{{name}} ön ayarı kaydedildi.",
-                loadedPresetName: "{{name}} ön ayarı yüklendi.",
-                deletedPresetSelectedpreset: "{{selectedPreset}} ön ayarı silindi."
-            },
             text: {
-                presetName: "Ön ayar adı",
-                selectAPreset: "Bir ön ayar seç",
                 streamLinkTwitchOr: "Yayın Bağlantısı (Twitch veya YouTube, yalnızca etkinlik türü Yayında ise)",
-                presets: "Ön Ayarlar",
-                save: "Kaydet",
-                load: "Yükle",
                 delete: "Sil",
-                noSavedPresetsYet: "Henüz kayıtlı ön ayar yok.",
                 showCustomRpc: "Özel RPC'yi Göster",
                 customRpcDisabled: "Özel RPC devre dışı",
                 theEnablePresenceSetting: "\"Durumu Etkinleştir\" ayarı kapalı, bu yüzden durumun gösterilmeyecek. İstemeden olduysa aşağıdan etkinleştir.",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Discord Geliştirici Portalı",
                 imgur: "Imgur",
                 enableActivitySharing: "Etkinlik Paylaşımını Etkinleştir"
+            },
+            profile: {
+                newProfile: "Yeni profil",
+                deleteProfile: "Profili sil",
+                deleteConfirm: "\"{{name}}\" silinsin mi?",
+                profile: "Profil",
+                selectProfile: "Bir profil seç",
+                unnamed: "Adsız profil",
+                addProfile: "Profil ekle",
+                profileName: "Profil adı",
+                rpcProfile: "RPC profili"
+            },
+            help: {
+                images: "Görseller",
+                imageLinkIntro: "Bir görsel bağlantısı kullanmak için önce görseli Imgur'a yüklemen gerekir:",
+                imageLinkStep1: "{{imgur}} adresine git ve görselini yükle.",
+                imageLinkStep2: "Yüklendikten sonra görsele sağ tıkla ve 'Resim adresini kopyala'ya tıkla.",
+                imageLinkStep3: "Kopyalanan bağlantıyı görsel bağlantın olarak kullan.",
+                assetsIntro: "Uygulama varlıklarını kullanmak için:",
+                assetsStep2: "'Rich Presence' sekmesine git ve görsellerini yükle.",
+                warning: "Uyarı"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "sunucu"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "Görünen Ad",
+                avatar: "Avatar",
+                banner: "Afiş",
+                profile: "Profil"
+            },
+            guild: {
+                hideNicknames: "Sunucu takma adlarını gizle",
+                preferNicknames: "Sunucu takma adlarını geçersiz kılmaya tercih et",
+                hideAvatars: "Sunucu avatarlarını gizle",
+                preferAvatars: "Sunucu avatarlarını geçersiz kılmaya tercih et",
+                hideBanners: "Sunucu afişlerini gizle",
+                preferBanners: "Sunucu afişlerini geçersiz kılmaya tercih et"
+            },
+            tag: {
+                default: "Varsayılan",
+                app: "Uygulama",
+                official: "Resmi",
+                server: "Sunucu",
+                originalPoster: "Gönderi Sahibi",
+                hide: "Etiketi gizle"
+            },
+            modal: {
+                resetColour: "Rengi Sıfırla",
+                chooseImage: "Görsel Seç",
+                resetImage: "Görseli Sıfırla",
+                avatarImage: "Avatar Görseli",
+                bannerImage: "Afiş Görseli",
+                avatarPreview: "Avatar önizlemesi",
+                bannerPreview: "Afiş önizlemesi",
+                avatarUrl: "Avatar görseli URL'si",
+                bannerUrl: "Afiş görseli URL'si",
+                avatarUrlPlaceholder: "İsteğe bağlı avatar URL'si",
+                bannerUrlPlaceholder: "İsteğe bağlı afiş URL'si",
+                usernameColour: "Kullanıcı Adı Rengi",
+                overrideRoleColour: "Sunucu rol renklerini geçersiz kıl",
+                overrideRoleColourDescription: "Kullanıcının renkli bir rolü olsa bile özel kullanıcı adı rengini kullan.",
+                defaultAvatarPreview: "Varsayılan avatar önizlemesi",
+                usingDefaultAvatar: "Discord'un varsayılan avatarı kullanılıyor.",
+                useDefaultAvatar: "Discord'un varsayılan avatarını kullan",
+                useDefaultAvatarDescription: "Bu kullanıcı için her sunucuda ve DM'de varsayılan Discord avatarını göster.",
+                bannerColour: "Afiş Rengi",
+                pronouns: "Zamirler",
+                pronounsPlaceholder: "Zamirleri gir",
+                messageTag: "Mesaj Etiketi",
+                title: "{{username}} Kullanıcısını Düzenle",
+                resetAll: "Tümünü Sıfırla",
+                save: "Kaydet"
+            },
+            error: {
+                urlScheme: "Görsel URL'leri http:// veya https:// ile başlamalıdır.",
+                imageType: "Bir PNG, JPEG, GIF, WebP veya AVIF görseli seç.",
+                imageSize: "Görseller en fazla 10 MB olmalıdır.",
+                imageDecode: "Seçilen dosya bir görsel olarak çözümlenemedi.",
+                backupImageUrl: "Yedek geçersiz bir görsel URL'si içeriyor.",
+                backupFormat: "Yedek, kullanıcı ID'lerini görsellerle eşleyen bir JSON nesnesi olmalıdır.",
+                backupUserId: "Yedek geçersiz bir kullanıcı ID'si içeriyor.",
+                backupEntry: "Her yedek girdisi bir avatar veya afiş içermelidir."
+            },
+            toast: {
+                saved: "Kullanıcı düzenlemeleri kaydedildi."
+            },
+            backup: {
+                description: "Yerel avatarları ve afişleri yedekle. İçe aktarma, eşleşen görselleri kullanıcı ID'sine göre değiştirir.",
+                import: "Görselleri İçe Aktar",
+                importedOne: "1 kullanıcı için görseller içe aktarıldı.",
+                imported: "{{count}} kullanıcı için görseller içe aktarıldı.",
+                export: "Görselleri Dışa Aktar"
+            },
+            cosmetics: {
+                decoration: "Avatar Süsü",
+                profileEffect: "Profil Efekti",
+                nameplate: "İsim Plakası",
+                profileFrame: "Profil Çerçevesi",
+                reset: "Sıfırla",
+                error: {
+                    noLink: "Bir Discord Mağazası paylaşım bağlantısı yapıştır veya bir SKU ID'si gir.",
+                    shopItem: "Bu mağaza ürünü yüklenemedi.",
+                    unsupported: "Bu mağaza ürününde desteklenen kozmetik yok.",
+                    noUserId: "Bir Discord kullanıcı ID'si gir.",
+                    noCosmetics: "Bu kullanıcının kopyalanacak kuşanılmış kozmetiği yok.",
+                    profile: "Bu kullanıcının profili yüklenemedi."
+                },
+                title: "Kozmetik Geçersiz Kılmaları",
+                shopTitle: "Mağazadan Ekle",
+                shopLink: "Mağaza bağlantısı veya SKU ID'si",
+                applyItem: "Ürünü Uygula",
+                copyTitle: "Bir Kullanıcıdan Kopyala",
+                userId: "Kullanıcı ID'si",
+                copy: "Kozmetikleri Kopyala"
+            },
+            context: {
+                editUser: "Kullanıcıyı Düzenle"
+            },
+            name: "EditUsers",
+            description: "Kullanıcıların Discord istemcinde nasıl görüneceğini özelleştir."
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "Oynatıcı(lar)ın Üstünde",
                     below: "Oynatıcı(lar)ın Altında"
                 },
-                lyricsProvider: {
-                    label: "Şarkı Sözü Sağlayıcısı",
-                    description: "Şarkı sözlerinin alındığı kaynak",
-                    spotify: "Spotify (Musixmatch)",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "Spotify Şarkı Sözü API Temel URL'si",
-                    description: "Özel örnek temel URL'si (örneğin: http://localhost:8080)."
-                },
                 translateTo: {
                     label: "Diline Çevir",
                     description: "Şarkı sözlerini çevir — Bunu değiştirmek mevcut çevirileri temizler",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "Hiçbiri",
                     translate: "Çevir",
                     romanize: "Romanize Et"
-                },
-                fallbackProvider: {
-                    label: "Yedek Sağlayıcı",
-                    description: "Bir şarkı sözü sağlayıcısı başarısız olursa diğerini dene"
                 },
                 showFailedToasts: {
                     label: "Başarısız Bildirimlerini Göster",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "Şimdi Tamamla",
                 complete: "Tamamla ({{time}})",
                 resume: "Devam Et ({{time}})",
-                completed: "Tamamlandı"
+                completed: "Tamamlandı",
+                startingIn: "{{time}} içinde başlıyor",
+                waiting: "Bekleniyor ({{time}})"
             },
             reward: {
                 orbs: "{{status}}: {{orbQuantity}} Orb.",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "Alınmamış Göstergesi:",
                     unclaimedIndicatorTooltip: "Hap, Görev Butonunun yanında Discord'un okunmamış tarzı işaretini gösterir.\n\nRozet, ilgili alınmamış Görev ödüllerinin sayısını gösterir.\n\nİkisi, hap ve rozeti birlikte gösterir.\n\nHiçbiri, alınmamış göstergelerini gizler.",
                     badgeColor: "Rozet Rengi:",
-                    relevancy: "Görev Uygunluğu",
-                    includedRewardTypes: "Dahil Edilen Ödül Türleri:",
-                    includedRewardTypesTooltip: "Buton görünürlüğü, rozet sayısı ve uyarı davranışı belirlenirken yalnızca bu ödül türlerine sahip Görevleri alınmamış olarak say.",
-                    includedQuestTypes: "Dahil Edilen Görev Türleri:",
-                    includedQuestTypesTooltip: "Buton görünürlüğü, rozet sayısı ve uyarı davranışı belirlenirken yalnızca bu görev türlerine sahip Görevleri alınmamış olarak say.",
                     display: {
                         always: "Her Zaman",
                         unclaimed: "Alınmamış",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "Görev işlevselliğini tamamen devre dışı bırak:",
                     disableEverythingTooltip: "Bu, tüm eklenti geliştirmelerini devre dışı bırakır, Görevler sayfasını ve Discord genelindeki Görev öğelerini gizler ve Discord'un Görev verilerini getirmesini engeller. Orb'lar ikincil para birimi olarak mağazaya sıkı sıkıya bağlı olduğundan bu, mağazayı etkilemez.",
                     disableSpecific: "Belirli özellikleri devre dışı bırak:",
-                    disableSpecificTooltip: "Sponsorlu Afiş, Görevler sayfasının üstündeki ücretli Görev afişidir.\n\nTaşınma Bildirimleri, Keşfet sayfasında olduğu gibi Görevlerin DM'lere taşındığını belirten göstergelerdir.\n\nArkadaş Listesi Tanıtımı, sunucu paylaştığınız bir kullanıcı aktif Görevi olan bir oyun oynarken Arkadaş Listenizin \"Şimdi Aktif\" bölümünde görünen bir karttır.\n\nÜye Listesi Tanıtımı, bir sunucunun Üye Listesinde aktif Görevi olan bir oyun oynayan üyelerin yanında görünen bir simgedir.\n\nHesap Paneli Tanıtımı, kullanıcı hesap panelinizin üstünde görünen ücretli bir Görev tanıtımıdır.\n\nHesap Paneli İlerlemesi, kullanıcı hesap panelinizin üstünde gösterilen aktif veya tamamlanmış Görev ilerlemesidir.\n\nGörev ve Orb Rozetleri, birinin en az bir Görevi tamamladığını veya Orb rozetini satın aldığını gösteren kullanıcı profillerindeki rozetlerdir.",
+                    disableSpecificTooltip: "Sponsorlu Afiş, Görevler sayfasının üstündeki ücretli bir görev afişidir.\n\nArkadaş Listesi Tanıtımı, sunucu paylaştığın bir kullanıcı aktif görevi olan bir oyun oynarken Arkadaş Listendeki \"Şimdi Aktif\" bölümünde görünen bir karttır.\n\nÜye Listesi Tanıtımı, aktif görevi olan bir oyun oynayan üyelerin yanında sunucunun Üye Listesinde görünen bir simgedir.\n\nHesap Paneli Tanıtımı, kullanıcı hesap panelinin üstünde görünen ücretli bir görev tanıtımıdır.\n\nHesap Paneli İlerlemesi, kullanıcı hesap panelinin üstünde gösterilen aktif veya tamamlanmış görev ilerlemesidir.\n\nGörev ve Orbs Rozetleri, birisi en az bir görevi tamamladığında veya Orbs rozetini satın aldığında kullanıcı profillerinde görünen rozetlerdir.",
                     disableOptions: {
                         sponsoredBanner: "Sponsorlu Afiş",
-                        relocationNotices: "Taşınma Bildirimleri",
                         friendsListPromo: "Arkadaş Listesi Tanıtımı",
                         membersListPromo: "Üye Listesi Tanıtımı",
                         accountPanelPromo: "Hesap Paneli Tanıtımı",
@@ -8567,11 +8660,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                     resumeInterrupted: "Yeniden yükleme veya yeniden başlatmadan sonra kesintiye uğrayan otomatik tamamlamaları sürdür:",
                     resumeInterruptedTooltip: "Bu ayar, yeniden yüklemeler veya yeniden başlatmalar nedeniyle kesintiye uğrayan otomatik tamamlamaları, henüz başlamamış ancak kuyruğa alınmış Görevleri yeniden kuyruğa almak dahil, otomatik olarak sürdürür.",
                     autoProcess: "Uyumlu Görevleri otomatik tamamlama için otomatik işle:",
-                    autoProcessTooltip: "Discord çalışırken tespit edilen, ödül ve Görev türü filtrelerine dahil olan uygun, alınmamış, yok sayılmamış ve süresi dolmamış Görevleri tamamlar. Yalnızca aşağıda etkinleştirilen desteklenen görev türleri dahil edilir.\n\nUyumlu Görevleri otomatik tamamlama kuyruğuna almadan önce bunlara otomatik olarak kaydolur. Bilinen hız sınırı bekleme sürelerini bekler. Bilinmeyen hatalarda, yeniden deneme süresi olmayan hız sınırlarında veya tekrarlanan kayıt hatalarında durur.",
+                    autoProcessTooltip: "Discord çalışırken algılanan uygun, görünür, alınmamış, yok sayılmamış ve süresi dolmamış görevleri tamamlar. Yalnızca aşağıda etkinleştirilmiş desteklenen ödül ve görev türü kombinasyonları dahil edilir.\n\nUyumlu görevleri otomatik tamamlama sırasına almadan önce otomatik olarak kaydolur. Bilinen hız sınırı bekleme sürelerini bekler. Bilinmeyen hatalarda, yeniden deneme süresi olmayan hız sınırlarında veya tekrarlanan kayıt hatalarında durur.",
                     autoEnroll: "Uyumlu Görevlere otomatik olarak kaydol.",
-                    autoEnrollTooltip: "Discord çalışırken tespit edilen, ödül ve Görev türü filtrelerine dahil olan uygun, alınmamış, yok sayılmamış ve süresi dolmamış Görevlere kaydolur.\n\nGörevleri otomatik tamamlama kuyruğuna almadan kaydolur. Bilinen hız sınırı bekleme sürelerini bekler. Bilinmeyen hatalarda, yeniden deneme süresi olmayan hız sınırlarında veya tekrarlanan kayıt hatalarında durur.",
-                    autoCompleteTypes: "Belirli Görev türlerini otomatik tamamla:",
-                    autoCompleteTypesTooltip: "Mobilde Video İzle Görevleri yalnızca masaüstünden kaydolunabilen mobil Görevlerde çalışır. Bir Göreve kayıt mobille sınırlıysa, masaüstüne dönüp Görevlerinizi yenilemeden önce mobil cihazınızdan ona kaydolmalısınız.\n\nVideoyla ilgili tüm Görevler genellikle ilerleme raporlarıyla birlikte bir yığın izi (stack trace) gönderir. Bu, Discord'un tam olarak hangi fonksiyonların çağrıldığını bileceği ve dolayısıyla ilerlemeyi kendi fonksiyonlarının başlattığını doğrulayabileceği anlamına gelir. Questify bu yığın izini siler, ancak yokluğu da varlığı kadar ele verici olacaktır.\n\nMasaüstünde Oyna, PlayStation'da Oyna, Xbox'ta Oyna, Etkinlik Oyna ve Etkinlikte Başarım Görevleri, Discord'un getirdiği bir kısıtlama nedeniyle yalnızca resmi masaüstü istemcilerinde kullanılabilir. Web eklentileri, Plextron ve diğerleri gibi 3. taraf istemciler bu Görev türlerinin otomatik tamamlanmasını desteklemez.\n\nOyunla ilgili tüm Görevler genellikle heartbeat raporlarıyla birlikte bir oyun parmak izi gönderir. Bu, Discord'un on binlerce kullanıcının verilerini kullanarak diğer kullanıcıların gerçek bir oyun mu kullandığını yoksa çalıştırılabilir dosyayı mı taklit ettiğini belirleyebileceği anlamına gelir. Bu değeri taklit etmenin makul bir yolu yoktur, bu yüzden Questify onu boş bırakır, ancak yokluğu da değeri kötü taklit etmek kadar ele verici olacaktır.\n\nOtomatik tamamlama, Görevler sayfasındaki Görev butonlarından veya otomatik işlemeden başlar. Yukarıdaki eşzamanlı tamamlama etkin değilse, Görevler kuyruğa alındıkları sırayla tamamlanır.\n\nGörevleri otomatik tamamlamak, mevcut en riskli tehlikeli ayardır. Riski size ait olmak üzere etkinleştirin."
+                    autoEnrollTooltip: "Discord çalışırken algılanan uygun, görünür, alınmamış, yok sayılmamış ve süresi dolmamış görevlere kaydolur.\n\nGörevlere otomatik tamamlama sırasına almadan kaydolur. Bilinen hız sınırı bekleme sürelerini bekler. Bilinmeyen hatalarda, yeniden deneme süresi olmayan hız sınırlarında veya tekrarlanan kayıt hatalarında durur.",
+                    autoCompleteTypes: "Bu ödül ve görev türü kombinasyonlarına sahip görevleri otomatik tamamla:",
+                    autoCompleteTypesTooltip: "Mobilde Video İzle görevleri yalnızca masaüstünden kaydolunabilen mobil görevlerde çalışır. Bir göreve kayıt mobille sınırlıysa, masaüstüne dönüp görevlerini yenilemeden önce mobil cihazından o göreve kaydolman gerekir.\n\nVideo ile ilgili tüm görevler genellikle ilerleme raporlarıyla birlikte bir stack trace gönderir. Bu, Discord'un hangi fonksiyonların çağrıldığını tam olarak bileceği ve ilerlemeyi kendi fonksiyonlarının başlattığını doğrulayabileceği anlamına gelir. Questify bu stack trace'i siler, ancak yokluğu da varlığı kadar ele vericidir.\n\nMasaüstünde Oyna, PlayStation'da Oyna, Xbox'ta Oyna, Etkinlik Oyna ve Etkinlikte Başarım görevleri Discord'un getirdiği bir kısıtlama nedeniyle yalnızca resmi masaüstü istemcilerinde kullanılabilir. Web eklentileri, Plextron ve benzeri üçüncü taraf istemciler bu görev türlerinin otomatik tamamlanmasını desteklemez.\n\nOyunla ilgili tüm görevler genellikle heartbeat raporlarıyla birlikte bir oyun parmak izi gönderir. Bu, Discord'un on binlerce kullanıcının verilerini kullanarak diğer kullanıcıların muhtemelen gerçek bir oyun mu kullandığını yoksa çalıştırılabilir dosyayı mı taklit ettiğini belirleyebileceği anlamına gelir. Bu değeri taklit etmenin makul bir yolu yoktur, bu yüzden Questify onu boş bırakır, ancak yokluğu da kötü taklit edilmiş bir değer kadar ele vericidir.\n\nSeçilen ödül ve görev türü kombinasyonları hem elle sıraya alınan hem de otomatik başlatılan görevlere uygulanır. Otomatik tamamlama, Görevler sayfasındaki görev butonlarından veya otomatik işlemden başlar. Yukarıda eşzamanlı tamamlama etkin değilse görevler sıraya alındıkları sırayla tamamlanır.\n\nGörevleri otomatik tamamlamak mevcut en riskli tehlikeli ayardır. Riski sana ait olmak üzere etkinleştir.",
+                    stagger: "Sırayla otomatik tamamlanan görevleri 5sn-3dk gecikmelerle aralıklandır:",
+                    staggerTooltip: "Bir görev bittikten sonra sıradaki görevi başlatmadan önce 5 saniye ile 3 dakika arasında rastgele bir süre bekler.\n\nBu ayar yalnızca sıralı otomatik tamamlamaya uygulanır ve aşağıda eşzamanlı tamamlama etkinse hiçbir etkisi olmaz.",
+                    autoCompleteTypesPlaceholder: "Ödül ve görev türü kombinasyonlarında ara..."
                 },
                 questNotifications: {
                     title: "Görev Bildirimleri",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "Yeni Görevler bulunduğunda bildirim göster:",
                     soundOnNew: "Yeni Görevler bulunduğunda ses çal:",
                     notifyOnNewExcluded: "Yeni hariç tutulan Görevler bulunduğunda bildirim göster:",
-                    notifyOnNewExcludedTooltip: "Bazı Görevler bölge veya platform kısıtlamaları nedeniyle mevcut Görevler listenizden hariç tutulur.\n\nEtkinleştirildiğinde Questify, bunların Görev yapılandırmalarını getirir, dahil ettiğiniz Görev ve ödül türü filtrelerini uygular, çözümlenen hariç tutulan Görev verilerini konsola yazdırır ve eşleşen hariç tutulan Görevler için ayrı bir bildirim gösterir.",
+                    notifyOnNewExcludedTooltip: "Bazı görevler bölge veya platform kısıtlamaları nedeniyle kullanılabilir görevler listenden hariç tutulur.\n\nEtkinleştirildiğinde Questify bu görevlerin yapılandırmalarını getirir, Görev Uygunluğu filtrelerini uygular, hariç tutulan görevlerin çözümlenmiş verilerini konsola yazdırır ve eşleşen hariç tutulan görevler için ayrı bir bildirim gösterir.",
                     soundOnNewExcluded: "Yeni hariç tutulan Görevler bulunduğunda ses çal:",
-                    soundOnNewExcludedTooltip: "Bazı Görevler bölge veya platform kısıtlamaları nedeniyle mevcut Görevler listenizden hariç tutulur.\n\nBir ses seçildiğinde Questify, bunların Görev yapılandırmalarını getirir, dahil ettiğiniz Görev ve ödül türü filtrelerini uygular, çözümlenen hariç tutulan Görev verilerini konsola yazdırır ve eşleşen hariç tutulan Görevler için bu sesi çalar.",
+                    soundOnNewExcludedTooltip: "Bazı görevler bölge veya platform kısıtlamaları nedeniyle kullanılabilir görevler listenden hariç tutulur.\n\nBir ses seçildiğinde Questify bu görevlerin yapılandırmalarını getirir, Görev Uygunluğu filtrelerini uygular, hariç tutulan görevlerin çözümlenmiş verilerini konsola yazdırır ve eşleşen hariç tutulan görevler için bu sesi çalar.",
                     fetchInterval: "Görev Getirme Aralığı:",
                     fetchIntervalTooltip: "Discord, Görevleri yalnızca açılışta ve Görevler sayfasını ziyaret ettiğinizde getirir.\n\nBu aralık, istemci açık kaldığı sürece Görevleri sizin için düzenli olarak getirir; böylece Görev Butonu göstergeleri ve yeni Görev uyarıları gün boyunca güncel kalabilir.\n\nBu yalnızca etkinse ve Görev Butonu veya Görev Bildirimleri ayarları düzenli getirmeyi anlamlı kılacak şekilde yapılandırılmışsa çalışır.",
                     disabled: "DEVRE DIŞI",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "Devre dışı bırakıldığında, Görevler sayfası her seferinde Questify sıralama seçeneğiyle açılır.",
                     rememberFilters: "Seçilen Görev sayfası filtrelerini hatırla:",
                     rememberFiltersTooltip: "Devre dışı bırakıldığında, Görevler sayfası her seferinde görev veya ödül filtresi olmadan açılır."
+                },
+                questRelevancy: {
+                    termsTooltip: "Terimleri virgülle ayır. Eşleştirme büyük/küçük harfe duyarlı değildir.\n\nİsteğe bağlı katı önekler bir terimi tek bir alanla sınırlar:\nname: veya quest: görev adıyla eşleşir.\ngame: veya title: oyun başlığıyla eşleşir.\npub: veya publisher: oyun yayıncısıyla eşleşir.\n\nEşleşen öneki olmayan terimler üç alanın hepsini kontrol eder.",
+                    title: "Görev Uygunluğu",
+                    description: "Çeşitli Questify ayarları için hangi görevlerin uygun olduğunu filtrele. Sıraya alınmış, otomatik tamamlanan, tamamlanmış veya herhangi bir kullanıcı ilerlemesi olan görevler bu filtrelerden muaftır.",
+                    preventNotifications: "Bildirimleri Engelle",
+                    hideQuests: "Görevleri Gizle",
+                    preventCombinations: "Seçilen ödül ve görev türü kombinasyonlarıyla eşleşen görevler Görev Butonu görünürlüğü, rozet sayısı ve yeni görev uyarıları tarafından yok sayılır.",
+                    preventTerms: "Görev adı, oyun başlığı veya yayıncısı bu terimlerden herhangi birini içeren görevler Görev Butonu görünürlüğü, rozet sayısı ve yeni görev uyarıları tarafından yok sayılır.",
+                    hiddenCombinations: "Seçilen ödül ve görev türü kombinasyonlarıyla eşleşen görevler Görevler sayfasında gizlenir ve uyarılar ile otomatik tamamlama dahil tüm Questify ayarları tarafından yok sayılır.",
+                    hiddenTerms: "Görev adı, oyun başlığı veya yayıncısı bu terimlerden herhangi birini içeren görevler Görevler sayfasında gizlenir ve uyarılar ile otomatik tamamlama dahil tüm Questify ayarları tarafından yok sayılır.",
+                    termsPlaceholder: "Terimleri virgülle ayır. Eşleştirme büyük/küçük harfe duyarlı değildir."
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "Her Şeyi Devre Dışı Bırak",
                     description: "Tüm Görev özelliklerini devre dışı bırakır."
-                },
-                disableRelocationNotices: {
-                    label: "Taşınma Bildirimlerini Devre Dışı Bırak",
-                    description: "Keşfet sayfasındaki Görev taşınma bildirimlerini devre dışı bırakır."
                 },
                 disableSponsoredBanner: {
                     label: "Sponsorlu Afişi Devre Dışı Bırak",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "Görevleri Aynı Anda Otomatik Tamamla",
-                    description: "Görevleri sırayla değil aynı anda tamamlar."
+                    description: "Görevleri sırayla değil aynı anda otomatik tamamla."
                 },
                 completeVideoQuestsQuicker: {
                     label: "Video Görevlerini Daha Hızlı Tamamla",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "Otomatik Tamamlanacak Görev Türleri",
-                    description: "Arka planda otomatik tamamlanacak Görev türleri."
+                    description: "Hangi ödül ve görev türü kombinasyonlarının otomatik tamamlanacağı."
                 },
                 questButton: {
                     label: "Görev Butonu",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Görev Butonu Görünümü",
                     description: "Sunucu listesindeki Görev butonu için kullanılacak görünüm türü."
-                },
-                questButtonIncludedTypes: {
-                    label: "Görev Butonuna Dahil Edilen Türler",
-                    description: "Görev butonunda Görev sayılarını gösterirken dahil edilecek ödül ve Görev türleri."
                 },
                 questButtonIndicator: {
                     label: "Görev Butonu Göstergesi",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "Görevleri Otomatik Tamamla",
                     description: "Discord çalışırken başarılı getirmelerde, desteklenen ve etkin görev türlerine sahip uygun mevcut Görevlere otomatik olarak kaydol ve onları tamamla."
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "Sıralı Otomatik Tamamlamaları Aralıklandır",
+                    description: "Sırayla otomatik tamamlanan görevleri 5sn-3dk gecikmelerle aralıklandır."
+                },
+                questRelevancy: {
+                    label: "Görev Uygunluğu",
+                    description: "Çeşitli Questify ayarları için hangi görevlerin uygun olduğunu filtrele."
+                },
+                preventNotificationCombinations: {
+                    label: "Bildirim Engellenen Kombinasyonlar",
+                    description: "Görev Butonu görünürlüğü, rozet sayısı ve yeni görev uyarılarının yok saydığı ödül ve görev türü kombinasyonları."
+                },
+                preventNotificationTerms: {
+                    label: "Bildirim Engellenen Terimler",
+                    description: "Görev Butonu görünürlüğü, rozet sayısı ve yeni görev uyarılarının yok saydığı virgülle ayrılmış terimler."
+                },
+                hiddenQuestCombinations: {
+                    label: "Gizli Görev Kombinasyonları",
+                    description: "Görevler sayfasında gizlenen ve tüm Questify ayarlarının yok saydığı ödül ve görev türü kombinasyonları."
+                },
+                hiddenQuestTerms: {
+                    label: "Gizli Görev Terimleri",
+                    description: "Görevler sayfasında gizlenen ve tüm Questify ayarlarının yok saydığı virgülle ayrılmış terimler."
                 }
             },
             text: {
                 clearQuestQueue: "Görev Kuyruğunu Temizle",
-                hideIncompleteQuestsWith: "Bu platformda desteklenen ve Görev türleri listesinde etkin bir otomatik tamamlama görevi yoksa, alınmamış veya yok sayılmış durumdaki tamamlanmamış görevleri gizle. Alınmış, süresi dolmuş ve tamamlanmış görevler hariçtir. Bunları gizlemek için Durum Sırası Gizli seçeneklerini kullan.",
+                hideIncompleteQuestsWith: "Bu platformda desteklenen ve otomatik tamamlama açılır menüsünde etkin olan hiçbir ödül ve görev türü kombinasyonu yoksa, alınmamış veya yok sayılmış durumdaki tamamlanmamış görevleri gizle. Alınmış, süresi dolmuş, tamamlanmış, sıraya alınmış, otomatik tamamlanan ve devam eden görevler muaftır. Bu görevleri gizlemek için Durum Sırası Gizli seçeneklerini kullan.",
                 discordForcesYouTo: "Discord, Video Görevlerinin videoyu oynatması için istemcinin önde olmasını zorunlu tutuyor.",
                 hideNonAutoCompletable: "Otomatik Tamamlanamayan Görevleri Gizle:",
                 preventVideoQuestsFrom: "Odak kaybolduğunda Video Görevlerinin duraklamasını engelle:",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "Ceza, Görevlere ve ödüllerine erişimin geçici ya da kalıcı olarak kaybedilmesinden oluşur.",
                 questBanSystem: "Discord, Görevleri resmi olmayan yollarla tamamladığın tespit edilirse Görevleri tamamlama ve ödüllerini alma erişimini geçici ya da kalıcı olarak kısıtlayan bir Görev Yasağı sistemi uygulamaya koydu. Görevlerin tamamlanmasını değiştirmek şu kurallara aykırıdır:",
                 begunPunishing: "Discord, Görevlerin tamamlanmasını değiştiren betik ve eklenti kullanıcılarını cezalandırmaya başladı. Görevlerin tamamlanmasını değiştirmek şu kurallara aykırıdır:",
-                dueToRateLimits: " (hız sınırı nedeniyle)"
+                dueToRateLimits: " (hız sınırı nedeniyle)",
+                showHiddenQuests: "Gizli Görevleri Göster"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "WebScreenShareFixes",
-            description: "Chromium ve vesktop istemcilerindeki 2500kbps bit hızı sınırını kaldırır, daha yüksek bit hızıyla stereo yayın sesini etkinleştirir, yayınların başlangıç bit hızını artırır, donanımsal H264 kodlaması kullanır ve ekran paylaşımı sırasında sürekli artan CPU kullanımını düzeltir.",
+            description: "Chromium ve Vesktop istemcilerindeki 2500 kbps bit hızı sınırını kaldırır, daha yüksek bit hızıyla stereo yayın sesini etkinleştirir, yayınların başlangıç bit hızını yükseltir, donanımsal H264 kodlaması kullanır, ekran paylaşırken sürekli artan CPU kullanımını düzeltir ve küçük resim oluşturulurken yerel ses çalınmasını önler.",
             option: {
                 experimentalAV1Support: {
                     label: "Deneysel AV1 Desteği",

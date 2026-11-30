@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "禁用最小窗口大小",
                 description: "允许将窗口调整为任意大小，甚至小于 Discord 的最小尺寸"
             },
-            enableBackgroundRendering: {
-                label: "启用后台渲染",
-                description: "即使应用窗口未完全聚焦也保持更新"
+            disableBackgroundOptimization: {
+                label: "禁用后台优化",
+                description: "即使窗口未完全聚焦也保持应用窗口更新。解决 Discord 被卸载 / 断开连接的问题"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "补丁助手",
-        description: "一个开发工具，可帮助您为 Plexcord 插件创建补丁。",
         fullPatch: {
             label: "完整补丁",
-            description: "将完整的 JSON 补丁粘贴到此处以填写字段"
+            description: "在此粘贴完整补丁。替换数组在此字段中编辑。"
         },
         find: "寻找",
         match: "匹配",
         replacement: "替代品",
-        preview: "预览",
-        generatedCode: "生成的代码",
         group: "团体",
-        diff: "差异",
         module: "模块",
         compile: "编译",
         compiled: "编译成功",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "未找到匹配项。这个模块可能是延迟加载的？",
             multipleMatch: "找到多个匹配项。请使用更具体的搜索模式。",
-            noFind: "缺少“查找”字段。",
-            noReplacement: "缺少“替换”字段。",
-            invalidReplacement: "“替换”字段无效",
-            replacementMatch: "缺少“replacement.match”字段",
-            replacementReplace: "缺少“replacement.replace”字段",
-            replacementMustFunction: "“替换”必须是一个函数"
+            replacementMustFunction: "“替换”必须是一个函数",
+            invalidFind: "'find' 中应为字符串或 RegExp",
+            noReplacements: "没有可测试的替换",
+            replacementInvalidMatch: "替换 {{index}} 需要字符串或 RegExp 作为匹配",
+            replacementInvalidReplace: "替换 {{index}} 需要字符串或函数作为替换",
+            noEffect: "没有效果"
         },
         cheatSheet: {
-            title: "备忘单",
+            title: "替换语法",
             identifiers: "与标识符（变量名、类名等）匹配的特殊正则表达式转义序列",
             dollar: "插入一个$",
             entireMatch: "插入整个匹配项",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "将替换视为函数",
             description: "如果启用，“替换”将被评估为一个函数"
-        }
+        },
+        compileAll: "编译所有替换",
+        replacementIndex: "替换 {{index}}",
+        replacementPreview: "替换预览",
+        diffTruncated: "Diff 预览已截断。",
+        code: "代码"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "立即重新启动",
                 cancel: "之后！"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "让 @time 支持 24m 或 2 hours 等时长，以及 UTC 02:45、0300 GMT+2 或 Europe/Berlin 15:00 等带时区的时间。"
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,9 +3628,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "将完全可定制的 Rich Presence（游戏状态）添加到您的 Discord 个人资料中",
             goTo: "进入{{portal}}创建应用并获取应用ID。",
-            upload: "在 Rich Presence 选项卡中上传图像以获取图像密钥。",
-            image: "如果您想使用图像链接，请下载图像并将图像重新上传到 {{imgur}}，然后右键单击图像并选择“复制图像地址”来获取图像链接。",
-            button: "您在个人资料上看不到自己的按钮，但其他人都可以正常看到它们。",
+            button: "你在自己的个人资料上看不到自己的按钮，但其他人都能正常看到。",
             font: "一些奇怪的 unicode 文本（“字体”𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘）可能会导致丰富的存在无法显示，请尝试使用普通字母代替。",
             placeholder: "输入一个值",
             select: "选择一个选项",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "应用程序ID",
-                    description: "申请ID（必填）"
+                    label: "应用 ID（可选）",
+                    description: "应用程序 ID（可选）"
                 },
                 appName: {
                     label: "应用程序名称",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "启用状态"
                 }
             },
-            toast: {
-                savedPresetName: "已保存预设 {{name}}。",
-                loadedPresetName: "已加载预设 {{name}}。",
-                deletedPresetSelectedpreset: "已删除预设 {{selectedPreset}}。"
-            },
             text: {
-                presetName: "预设名称",
-                selectAPreset: "选择预设",
                 streamLinkTwitchOr: "直播链接（Twitch 或 YouTube，仅当活动类型为直播时）",
-                presets: "预设",
-                save: "保存",
-                load: "加载",
                 delete: "删除",
-                noSavedPresetsYet: "暂无保存的预设。",
                 showCustomRpc: "显示自定义 RPC",
                 customRpcDisabled: "自定义 RPC 已禁用",
                 theEnablePresenceSetting: "\"启用状态\"设置已禁用，因此你的状态不会显示。如果不是有意为之，请在下方启用。",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Discord 开发者门户",
                 imgur: "Imgur",
                 enableActivitySharing: "启用活动共享"
+            },
+            profile: {
+                newProfile: "新建配置",
+                deleteProfile: "删除配置",
+                deleteConfirm: "删除“{{name}}”？",
+                profile: "配置",
+                selectProfile: "选择配置",
+                unnamed: "未命名配置",
+                addProfile: "添加配置",
+                profileName: "配置名称",
+                rpcProfile: "RPC 配置"
+            },
+            help: {
+                images: "图片",
+                imageLinkIntro: "要使用图片链接，需要先将图片上传到 Imgur：",
+                imageLinkStep1: "前往 {{imgur}} 并上传你的图片。",
+                imageLinkStep2: "上传后，右键点击图片并选择“复制图片地址”。",
+                imageLinkStep3: "将复制的链接用作图片链接。",
+                assetsIntro: "要使用应用程序资源：",
+                assetsStep2: "前往“Rich Presence”标签页并上传你的图片。",
+                warning: "警告"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "服务器"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "显示名称",
+                avatar: "头像",
+                banner: "横幅",
+                profile: "个人资料"
+            },
+            guild: {
+                hideNicknames: "隐藏服务器昵称",
+                preferNicknames: "优先使用服务器昵称而非覆盖值",
+                hideAvatars: "隐藏服务器头像",
+                preferAvatars: "优先使用服务器头像而非覆盖值",
+                hideBanners: "隐藏服务器横幅",
+                preferBanners: "优先使用服务器横幅而非覆盖值"
+            },
+            tag: {
+                default: "默认",
+                app: "应用",
+                official: "官方",
+                server: "服务器",
+                originalPoster: "原帖作者",
+                hide: "隐藏标签"
+            },
+            modal: {
+                resetColour: "重置颜色",
+                chooseImage: "选择图片",
+                resetImage: "重置图片",
+                avatarImage: "头像图片",
+                bannerImage: "横幅图片",
+                avatarPreview: "头像预览",
+                bannerPreview: "横幅预览",
+                avatarUrl: "头像图片 URL",
+                bannerUrl: "横幅图片 URL",
+                avatarUrlPlaceholder: "可选头像 URL",
+                bannerUrlPlaceholder: "可选横幅 URL",
+                usernameColour: "用户名颜色",
+                overrideRoleColour: "覆盖服务器身份组颜色",
+                overrideRoleColourDescription: "即使用户拥有带颜色的身份组，也使用自定义用户名颜色。",
+                defaultAvatarPreview: "默认头像预览",
+                usingDefaultAvatar: "正在使用 Discord 默认头像。",
+                useDefaultAvatar: "使用 Discord 默认头像",
+                useDefaultAvatarDescription: "在所有服务器和私信中为此用户显示 Discord 默认头像。",
+                bannerColour: "横幅颜色",
+                pronouns: "代词",
+                pronounsPlaceholder: "输入代词",
+                messageTag: "消息标签",
+                title: "编辑用户 {{username}}",
+                resetAll: "全部重置",
+                save: "保存"
+            },
+            error: {
+                urlScheme: "图片 URL 必须以 http:// 或 https:// 开头。",
+                imageType: "请选择 PNG、JPEG、GIF、WebP 或 AVIF 图片。",
+                imageSize: "图片不得超过 10 MB。",
+                imageDecode: "无法将所选文件解码为图片。",
+                backupImageUrl: "备份包含无效的图片 URL。",
+                backupFormat: "备份必须是将用户 ID 映射到图片的 JSON 对象。",
+                backupUserId: "备份包含无效的用户 ID。",
+                backupEntry: "每个备份条目都必须包含头像或横幅。"
+            },
+            toast: {
+                saved: "已保存用户编辑。"
+            },
+            backup: {
+                description: "备份本地头像和横幅。导入会按用户 ID 替换匹配的图片。",
+                import: "导入图片",
+                importedOne: "已为 1 位用户导入图片。",
+                imported: "已为 {{count}} 位用户导入图片。",
+                export: "导出图片"
+            },
+            cosmetics: {
+                decoration: "头像装饰",
+                profileEffect: "个人资料特效",
+                nameplate: "铭牌",
+                profileFrame: "个人资料边框",
+                reset: "重置",
+                error: {
+                    noLink: "粘贴 Discord 商店分享链接或输入 SKU ID。",
+                    shopItem: "无法加载该商店物品。",
+                    unsupported: "该商店物品没有受支持的装扮。",
+                    noUserId: "输入 Discord 用户 ID。",
+                    noCosmetics: "该用户没有可复制的已装备装扮。",
+                    profile: "无法加载该用户的个人资料。"
+                },
+                title: "装扮覆盖",
+                shopTitle: "从商店添加",
+                shopLink: "商店链接或 SKU ID",
+                applyItem: "应用物品",
+                copyTitle: "从用户复制",
+                userId: "用户 ID",
+                copy: "复制装扮"
+            },
+            context: {
+                editUser: "编辑用户"
+            },
+            name: "EditUsers",
+            description: "自定义用户在你的 Discord 客户端中的显示方式。"
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "以上玩家",
                     below: "以下玩家"
                 },
-                lyricsProvider: {
-                    label: "歌词提供者",
-                    description: "歌词从哪里获取",
-                    spotify: "Spotify (Musixmatch)",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "Spotify 歌词 API 基础 URL",
-                    description: "自定义实例的基础 URL（例如：http://localhost:8080）。"
-                },
                 translateTo: {
                     label: "翻译为",
                     description: "将歌词翻译为 - 更改此项将清除现有翻译",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "没有任何",
                     translate: "翻译",
                     romanize: "罗马化"
-                },
-                fallbackProvider: {
-                    label: "后备提供者",
-                    description: "当歌词提供程序失败时，尝试其他提供程序"
                 },
                 showFailedToasts: {
                     label: "显示失败的 Toast",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "立即完成",
                 complete: "完成（{{time}}）",
                 resume: "继续（{{time}}）",
-                completed: "已完成"
+                completed: "已完成",
+                startingIn: "{{time}} 后开始",
+                waiting: "等待中（{{time}}）"
             },
             reward: {
                 orbs: "{{status}}：{{orbQuantity}} Orbs。",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "未领取指示器：",
                     unclaimedIndicatorTooltip: "胶囊：在 Quest 按钮旁显示 Discord 的未读标记。\n\n徽章：显示相关未领取 Quest 奖励的数量。\n\n两者：同时显示胶囊和徽章。\n\n无：隐藏指示器。",
                     badgeColor: "徽章颜色：",
-                    relevancy: "Quest 相关性",
-                    includedRewardTypes: "包含的奖励类型：",
-                    includedRewardTypesTooltip: "在判断按钮可见性、徽章数量和提醒行为时，仅将具有这些奖励类型的 Quest 计为未领取。",
-                    includedQuestTypes: "包含的 Quest 类型：",
-                    includedQuestTypesTooltip: "在判断按钮可见性、徽章数量和提醒行为时，仅将具有这些任务类型的 Quest 计为未领取。",
                     display: {
                         always: "始终",
                         unclaimed: "未领取",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "完全禁用 Quest 功能：",
                     disableEverythingTooltip: "这将禁用所有插件增强功能，隐藏 Quest 页面和 Discord 各处的 Quest 元素，并阻止 Discord 获取 Quest 数据。由于 Orbs 作为二级货币与商店紧密相连，商店不会受到影响。",
                     disableSpecific: "禁用特定功能：",
-                    disableSpecificTooltip: "赞助横幅是 Quest 页面顶部的付费 Quest 横幅。\n\n迁移提示是指如探索页面中提示 Quest 已移至私信的标识。\n\n好友列表推广是当与你共享服务器的用户正在玩有进行中 Quest 的游戏时，显示在好友列表\"正在活动\"区域的卡片。\n\n成员列表推广是当成员正在玩有进行中 Quest 的游戏时，在服务器成员列表中显示的图标。\n\n账户面板推广是显示在你的账户面板上方的付费 Quest 推广。\n\n账户面板进度是显示在你的账户面板上方的进行中或已完成 Quest 进度。\n\nQuest 与 Orbs 徽章是分别表示某人至少完成过一个 Quest 或购买了 Orbs 徽章的个人资料徽章。",
+                    disableSpecificTooltip: "赞助横幅是 Quest 页面顶部的付费 Quest 横幅。\n\n好友列表推广是一张卡片，当与你共享服务器的用户正在玩有进行中 Quest 的游戏时，会显示在好友列表的“正在活动”部分。\n\n成员列表推广是一个图标，当成员正在玩有进行中 Quest 的游戏时，会显示在服务器成员列表中的成员旁边。\n\n账户面板推广是显示在你的用户账户面板上方的付费 Quest 推广。\n\n账户面板进度是显示在你的用户账户面板上方的进行中或已完成的 Quest 进度。\n\nQuest 与 Orbs 徽章分别是用户完成至少一个 Quest 或购买 Orbs 徽章后显示在个人资料上的徽章。",
                     disableOptions: {
                         sponsoredBanner: "赞助横幅",
-                        relocationNotices: "迁移提示",
                         friendsListPromo: "好友列表推广",
                         membersListPromo: "成员列表推广",
                         accountPanelPromo: "账户面板推广",
@@ -8567,11 +8660,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                     resumeInterrupted: "在重新加载或重启后恢复被中断的自动完成：",
                     resumeInterruptedTooltip: "此设置会自动恢复因重新加载或重启而中断的自动完成，包括重新排队那些已排队但尚未开始的 Quest。",
                     autoProcess: "自动处理兼容的 Quest 以自动完成：",
-                    autoProcessTooltip: "完成 Discord 运行期间检测到的、符合你的奖励和 Quest 类型筛选条件的、有资格且未领取、未忽略、未过期的 Quest。仅包含下方已启用的受支持任务类型。\n\n在将兼容的 Quest 加入自动完成队列前自动报名。会等待已知的速率限制冷却时间。遇到未知错误、没有重试延迟的速率限制或多次报名失败时停止。",
+                    autoProcessTooltip: "完成 Discord 运行期间检测到的符合条件、可见、未领取、未忽略且未过期的 Quest。仅包含下方已启用的受支持奖励与任务组合。\n\n在加入自动完成队列前自动报名兼容的 Quest。等待已知的速率限制冷却。遇到未知错误、没有重试延迟的速率限制或多次报名失败时停止。",
                     autoEnroll: "自动报名兼容的 Quest。",
-                    autoEnrollTooltip: "报名 Discord 运行期间检测到的、符合你的奖励和 Quest 类型筛选条件的、有资格且未领取、未忽略、未过期的 Quest。\n\n报名 Quest 但不加入自动完成队列。会等待已知的速率限制冷却时间。遇到未知错误、没有重试延迟的速率限制或多次报名失败时停止。",
-                    autoCompleteTypes: "自动完成特定 Quest 类型：",
-                    autoCompleteTypesTooltip: "\"在手机上观看视频\" Quest 仅适用于可在桌面端加入的手机 Quest。如果某个 Quest 只能在手机上加入，你必须先在手机上加入，然后回到桌面端刷新 Quest。\n\n所有视频相关 Quest 通常会随进度报告发送调用栈。这意味着 Discord 能确切知道调用了哪些函数，从而验证进度是否由其自身函数发起。Questify 会清除此调用栈，但其缺失与存在一样容易暴露。\n\n由于 Discord 的限制，\"在桌面端游玩\"、\"在 PlayStation 上游玩\"、\"在 Xbox 上游玩\"、\"玩活动\"和\"活动内成就\" Quest 仅在官方桌面客户端中可用。浏览器扩展、Plextron 等第三方客户端不支持自动完成这些类型。\n\n所有游戏相关 Quest 通常会随心跳报告发送游戏指纹。这意味着 Discord 可以利用数万用户的数据判断其他用户是在运行真实游戏还是在模拟可执行文件。没有合理的方法伪造此值，因此 Questify 将其留空，但其缺失与拙劣的伪造一样容易暴露。\n\n自动完成从 Quest 页面上的 Quest 按钮或自动处理开始。除非上方启用了同时完成，Quest 将按排队顺序完成。\n\n自动完成 Quest 是风险最高的危险设置。启用风险自负。"
+                    autoEnrollTooltip: "报名 Discord 运行期间检测到的符合条件、可见、未领取、未忽略且未过期的 Quest。\n\n报名 Quest 但不将其加入自动完成队列。等待已知的速率限制冷却。遇到未知错误、没有重试延迟的速率限制或多次报名失败时停止。",
+                    autoCompleteTypes: "自动完成具有以下奖励与任务组合的 Quest：",
+                    autoCompleteTypesTooltip: "“在手机上观看视频”Quest 仅适用于可在桌面端报名的移动端 Quest。如果某个 Quest 只能在移动端报名，你必须先在移动设备上报名，然后再回到桌面端刷新 Quest。\n\n所有视频相关的 Quest 通常会随进度报告发送堆栈跟踪。这意味着 Discord 能准确知道调用了哪些函数，从而验证进度是否由其自身函数发起。Questify 会清除此堆栈跟踪，但缺少它与存在它同样容易暴露。\n\n“在桌面上游玩”“在 PlayStation 上游玩”“在 Xbox 上游玩”“游玩活动”和“活动中的成就”Quest 由于 Discord 的限制仅在官方桌面客户端可用。网页扩展、Plextron 等第三方客户端不支持自动完成这些类型的 Quest。\n\n所有游戏相关的 Quest 通常会随心跳报告发送游戏指纹。这意味着 Discord 可以利用数万用户的数据来判断其他用户是在使用真实游戏还是在模拟可执行文件。没有合理的方法伪造此值，因此 Questify 将其留空，但缺少它与拙劣地伪造它同样容易暴露。\n\n所选的奖励与任务组合同时适用于手动排队和自动开始的 Quest。自动完成从 Quest 页面上的 Quest 按钮或自动处理开始。除非在上方启用了同时完成，Quest 会按排队顺序完成。\n\n自动完成 Quest 是目前风险最高的危险设置。启用风险自负。",
+                    stagger: "依次自动完成的 Quest 之间间隔 5 秒至 3 分钟：",
+                    staggerTooltip: "在一个 Quest 完成后，等待 5 秒到 3 分钟之间的随机延迟，再开始队列中的下一个 Quest。\n\n此设置仅适用于依次自动完成，在下方启用同时完成时无效。",
+                    autoCompleteTypesPlaceholder: "搜索奖励与任务组合..."
                 },
                 questNotifications: {
                     title: "Quest 通知",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "检测到新 Quest 时显示通知：",
                     soundOnNew: "检测到新 Quest 时播放声音：",
                     notifyOnNewExcluded: "检测到新的排除 Quest 时显示通知：",
-                    notifyOnNewExcludedTooltip: "部分 Quest 因地区或平台限制被排除在你的可用 Quest 列表之外。\n\n启用后，Questify 会获取它们的 Quest 配置，应用你设置的 Quest 和奖励类型筛选，将解析后的排除 Quest 数据输出到控制台，并为匹配的排除 Quest 单独显示通知。",
+                    notifyOnNewExcludedTooltip: "部分 Quest 因地区或平台限制被排除在你的可用 Quest 列表之外。\n\n启用后，Questify 会获取这些 Quest 的配置，应用你的 Quest 相关性筛选，将解析后的被排除 Quest 数据输出到控制台，并为匹配的被排除 Quest 单独显示通知。",
                     soundOnNewExcluded: "检测到新的排除 Quest 时播放声音：",
-                    soundOnNewExcludedTooltip: "部分 Quest 因地区或平台限制被排除在你的可用 Quest 列表之外。\n\n选择声音后，Questify 会获取它们的 Quest 配置，应用你设置的 Quest 和奖励类型筛选，将解析后的排除 Quest 数据输出到控制台，并为匹配的排除 Quest 播放此声音。",
+                    soundOnNewExcludedTooltip: "部分 Quest 因地区或平台限制被排除在你的可用 Quest 列表之外。\n\n选择声音后，Questify 会获取这些 Quest 的配置，应用你的 Quest 相关性筛选，将解析后的被排除 Quest 数据输出到控制台，并为匹配的被排除 Quest 播放此声音。",
                     fetchInterval: "Quest 获取间隔：",
                     fetchIntervalTooltip: "Discord 仅在启动时和你访问 Quest 页面时获取 Quest。\n\n此间隔会在客户端保持打开时定期为你获取 Quest，使 Quest 按钮指示器和新 Quest 提醒全天保持最新。\n\n仅在启用且 Quest 按钮或 Quest 通知设置使定期获取有意义时才会运行。",
                     disabled: "已禁用",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "禁用后，Quest 页面每次打开时都使用 Questify 排序选项。",
                     rememberFilters: "记住所选的 Quest 页面筛选：",
                     rememberFiltersTooltip: "禁用后，Quest 页面每次打开时都不带任务或奖励筛选。"
+                },
+                questRelevancy: {
+                    termsTooltip: "用逗号分隔关键词。匹配不区分大小写。\n\n可选的严格前缀可将关键词限定到某个字段：\nname: 或 quest: 匹配 Quest 名称。\ngame: 或 title: 匹配游戏标题。\npub: 或 publisher: 匹配游戏发行商。\n\n没有匹配前缀的关键词会检查全部三个字段。",
+                    title: "Quest 相关性",
+                    description: "筛选哪些 Quest 适用于各项 Questify 设置。已排队、自动完成中、已完成或有任何用户进度的 Quest 不受这些筛选影响。",
+                    preventNotifications: "阻止通知",
+                    hideQuests: "隐藏 Quest",
+                    preventCombinations: "匹配所选奖励与任务组合的 Quest 将被 Quest 按钮可见性、徽章计数和新 Quest 提醒忽略。",
+                    preventTerms: "Quest 名称、游戏标题或发行商包含任一关键词的 Quest 将被 Quest 按钮可见性、徽章计数和新 Quest 提醒忽略。",
+                    hiddenCombinations: "匹配所选奖励与任务组合的 Quest 将在 Quest 页面中隐藏，并被所有 Questify 设置（包括提醒和自动完成）忽略。",
+                    hiddenTerms: "Quest 名称、游戏标题或发行商包含任一关键词的 Quest 将在 Quest 页面中隐藏，并被所有 Questify 设置（包括提醒和自动完成）忽略。",
+                    termsPlaceholder: "用逗号分隔关键词。匹配不区分大小写。"
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "全部禁用",
                     description: "禁用所有 Quest 功能。"
-                },
-                disableRelocationNotices: {
-                    label: "禁用迁移提示",
-                    description: "禁用探索页面中的 Quest 迁移提示。"
                 },
                 disableSponsoredBanner: {
                     label: "禁用赞助横幅",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "同时自动完成",
-                    description: "同时而非依次完成 Quest。"
+                    description: "同时而非依次自动完成 Quest。"
                 },
                 completeVideoQuestsQuicker: {
                     label: "更快完成视频 Quest",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "自动完成的 Quest 类型",
-                    description: "在后台自动完成的 Quest 类型。"
+                    description: "要自动完成的奖励与任务组合。"
                 },
                 questButton: {
                     label: "Quest 按钮",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Quest 按钮显示",
                     description: "服务器列表中 Quest 按钮使用的显示类型。"
-                },
-                questButtonIncludedTypes: {
-                    label: "Quest 按钮包含类型",
-                    description: "在 Quest 按钮上显示 Quest 数量时包含的奖励类型和 Quest 类型。"
                 },
                 questButtonIndicator: {
                     label: "Quest 按钮指示器",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "自动完成 Quest",
                     description: "在 Discord 运行期间成功获取时，自动报名并完成具有受支持且已启用任务类型的有资格的可用 Quest。"
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "间隔依次自动完成",
+                    description: "依次自动完成的 Quest 之间间隔 5 秒至 3 分钟。"
+                },
+                questRelevancy: {
+                    label: "Quest 相关性",
+                    description: "筛选哪些 Quest 适用于各项 Questify 设置。"
+                },
+                preventNotificationCombinations: {
+                    label: "不通知的组合",
+                    description: "被 Quest 按钮可见性、徽章计数和新 Quest 提醒忽略的奖励与任务组合。"
+                },
+                preventNotificationTerms: {
+                    label: "不通知的关键词",
+                    description: "被 Quest 按钮可见性、徽章计数和新 Quest 提醒忽略的逗号分隔关键词。"
+                },
+                hiddenQuestCombinations: {
+                    label: "隐藏的 Quest 组合",
+                    description: "在 Quest 页面中隐藏并被所有 Questify 设置忽略的奖励与任务组合。"
+                },
+                hiddenQuestTerms: {
+                    label: "隐藏的 Quest 关键词",
+                    description: "在 Quest 页面中隐藏并被所有 Questify 设置忽略的逗号分隔关键词。"
                 }
             },
             text: {
                 clearQuestQueue: "清空任务队列",
-                hideIncompleteQuestsWith: "当此平台不支持且任务类型下拉菜单中未启用任何自动完成任务时，隐藏状态为未领取或已忽略的未完成任务。已领取、已过期和已完成的任务除外。如需隐藏它们，请使用“状态顺序隐藏”选项。",
+                hideIncompleteQuestsWith: "当没有任何奖励与任务组合在此平台受支持且在自动完成下拉菜单中启用时，隐藏状态为未领取或已忽略的未完成 Quest。已领取、已过期、已完成、已排队、自动完成中和进行中的 Quest 不受影响。使用“状态排序隐藏”选项来隐藏这些 Quest。",
                 discordForcesYouTo: "Discord 要求客户端处于前台，视频任务才能播放视频。",
                 hideNonAutoCompletable: "隐藏无法自动完成的任务：",
                 preventVideoQuestsFrom: "防止视频任务在失去焦点时暂停：",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "惩罚包括暂时或永久失去任务及其奖励的访问权限。",
                 questBanSystem: "Discord 已推出任务封禁系统，如果发现你通过非官方方式完成任务，将暂时或永久限制你完成任务和领取奖励。修改任务完成情况违反了其",
                 begunPunishing: "Discord 已开始惩罚使用脚本和插件修改任务完成情况的用户。修改任务完成情况违反了其",
-                dueToRateLimits: "（受速率限制）"
+                dueToRateLimits: "（受速率限制）",
+                showHiddenQuests: "显示隐藏的 Quest"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "WebScreenShareFixes",
-            description: "移除 Chromium 和 Vesktop 客户端的 2500kbps 码率上限,启用更高码率的立体声直播音频,提高直播的起始码率,使用硬件 H264 编码,并修复屏幕共享时 CPU 占用不断增长的问题。",
+            description: "移除 Chromium 和 Vesktop 客户端的 2500kbps 码率上限，启用更高码率的立体声直播音频，提高直播的起始码率，使用硬件 H264 编码，修复屏幕共享时 CPU 占用无限增长的问题，并防止生成缩略图时播放本地音频。",
             option: {
                 experimentalAV1Support: {
                     label: "实验性 AV1 支持",

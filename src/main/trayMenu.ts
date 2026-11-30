@@ -92,6 +92,8 @@ function createPlexcordMenuItems(): MenuItemConstructorOptions[] {
                             app.exit();
                         } catch (e) {
                             notify(window, t(components.tray.updateErrorTitle, "Update Error"), t(components.tray.updateErrorBody, { error: String(e) }, "An error occurred while updating Plexcord.\n\n{{error}}"));
+                        } finally {
+                            isUpdating = false;
                         }
                     }
                 },

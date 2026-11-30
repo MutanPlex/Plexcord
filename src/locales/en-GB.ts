@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "Disable minimum window size",
                 description: "Allows you to resize the window to any size, even smaller than Discord's minimum size"
             },
-            enableBackgroundRendering: {
-                label: "Enable Background Rendering",
-                description: "Keeps the app window updating even when it is not fully focused"
+            disableBackgroundOptimization: {
+                label: "Disable Background Optimization",
+                description: "Keeps the app window updating even when it is not fully focused. Solves Discord unloading / disconnecting"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "Patch Helper",
-        description: "A developer tool to help you create patches for Plexcord plugins.",
         fullPatch: {
             label: "Full Patch",
-            description: "Paste your full JSON patch here to fill in the fields"
+            description: "Paste a full patch here. Edit replacement arrays in this field."
         },
         find: "Find",
         match: "Match",
         replacement: "Replacement",
-        preview: "Preview",
-        generatedCode: "Generated Code",
         group: "Group",
-        diff: "Diff",
         module: "Module",
         compile: "Compile",
         compiled: "Compilation Successful",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "No match found. This module may be lazy loaded?",
             multipleMatch: "Multiple matches found. Please use a more specific search pattern.",
-            noFind: "'Find' field is missing.",
-            noReplacement: "'Replacement' field is missing.",
-            invalidReplacement: "'Replacement' field is invalid",
-            replacementMatch: "'replacement.match' field is missing",
-            replacementReplace: "'replacement.replace' field is missing",
-            replacementMustFunction: "'Replacement' must be a function"
+            replacementMustFunction: "'Replacement' must be a function",
+            invalidFind: "Expected a string or RegExp in 'find'",
+            noReplacements: "No replacements to test",
+            replacementInvalidMatch: "Replacement {{index}} needs a string or RegExp match",
+            replacementInvalidReplace: "Replacement {{index}} needs a string or function replacement",
+            noEffect: "Had no effect"
         },
         cheatSheet: {
-            title: "Cheat Sheet",
+            title: "Replacement syntax",
             identifiers: "Special regex escape sequence that matches identifiers (varnames, classnames, etc.)",
             dollar: "Insert a $",
             entireMatch: "Insert the entire match",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "Treat Replacement as function",
             description: "'Replacement' will be evaluated as a function if this is enabled"
-        }
+        },
+        compileAll: "Compile all replacements",
+        replacementIndex: "Replacement {{index}}",
+        replacementPreview: "Replacement preview",
+        diffTruncated: "Diff preview truncated.",
+        code: "Code"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "Restart now",
                 cancel: "Later!"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "Lets @time take durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00."
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,8 +3628,6 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "Add a fully customisable Rich Presence (Game status) to your Discord profile",
             goTo: "Go to the {{portal}} to create an application and get the application ID.",
-            upload: "Upload images in the Rich Presence tab to get the image keys.",
-            image: "If you want to use an image link, download your image and reupload the image to {{imgur}} and get the image link by right-clicking the image and selecting 'Copy image address'.",
             button: "You can't see your own buttons on your profile, but everyone else can see them fine.",
             font: "Some weird unicode text ('fonts' 𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘) may cause the rich presence to not show up, try using normal letters instead.",
             placeholder: "Enter a value",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "App ID",
-                    description: "Application ID (required)"
+                    label: "App ID (optional)",
+                    description: "Application ID (optional)"
                 },
                 appName: {
                     label: "App Name",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Enable Presence"
                 }
             },
-            toast: {
-                savedPresetName: "Saved preset {{name}}.",
-                loadedPresetName: "Loaded preset {{name}}.",
-                deletedPresetSelectedpreset: "Deleted preset {{selectedPreset}}."
-            },
             text: {
-                presetName: "Preset name",
-                selectAPreset: "Select a preset",
                 streamLinkTwitchOr: "Stream Link (Twitch or YouTube, only if activity type is Streaming)",
-                presets: "Presets",
-                save: "Save",
-                load: "Load",
                 delete: "Delete",
-                noSavedPresetsYet: "No saved presets yet.",
                 showCustomRpc: "Show Custom RPC",
                 customRpcDisabled: "Custom RPC disabled",
                 theEnablePresenceSetting: "The \"Enable Presence\" setting is disabled, so your presence won't show. If this was unintentional, enable it below.",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Discord Developer Portal",
                 imgur: "Imgur",
                 enableActivitySharing: "Enable Activity Sharing"
+            },
+            profile: {
+                newProfile: "New profile",
+                deleteProfile: "Delete profile",
+                deleteConfirm: "Delete \"{{name}}\"?",
+                profile: "Profile",
+                selectProfile: "Select a profile",
+                unnamed: "Unnamed profile",
+                addProfile: "Add profile",
+                profileName: "Profile name",
+                rpcProfile: "RPC profile"
+            },
+            help: {
+                images: "Images",
+                imageLinkIntro: "To use an image link, you need to upload it to Imgur first:",
+                imageLinkStep1: "Go to {{imgur}} and upload your image.",
+                imageLinkStep2: "Once uploaded, right-click the image and click 'Copy image address'.",
+                imageLinkStep3: "Use the copied link as your image link.",
+                assetsIntro: "To use application assets:",
+                assetsStep2: "Navigate to the 'Rich Presence' tab and upload your images.",
+                warning: "Warning"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "server"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "Display Name",
+                avatar: "Avatar",
+                banner: "Banner",
+                profile: "Profile"
+            },
+            guild: {
+                hideNicknames: "Hide server nicknames",
+                preferNicknames: "Prefer server nicknames over the override",
+                hideAvatars: "Hide server avatars",
+                preferAvatars: "Prefer server avatars over the override",
+                hideBanners: "Hide server banners",
+                preferBanners: "Prefer server banners over the override"
+            },
+            tag: {
+                default: "Default",
+                app: "App",
+                official: "Official",
+                server: "Server",
+                originalPoster: "Original Poster",
+                hide: "Hide tag"
+            },
+            modal: {
+                resetColour: "Reset Colour",
+                chooseImage: "Choose Image",
+                resetImage: "Reset Image",
+                avatarImage: "Avatar Image",
+                bannerImage: "Banner Image",
+                avatarPreview: "Avatar preview",
+                bannerPreview: "Banner preview",
+                avatarUrl: "Avatar image URL",
+                bannerUrl: "Banner image URL",
+                avatarUrlPlaceholder: "Optional avatar URL",
+                bannerUrlPlaceholder: "Optional banner URL",
+                usernameColour: "Username Colour",
+                overrideRoleColour: "Override server role colours",
+                overrideRoleColourDescription: "Use the custom username colour even when the user has a coloured role.",
+                defaultAvatarPreview: "Default avatar preview",
+                usingDefaultAvatar: "Using Discord's default avatar.",
+                useDefaultAvatar: "Use Discord's default avatar",
+                useDefaultAvatarDescription: "Show the default Discord avatar for this user in every server and DM.",
+                bannerColour: "Banner Colour",
+                pronouns: "Pronouns",
+                pronounsPlaceholder: "Enter pronouns",
+                messageTag: "Message Tag",
+                title: "Edit User {{username}}",
+                resetAll: "Reset All",
+                save: "Save"
+            },
+            error: {
+                urlScheme: "Image URLs must start with http:// or https://.",
+                imageType: "Choose a PNG, JPEG, GIF, WebP, or AVIF image.",
+                imageSize: "Images must be 10 MB or smaller.",
+                imageDecode: "The selected file could not be decoded as an image.",
+                backupImageUrl: "The backup contains an invalid image URL.",
+                backupFormat: "The backup must be a JSON object mapping user IDs to images.",
+                backupUserId: "The backup contains an invalid user ID.",
+                backupEntry: "Each backup entry must contain an avatar or banner."
+            },
+            toast: {
+                saved: "User edits saved."
+            },
+            backup: {
+                description: "Back up local avatars and banners. Import replaces matching images by user ID.",
+                import: "Import Images",
+                importedOne: "Imported images for 1 user.",
+                imported: "Imported images for {{count}} users.",
+                export: "Export Images"
+            },
+            cosmetics: {
+                decoration: "Avatar Decoration",
+                profileEffect: "Profile Effect",
+                nameplate: "Nameplate",
+                profileFrame: "Profile Frame",
+                reset: "Reset",
+                error: {
+                    noLink: "Paste a Discord Shop share link or enter a SKU ID.",
+                    shopItem: "Could not load that shop item.",
+                    unsupported: "That shop item has no supported cosmetics.",
+                    noUserId: "Enter a Discord user ID.",
+                    noCosmetics: "That user has no equipped cosmetics to copy.",
+                    profile: "Could not load that user's profile."
+                },
+                title: "Cosmetic Overrides",
+                shopTitle: "Add From the Shop",
+                shopLink: "Shop link or SKU ID",
+                applyItem: "Apply Item",
+                copyTitle: "Copy From a User",
+                userId: "User ID",
+                copy: "Copy Cosmetics"
+            },
+            context: {
+                editUser: "Edit User"
+            },
+            name: "EditUsers",
+            description: "Customise how users appear in your Discord client."
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "Above Player(s)",
                     below: "Below Player(s)"
                 },
-                lyricsProvider: {
-                    label: "Lyrics Provider",
-                    description: "Where lyrics are fetched from",
-                    spotify: "Spotify (Musixmatch)",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "Spotify Lyrics API Base URL",
-                    description: "Custom instance base URL (for example: http://localhost:8080)."
-                },
                 translateTo: {
                     label: "Translate To",
                     description: "Translate lyrics to - Changing this will clear existing translations",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "None",
                     translate: "Translate",
                     romanize: "Romanise"
-                },
-                fallbackProvider: {
-                    label: "Fallback Provider",
-                    description: "When a lyrics provider fails, try other providers"
                 },
                 showFailedToasts: {
                     label: "Show Failed Toasts",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "Complete Now",
                 complete: "Complete ({{time}})",
                 resume: "Resume ({{time}})",
-                completed: "Completed"
+                completed: "Completed",
+                startingIn: "Starting in {{time}}",
+                waiting: "Waiting ({{time}})"
             },
             reward: {
                 orbs: "{{status}} for {{orbQuantity}} Orbs.",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "Unclaimed Indicator:",
                     unclaimedIndicatorTooltip: "Pill shows Discord's unread-style marker beside the Quest Button.\n\nBadge shows the number of relevant unclaimed Quest rewards.\n\nBoth shows the pill and badge together.\n\nNone hides unclaimed indicators.",
                     badgeColor: "Badge Colour:",
-                    relevancy: "Quest Relevancy",
-                    includedRewardTypes: "Included Reward Types:",
-                    includedRewardTypesTooltip: "Only count Quests with these reward types as unclaimed when determining button visibility, badge count, and alert behaviour.",
-                    includedQuestTypes: "Included Quest Types:",
-                    includedQuestTypesTooltip: "Only count Quests with these task types as unclaimed when determining button visibility, badge count, and alert behaviour.",
                     display: {
                         always: "Always",
                         unclaimed: "Unclaimed",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "Completely disable Quest functionality:",
                     disableEverythingTooltip: "This will disable all plugin enhancements, hide the Quests page and Quest elements across Discord, and prevent Discord from fetching Quest data. This will not affect the shop as Orbs are too intrinsically tied to it as a secondary currency.",
                     disableSpecific: "Disable specific features:",
-                    disableSpecificTooltip: "Sponsored Banner is a paid-for Quest banner at the top of the Quests page.\n\nRelocation Notices are indicators such as in the Discovery page about Quests moving to DMs.\n\nFriends List Promo is a card that displays on the \"Active Now\" section of your Friends List while a user you share a server with is playing a game with an active Quest.\n\nMembers List Promo is an icon that displays on members in a server's Members List while they are playing a game with an active Quest.\n\nAccount Panel Promo is a paid-for Quest promotion that appears above your user account panel.\n\nAccount Panel Progress is the active or completed Quest progress shown above your user account panel.\n\nQuest & Orbs Badges are badges on user profiles for when someone has completed at least one Quest or bought the Orbs badge respectively.",
+                    disableSpecificTooltip: "Sponsored Banner is a paid-for Quest banner at the top of the Quests page.\\n\\nFriends List Promo is a card that displays on the \"Active Now\" section of your Friends List while a user you share a server with is playing a game with an active Quest.\\n\\nMembers List Promo is an icon that displays on members in a server's Members List while they are playing a game with an active Quest.\\n\\nAccount Panel Promo is a paid-for Quest promotion that appears above your user account panel.\\n\\nAccount Panel Progress is the active or completed Quest progress shown above your user account panel.\\n\\nQuest & Orbs Badges are badges on user profiles for when someone has completed at least one Quest or bought the Orbs badge respectively.",
                     disableOptions: {
                         sponsoredBanner: "Sponsored Banner",
-                        relocationNotices: "Relocation Notices",
                         friendsListPromo: "Friends List Promo",
                         membersListPromo: "Members List Promo",
                         accountPanelPromo: "Account Panel Promo",
@@ -8562,16 +8655,19 @@ const translations: MatchStructure<typeof enTranslations> = {
                     completeVideoQuickerTooltip: "Discord allows Video Quests to be completed once 24 seconds less than the duration of the video has passed since you enrolled into the Quest.\n\nThis means that if a Video Quest is 24 seconds or less, or if you enroll in a Video Quest and return later to complete it, it can be completed immediately.\n\nThis setting will only apply to auto-completing Video Quests and relies on the auto-complete setting below. Manually completing Video Quests will still require waiting the full duration and is not dependent on enrollment time.",
                     mobileDesktop: "Make some mobile-only Video Quests completable on desktop:",
                     mobileDesktopTooltip: "Some mobile-only Video Quests can be enrolled in on desktop, but still must be completed on mobile. This setting will allow those to be completed on desktop.\n\nSome mobile-only Video Quests are only enrollable on mobile. For this setting to affect those, you must enroll in those Quests on your mobile device before returning to desktop and refreshing your Quests.\n\nThis setting, when enabled independently, applies only to manually completing Video Quests. Auto-completing mobile Video Quests from desktop relies on the auto-complete setting below, and will implicitly enable this setting as well.",
-                    simultaneous: "Auto-complete Quests simultaneously rather than sequentially:",
+                    simultaneous: "Simultaneously auto-complete Quests rather than sequentially:",
                     simultaneousTooltip: "By default, attempting to auto-complete multiple Quests will queue them to be completed in order.\n\nThis setting will alternatively allow all auto-complete Quests to run at the same time.\n\nThis setting will only apply to auto-completing Quests and relies on the auto-complete setting below.",
                     resumeInterrupted: "Resume interrupted auto-completions after a reload or restart:",
                     resumeInterruptedTooltip: "This setting will automatically resume any interrupted auto-completions caused by reloads or restarts, including requeuing Quests which had yet to start auto-completing but had been queued.",
                     autoProcess: "Automatically process compatible Quests for auto-completion:",
-                    autoProcessTooltip: "Complete eligible, unclaimed, unignored, and unexpired Quests included by your reward and Quest type filters that are detected while Discord is running. Only supported task types enabled below are included.\n\nAutomatically enrolls in compatible Quests before queuing them for auto-completion. Waits for known rate-limit cooldowns. Stops on unknown errors, rate limits without a retry delay, or repeated enrollment failures.",
+                    autoProcessTooltip: "Complete eligible, visible, unclaimed, unignored, and unexpired Quests that are detected while Discord is running. Only supported reward and task combinations enabled below are included.\\n\\nAutomatically enrolls in compatible Quests before queuing them for auto-completion. Waits for known rate-limit cooldowns. Stops on unknown errors, rate limits without a retry delay, or repeated enrollment failures.",
                     autoEnroll: "Automatically enroll in compatible Quests.",
-                    autoEnrollTooltip: "Enroll in eligible, unclaimed, unignored, and unexpired Quests included by your reward and Quest type filters that are detected while Discord is running.\n\nEnrolls in Quests without queuing them for auto-completion. Waits for known rate-limit cooldowns. Stops on unknown errors, rate limits without a retry delay, or repeated enrollment failures.",
-                    autoCompleteTypes: "Auto-complete specific Quest types:",
-                    autoCompleteTypesTooltip: "Watch Video on Mobile Quests will only work on mobile Quests which are enrollable on desktop. If a Quest is locked to enrollment on mobile, you must first enroll in it on your mobile device before returning to desktop and refreshing your Quests.\n\nAll video related Quests usually send a stack trace with the progress reports. This means Discord would know exactly which functions were called, and can therefore verify that their own functions initiated the progress. Questify erases this stack trace, but the absence of it will be just as telling as its presence.\n\nPlay on Desktop, Play on PlayStation, Play on Xbox, Play Activity, and Achievement in Activity Quests are only available on official desktop clients due to a limitation imposed by Discord. 3rd party clients such as web extensions, Plextron, and others, do not support auto-completing these Quest types.\n\nAll game related Quests usually send a game fingerprint with the heartbeat reports. This means Discord can use data from tens of thousands of users to determine whether other users are likely using a real game or are emulating the executable. There is no reasonable method to spoof this value, so Questify leaves it blank, but the absence of it will be just as telling as poorly spoofing the value.\n\nAuto-completion starts from Quest buttons on the Quests page or automatic processing. Quests are completed in the order they were queued, unless simultaneous completion is enabled above.\n\nAuto-completing Quests is the riskiest dangerous setting available. Enable it at your own risk."
+                    autoEnrollTooltip: "Enroll in eligible, visible, unclaimed, unignored, and unexpired Quests that are detected while Discord is running.\\n\\nEnrolls in Quests without queuing them for auto-completion. Waits for known rate-limit cooldowns. Stops on unknown errors, rate limits without a retry delay, or repeated enrollment failures.",
+                    autoCompleteTypes: "Automatically complete Quests with these reward and task combinations:",
+                    autoCompleteTypesTooltip: "Watch Video on Mobile Quests will only work on mobile Quests which are enrollable on desktop. If a Quest is locked to enrollment on mobile, you must first enroll in it on your mobile device before returning to desktop and refreshing your Quests.\\n\\nAll video related Quests usually send a stack trace with the progress reports. This means Discord would know exactly which functions were called, and can therefore verify that their own functions initiated the progress. Questify erases this stack trace, but the absence of it will be just as telling as its presence.\\n\\nPlay on Desktop, Play on PlayStation, Play on Xbox, Play Activity, and Achievement in Activity Quests are only available on official desktop clients due to a limitation imposed by Discord. 3rd party clients such as web extensions, Plextron, and others, do not support auto-completing these Quest types.\\n\\nAll game related Quests usually send a game fingerprint with the heartbeat reports. This means Discord can use data from tens of thousands of users to determine whether other users are likely using a real game or are emulating the executable. There is no reasonable method to spoof this value, so Questify leaves it blank, but the absence of it will be just as telling as poorly spoofing the value.\\n\\nSelected reward and task combinations apply to both manually queued and automatically started Quests. Auto-completion starts from Quest buttons on the Quests page or automatic processing. Quests are completed in the order they were queued, unless simultaneous completion is enabled above.\\n\\nAuto-completing Quests is the riskiest dangerous setting available. Enable it at your own risk.",
+                    stagger: "Stagger sequentially auto-completing Quests with 5s-3m delays:",
+                    staggerTooltip: "Waits a random delay between 5 seconds and 3 minutes after a Quest finishes before starting the next queued Quest.\\n\\nThis setting applies only to sequential auto-completion and has no effect when simultaneous completion is enabled below.",
+                    autoCompleteTypesPlaceholder: "Search reward and task combinations..."
                 },
                 questNotifications: {
                     title: "Quest Notifications",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "Show a notification when new Quests are detected:",
                     soundOnNew: "Play a sound when new Quests are detected:",
                     notifyOnNewExcluded: "Show a notification when new excluded Quests are detected:",
-                    notifyOnNewExcludedTooltip: "Some Quests are excluded from your available Quests list due to region or platform restrictions.\n\nWhen enabled, Questify will fetch their Quest configs, apply your included Quest and reward type filters, print the resolved excluded Quest data to console, and show a separate notification for matching excluded Quests.",
+                    notifyOnNewExcludedTooltip: "Some Quests are excluded from your available Quests list due to region or platform restrictions.\\n\\nWhen enabled, Questify will fetch their Quest configs, apply your Quest Relevancy filters, print the resolved excluded Quest data to console, and show a separate notification for matching excluded Quests.",
                     soundOnNewExcluded: "Play a sound when new excluded Quests are detected:",
-                    soundOnNewExcludedTooltip: "Some Quests are excluded from your available Quests list due to region or platform restrictions.\n\nWhen a sound is selected, Questify will fetch their Quest configs, apply your included Quest and reward type filters, print the resolved excluded Quest data to console, and play this sound for matching excluded Quests.",
+                    soundOnNewExcludedTooltip: "Some Quests are excluded from your available Quests list due to region or platform restrictions.\\n\\nWhen a sound is selected, Questify will fetch their Quest configs, apply your Quest Relevancy filters, print the resolved excluded Quest data to console, and play this sound for matching excluded Quests.",
                     fetchInterval: "Quest Fetch Interval:",
                     fetchIntervalTooltip: "Discord only fetches Quests on load and when you visit the Quests page.\n\nThis interval periodically fetches Quests for you while the client stays open, so Quest Button indicators and new Quest alerts can stay up to date throughout the day.\n\nThis only runs if enabled and if the Quest Button or Quest Notifications settings are configured in a way which makes fetching periodically meaningful.",
                     disabled: "DISABLED",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "When disabled, the Quests page opens with the Questify sort option each time.",
                     rememberFilters: "Remember the selected Quest page filters:",
                     rememberFiltersTooltip: "When disabled, the Quests page opens without task or reward filters each time."
+                },
+                questRelevancy: {
+                    termsTooltip: "Separate terms with commas. Matching is case-insensitive.\\n\\nOptional strict prefixes narrow a term to one field:\\nname: or quest: matches Quest name.\\ngame: or title: matches game title.\\npub: or publisher: matches game publisher.\\n\\nTerms without a matching prefix check all three fields.",
+                    title: "Quest Relevancy",
+                    description: "Filter which Quests are eligible for various Questify settings. Quests that are queued, auto-completing, completed, or have any user progress are exempt from these filters.",
+                    preventNotifications: "Prevent Notifications",
+                    hideQuests: "Hide Quests",
+                    preventCombinations: "Quests matching selected reward and task combinations will be ignored by Quest Button visibility, badge count, and new Quest alerts.",
+                    preventTerms: "Quests whose Quest name, game title, or publisher contains any of these terms will be ignored by Quest Button visibility, badge count, and new Quest alerts.",
+                    hiddenCombinations: "Quests matching selected reward and task combinations will be hidden from the Quests page and ignored by all Questify settings, including alerts and auto-completion.",
+                    hiddenTerms: "Quests whose Quest name, game title, or publisher contains any of these terms will be hidden from the Quests page and ignored by all Questify settings, including alerts and auto-completion.",
+                    termsPlaceholder: "Separate terms with commas. Matching is case-insensitive."
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "Disable Everything",
                     description: "Disable all Quest features."
-                },
-                disableRelocationNotices: {
-                    label: "Disable Relocation Notices",
-                    description: "Disable Quest relocation notices in the Discovery page."
                 },
                 disableSponsoredBanner: {
                     label: "Disable Sponsored Banner",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "Auto-Complete Quests Simultaneously",
-                    description: "Complete Quests simultaneously rather than sequentially."
+                    description: "Simultaneously auto-complete Quests rather than sequentially."
                 },
                 completeVideoQuestsQuicker: {
                     label: "Complete Video Quests Quicker",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "Auto-Complete Quest Types",
-                    description: "Which types of Quests to auto-complete in the background."
+                    description: "Which reward and task combinations to auto-complete."
                 },
                 questButton: {
                     label: "Quest Button",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Quest Button Display",
                     description: "Which display type to use for the Quest button in the server list."
-                },
-                questButtonIncludedTypes: {
-                    label: "Quest Button Included Types",
-                    description: "Which reward types and Quest types to include when displaying Quest counts on the Quest button."
                 },
                 questButtonIndicator: {
                     label: "Quest Button Indicator",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "Auto Complete Quests",
                     description: "Automatically enroll in and complete eligible available Quests with supported and enabled task types on successful fetches while Discord is running."
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "Stagger Sequential Auto-Completes",
+                    description: "Stagger sequentially auto-completing Quests with 5s-3m delays."
+                },
+                questRelevancy: {
+                    label: "Quest Relevancy",
+                    description: "Filter which Quests are eligible for various Questify settings."
+                },
+                preventNotificationCombinations: {
+                    label: "Prevent Notification Combinations",
+                    description: "Reward and task combinations ignored by Quest Button visibility, badge count, and new Quest alerts."
+                },
+                preventNotificationTerms: {
+                    label: "Prevent Notification Terms",
+                    description: "Comma-separated terms ignored by Quest Button visibility, badge count, and new Quest alerts."
+                },
+                hiddenQuestCombinations: {
+                    label: "Hidden Quest Combinations",
+                    description: "Reward and task combinations hidden from the Quests page and ignored by all Questify settings."
+                },
+                hiddenQuestTerms: {
+                    label: "Hidden Quest Terms",
+                    description: "Comma-separated terms hidden from the Quests page and ignored by all Questify settings."
                 }
             },
             text: {
                 clearQuestQueue: "Clear Quest Queue",
-                hideIncompleteQuestsWith: "Hide incomplete Quests with an unclaimed or ignored status when no auto-complete task is supported on this platform and enabled in the Quest types dropdown. Claimed, expired, and completed Quests are exempt. Use the Status Order Hidden options to hide those Quests.",
+                hideIncompleteQuestsWith: "Hide incomplete Quests with an unclaimed or ignored status when no reward and task combination is supported on this platform and enabled in the auto-complete dropdown. Claimed, expired, completed, queued, auto-completing, and in-progress Quests are exempt. Use the Status Order Hidden options to hide those Quests.",
                 discordForcesYouTo: "Discord forces you to be tabbed into the client for Video Quests to play their video.",
                 hideNonAutoCompletable: "Hide Non Auto-Completable Quests:",
                 preventVideoQuestsFrom: "Prevent Video Quests from pausing when losing focus:",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "The punishment consists of a temporary or permanent loss of access to Quests and their rewards.",
                 questBanSystem: "Discord has implemented a Quest Ban system which will temporarily or permanently limit your access to completing Quests and claiming their rewards if you are found to be completing them through unofficial means. Modifying the completion of Quests is against their",
                 begunPunishing: "Discord has begun punishing users of scripts and plugins that modify the completion of Quests. Modifying the completion of Quests is against their",
-                dueToRateLimits: " due to rate limits"
+                dueToRateLimits: " due to rate limits",
+                showHiddenQuests: "Show Hidden Quests"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "WebScreenShareFixes",
-            description: "Removes 2500kbps bitrate cap on chromium and vesktop clients, enables stereo stream audio with a higher bitrate, raises the start bitrate of streams, uses hardware H264 encoding and fixes CPU usage growing endlessly while screensharing.",
+            description: "Removes 2500kbps bitrate cap on chromium and vesktop clients, enables stereo stream audio with a higher bitrate, raises the start bitrate of streams, uses hardware H264 encoding, fixes CPU usage growing endlessly while screensharing and prevents local audio playback during thumbnail generation.",
             option: {
                 experimentalAV1Support: {
                     label: "Experimental AV1 Support",

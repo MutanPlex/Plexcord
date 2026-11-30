@@ -42,7 +42,7 @@ import { onlyOnce } from "@utils/onlyOnce";
 import { makeCodeblock } from "@utils/text";
 import definePlugin from "@utils/types";
 import { checkForUpdates, isOutdated, update } from "@utils/updater";
-import { Alerts, ChannelRouter, ChannelStore, CloudUploader, ConfirmModal, Constants, GuildMemberStore, openModal, Parser, PermissionsBits, PermissionStore, RelationshipStore, RestAPI, SelectedChannelStore, showToast, SnowflakeUtils, UserStore } from "@webpack/common";
+import { Alerts, AuthenticationStore, ChannelRouter, ChannelStore, CloudUploader, ConfirmModal, Constants, GuildMemberStore, openModal, Parser, PermissionsBits, PermissionStore, RelationshipStore, RestAPI, SelectedChannelStore, showToast, SnowflakeUtils, UserStore } from "@webpack/common";
 import { JSX } from "react";
 
 import gitHash from "~git-hash";
@@ -74,6 +74,16 @@ interface clientData {
     hash?: string | null | undefined;
     dev?: boolean | null | undefined;
 }
+
+export const IS_UNSUPPORTED_INSTALL = !IS_WEB && IS_UPDATER_DISABLED;
+
+const isContributor = () => isAnyPluginDev(AuthenticationStore.getId());
+const isPlexcordSupportChannel = (channelId: string) => channelId === SUPPORT_CHANNEL_ID || ChannelStore.getChannel(channelId)?.parent_id === SUPPORT_CATEGORY_ID;
+const isTrustedMember = () => {
+    const roles = GuildMemberStore.getSelfMember(PLEXCORD_GUILD_ID)?.roles;
+    return !!roles && TrustedRolesIds.some(id => roles.includes(id));
+};
+const canAccessSupport = () => !IS_UNSUPPORTED_INSTALL || isContributor() || isTrustedMember();
 
 async function forceUpdate() {
     const outdated = await checkForUpdates();
@@ -309,6 +319,26 @@ function DevBuildConfirmModal(props: RenderModalProps) {
     );
 }
 
+function showUnsupportedBuildModal() {
+    openModal(props => (
+        <ConfirmModal
+            {...props}
+            title={t(plugin.supportHelper.modals.updater.title)}
+            confirmText={getIntlMessage("OKAY")}
+            variant="primary"
+        >
+            <div>
+                <Paragraph>{t(plugin.supportHelper.modals.updater.body)}</Paragraph>
+                <Paragraph className={Margins.top8}>
+                    {t(plugin.supportHelper.modals.updater.footer, {
+                        officially: <Link href="https://plexcord.club/download">{t(plugin.supportHelper.modals.updater.officially)}</Link>
+                    })}
+                </Paragraph>
+            </div>
+        </ConfirmModal>
+    ));
+}
+
 export default definePlugin({
     name: "SupportHelper",
     description: () => t(plugin.supportHelper.description),
@@ -359,13 +389,20 @@ export default definePlugin({
         }
     ],
 
+    // Denies support message sending to users on unsupported (externally updated) installs
+    onBeforeMessageSend(channelId) {
+        if (!isPlexcordSupportChannel(channelId) || canAccessSupport()) return;
+
+        if (IS_UNSUPPORTED_INSTALL) {
+            showUnsupportedBuildModal();
+
+            return { cancel: true };
+        }
+    },
+
     flux: {
         async CHANNEL_SELECT({ channelId }) {
-            const isSupportChannel = channelId === SUPPORT_CHANNEL_ID || ChannelStore.getChannel(channelId)?.parent_id === SUPPORT_CATEGORY_ID;
-            if (!isSupportChannel) return;
-
-            const selfId = UserStore.getCurrentUser()?.id;
-            if (!selfId || isAnyPluginDev(selfId)) return;
+            if (isContributor() || !isPlexcordSupportChannel(channelId)) return;
 
             if (!IS_UPDATER_DISABLED) {
                 await checkForUpdatesOnce().catch(() => { });
@@ -396,27 +433,10 @@ export default definePlugin({
                 }
             }
 
-            const roles = GuildMemberStore.getSelfMember(PLEXCORD_GUILD_ID)?.roles;
-            if (!roles || TrustedRolesIds.some(id => roles.includes(id))) return;
+            if (isTrustedMember()) return;
 
-            if (!IS_WEB && IS_UPDATER_DISABLED) {
-                openModal(props => (
-                    <ConfirmModal
-                        {...props}
-                        title={t(plugin.supportHelper.modals.updater.title)}
-                        confirmText={getIntlMessage("OKAY")}
-                        variant="primary"
-                    >
-                        <div>
-                            <Paragraph>{t(plugin.supportHelper.modals.updater.body)}</Paragraph>
-                            <Paragraph className={Margins.top8}>
-                                {t(plugin.supportHelper.modals.updater.footer, {
-                                    officially: <Link href="https://plexcord.club/download">{t(plugin.supportHelper.modals.updater.officially)}</Link>
-                                })}
-                            </Paragraph>
-                        </div>
-                    </ConfirmModal>
-                ));
+            if (IS_UNSUPPORTED_INSTALL) {
+                showUnsupportedBuildModal();
                 return;
             }
 
@@ -428,7 +448,7 @@ export default definePlugin({
     },
 
     renderMessageAccessory(props) {
-        if (props.message.plexcordEmbeddedBy) return null;
+        if (props.message.plexcordEmbeddedBy || !canAccessSupport()) return null;
 
         const buttons = [] as JSX.Element[];
 

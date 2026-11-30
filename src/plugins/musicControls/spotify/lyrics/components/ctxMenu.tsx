@@ -19,10 +19,6 @@ const CopyIcon = findComponentByCodeLazy(" 1-.5.5H10a6");
 
 function getProviderLabel(provider: Provider): string {
     switch (provider) {
-        case Provider.Spotify:
-            return t(plugin.musicControls.option.lyricsProvider.spotify);
-        case Provider.Lrclib:
-            return t(plugin.musicControls.option.lyricsProvider.LRCLIB);
         case Provider.Translated:
             return t(plugin.musicControls.option.lyricsConversion.translate);
         case Provider.Romanized:

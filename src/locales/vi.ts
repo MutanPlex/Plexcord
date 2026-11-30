@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "Vô hiệu hóa kích thước cửa sổ tối thiểu",
                 description: "Cho phép thay đổi kích thước cửa sổ tùy ý, kể cả nhỏ hơn kích thước tối thiểu của Discord"
             },
-            enableBackgroundRendering: {
-                label: "Bật hiển thị nền",
-                description: "Giữ cửa sổ ứng dụng tiếp tục cập nhật ngay cả khi không được tập trung hoàn toàn"
+            disableBackgroundOptimization: {
+                label: "Tắt tối ưu hóa nền",
+                description: "Giữ cửa sổ ứng dụng cập nhật ngay cả khi không được focus hoàn toàn. Khắc phục việc Discord bị giải phóng / mất kết nối"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "Người trợ giúp bản vá",
-        description: "Một công cụ dành cho nhà phát triển giúp bạn tạo các bản vá cho plugin Plexcord.",
         fullPatch: {
             label: "Bản vá đầy đủ",
-            description: "Dán bản vá JSON đầy đủ của bạn vào đây để điền vào các trường"
+            description: "Dán toàn bộ patch vào đây. Mảng thay thế được chỉnh sửa trong trường này."
         },
         find: "Tìm thấy",
         match: "Cuộc thi đấu",
         replacement: "thay thế",
-        preview: "Xem trước",
-        generatedCode: "Mã được tạo",
         group: "Nhóm",
-        diff: "Khác biệt",
         module: "mô-đun",
         compile: "Biên dịch",
         compiled: "Biên dịch thành công",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "Không tìm thấy kết quả phù hợp. Mô-đun này có thể được tải lười biếng?",
             multipleMatch: "Đã tìm thấy nhiều kết quả phù hợp. Vui lòng sử dụng mẫu tìm kiếm cụ thể hơn.",
-            noFind: "Trường 'Tìm' bị thiếu.",
-            noReplacement: "Trường 'Thay thế' bị thiếu.",
-            invalidReplacement: "Trường 'Thay thế' không hợp lệ",
-            replacementMatch: "Trường 'replacement.match' bị thiếu",
-            replacementReplace: "Trường 'replacement.replace' bị thiếu",
-            replacementMustFunction: "'Thay thế' phải là một chức năng"
+            replacementMustFunction: "'Thay thế' phải là một chức năng",
+            invalidFind: "Cần một chuỗi hoặc RegExp trong 'find'",
+            noReplacements: "Không có thay thế nào để thử",
+            replacementInvalidMatch: "Thay thế {{index}} cần một chuỗi hoặc RegExp để khớp",
+            replacementInvalidReplace: "Thay thế {{index}} cần một chuỗi hoặc hàm để thay thế",
+            noEffect: "Không có tác dụng"
         },
         cheatSheet: {
-            title: "Bảng gian lận",
+            title: "Cú pháp thay thế",
             identifiers: "Chuỗi thoát biểu thức chính quy đặc biệt khớp với các mã định danh (tên biến thể, tên lớp, v.v.)",
             dollar: "Chèn $",
             entireMatch: "Chèn toàn bộ trận đấu",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "Coi thay thế là chức năng",
             description: "'Thay thế' sẽ được đánh giá là một chức năng nếu tính năng này được bật"
-        }
+        },
+        compileAll: "Biên dịch tất cả thay thế",
+        replacementIndex: "Thay thế {{index}}",
+        replacementPreview: "Xem trước thay thế",
+        diffTruncated: "Bản xem trước diff đã bị cắt bớt.",
+        code: "Mã"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "Khởi động lại ngay bây giờ",
                 cancel: "Sau đó!"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "Cho phép @time nhận khoảng thời gian như 24m hoặc 2 hours và thời gian có múi giờ như UTC 02:45, 0300 GMT+2 hoặc Europe/Berlin 15:00."
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,9 +3628,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "Thêm Hiện diện phong phú có thể tùy chỉnh hoàn toàn (Trạng thái trò chơi) vào hồ sơ Discord của bạn",
             goTo: "Đi tới {{portal}} để tạo ứng dụng và lấy ID ứng dụng.",
-            upload: "Tải hình ảnh lên tab Hiện diện phong phú để nhận khóa hình ảnh.",
-            image: "Nếu bạn muốn sử dụng liên kết hình ảnh, hãy tải xuống hình ảnh của bạn và tải lại hình ảnh lên {{imgur}} và lấy liên kết hình ảnh bằng cách nhấp chuột phải vào hình ảnh và chọn 'Sao chép địa chỉ hình ảnh'.",
-            button: "Bạn không thể nhìn thấy các nút của riêng mình trên hồ sơ của mình nhưng những người khác vẫn có thể nhìn thấy chúng.",
+            button: "Bạn không thể thấy nút của chính mình trên hồ sơ, nhưng mọi người khác đều thấy bình thường.",
             font: "Một số văn bản unicode kỳ lạ ('phông chữ' 𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘) có thể khiến sự hiện diện phong phú không hiển thị, thay vào đó hãy thử sử dụng các chữ cái bình thường.",
             placeholder: "Nhập một giá trị",
             select: "Chọn một tùy chọn",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "ID ứng dụng",
-                    description: "ID ứng dụng (bắt buộc)"
+                    label: "ID ứng dụng (tùy chọn)",
+                    description: "ID ứng dụng (tùy chọn)"
                 },
                 appName: {
                     label: "Tên ứng dụng",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Bật trạng thái"
                 }
             },
-            toast: {
-                savedPresetName: "Đã lưu cấu hình sẵn {{name}}.",
-                loadedPresetName: "Đã tải cấu hình sẵn {{name}}.",
-                deletedPresetSelectedpreset: "Đã xóa cấu hình sẵn {{selectedPreset}}."
-            },
             text: {
-                presetName: "Tên cấu hình sẵn",
-                selectAPreset: "Chọn cấu hình sẵn",
                 streamLinkTwitchOr: "Liên kết phát trực tiếp (Twitch hoặc YouTube, chỉ khi loại hoạt động là Đang phát trực tiếp)",
-                presets: "Cấu hình sẵn",
-                save: "Lưu",
-                load: "Tải",
                 delete: "Xóa",
-                noSavedPresetsYet: "Chưa có cấu hình sẵn nào được lưu.",
                 showCustomRpc: "Hiển thị RPC tùy chỉnh",
                 customRpcDisabled: "RPC tùy chỉnh đã tắt",
                 theEnablePresenceSetting: "Cài đặt \"Bật trạng thái\" đang tắt nên trạng thái của bạn sẽ không hiển thị. Nếu không cố ý, hãy bật nó bên dưới.",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Cổng nhà phát triển Discord",
                 imgur: "Imgur",
                 enableActivitySharing: "Bật chia sẻ hoạt động"
+            },
+            profile: {
+                newProfile: "Hồ sơ mới",
+                deleteProfile: "Xóa hồ sơ",
+                deleteConfirm: "Xóa \"{{name}}\"?",
+                profile: "Hồ sơ",
+                selectProfile: "Chọn một hồ sơ",
+                unnamed: "Hồ sơ chưa đặt tên",
+                addProfile: "Thêm hồ sơ",
+                profileName: "Tên hồ sơ",
+                rpcProfile: "Hồ sơ RPC"
+            },
+            help: {
+                images: "Hình ảnh",
+                imageLinkIntro: "Để dùng liên kết hình ảnh, trước tiên bạn cần tải ảnh lên Imgur:",
+                imageLinkStep1: "Truy cập {{imgur}} và tải ảnh của bạn lên.",
+                imageLinkStep2: "Sau khi tải lên, nhấp chuột phải vào ảnh và chọn 'Sao chép địa chỉ hình ảnh'.",
+                imageLinkStep3: "Dùng liên kết đã sao chép làm liên kết hình ảnh.",
+                assetsIntro: "Để dùng tài nguyên ứng dụng:",
+                assetsStep2: "Đi tới tab 'Rich Presence' và tải ảnh của bạn lên.",
+                warning: "Cảnh báo"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "máy chủ"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "Tên hiển thị",
+                avatar: "Ảnh đại diện",
+                banner: "Banner",
+                profile: "Hồ sơ"
+            },
+            guild: {
+                hideNicknames: "Ẩn biệt danh máy chủ",
+                preferNicknames: "Ưu tiên biệt danh máy chủ hơn giá trị ghi đè",
+                hideAvatars: "Ẩn ảnh đại diện máy chủ",
+                preferAvatars: "Ưu tiên ảnh đại diện máy chủ hơn giá trị ghi đè",
+                hideBanners: "Ẩn banner máy chủ",
+                preferBanners: "Ưu tiên banner máy chủ hơn giá trị ghi đè"
+            },
+            tag: {
+                default: "Mặc định",
+                app: "Ứng dụng",
+                official: "Chính thức",
+                server: "Máy chủ",
+                originalPoster: "Người đăng gốc",
+                hide: "Ẩn thẻ"
+            },
+            modal: {
+                resetColour: "Đặt lại màu",
+                chooseImage: "Chọn ảnh",
+                resetImage: "Đặt lại ảnh",
+                avatarImage: "Ảnh đại diện",
+                bannerImage: "Ảnh banner",
+                avatarPreview: "Xem trước ảnh đại diện",
+                bannerPreview: "Xem trước banner",
+                avatarUrl: "URL ảnh đại diện",
+                bannerUrl: "URL ảnh banner",
+                avatarUrlPlaceholder: "URL ảnh đại diện tùy chọn",
+                bannerUrlPlaceholder: "URL banner tùy chọn",
+                usernameColour: "Màu tên người dùng",
+                overrideRoleColour: "Ghi đè màu vai trò máy chủ",
+                overrideRoleColourDescription: "Dùng màu tên tùy chỉnh ngay cả khi người dùng có vai trò có màu.",
+                defaultAvatarPreview: "Xem trước ảnh đại diện mặc định",
+                usingDefaultAvatar: "Đang dùng ảnh đại diện mặc định của Discord.",
+                useDefaultAvatar: "Dùng ảnh đại diện mặc định của Discord",
+                useDefaultAvatarDescription: "Hiển thị ảnh đại diện mặc định của Discord cho người dùng này ở mọi máy chủ và DM.",
+                bannerColour: "Màu banner",
+                pronouns: "Danh xưng",
+                pronounsPlaceholder: "Nhập danh xưng",
+                messageTag: "Thẻ tin nhắn",
+                title: "Chỉnh sửa người dùng {{username}}",
+                resetAll: "Đặt lại tất cả",
+                save: "Lưu"
+            },
+            error: {
+                urlScheme: "URL hình ảnh phải bắt đầu bằng http:// hoặc https://.",
+                imageType: "Chọn ảnh PNG, JPEG, GIF, WebP hoặc AVIF.",
+                imageSize: "Ảnh phải có dung lượng tối đa 10 MB.",
+                imageDecode: "Không thể giải mã tệp đã chọn thành hình ảnh.",
+                backupImageUrl: "Bản sao lưu chứa URL hình ảnh không hợp lệ.",
+                backupFormat: "Bản sao lưu phải là một đối tượng JSON ánh xạ ID người dùng sang hình ảnh.",
+                backupUserId: "Bản sao lưu chứa ID người dùng không hợp lệ.",
+                backupEntry: "Mỗi mục sao lưu phải chứa ảnh đại diện hoặc banner."
+            },
+            toast: {
+                saved: "Đã lưu chỉnh sửa người dùng."
+            },
+            backup: {
+                description: "Sao lưu ảnh đại diện và banner cục bộ. Nhập sẽ thay thế các ảnh trùng khớp theo ID người dùng.",
+                import: "Nhập ảnh",
+                importedOne: "Đã nhập ảnh cho 1 người dùng.",
+                imported: "Đã nhập ảnh cho {{count}} người dùng.",
+                export: "Xuất ảnh"
+            },
+            cosmetics: {
+                decoration: "Trang trí ảnh đại diện",
+                profileEffect: "Hiệu ứng hồ sơ",
+                nameplate: "Bảng tên",
+                profileFrame: "Khung hồ sơ",
+                reset: "Đặt lại",
+                error: {
+                    noLink: "Dán liên kết chia sẻ từ Cửa hàng Discord hoặc nhập ID SKU.",
+                    shopItem: "Không thể tải vật phẩm cửa hàng đó.",
+                    unsupported: "Vật phẩm cửa hàng đó không có vật phẩm trang trí được hỗ trợ.",
+                    noUserId: "Nhập ID người dùng Discord.",
+                    noCosmetics: "Người dùng đó không có vật phẩm trang trí đang trang bị để sao chép.",
+                    profile: "Không thể tải hồ sơ của người dùng đó."
+                },
+                title: "Ghi đè trang trí",
+                shopTitle: "Thêm từ cửa hàng",
+                shopLink: "Liên kết cửa hàng hoặc ID SKU",
+                applyItem: "Áp dụng vật phẩm",
+                copyTitle: "Sao chép từ người dùng",
+                userId: "ID người dùng",
+                copy: "Sao chép trang trí"
+            },
+            context: {
+                editUser: "Chỉnh sửa người dùng"
+            },
+            name: "EditUsers",
+            description: "Tùy chỉnh cách người dùng hiển thị trong ứng dụng Discord của bạn."
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "(Những) Người chơi ở trên",
                     below: "(Những) người chơi bên dưới"
                 },
-                lyricsProvider: {
-                    label: "Nhà cung cấp lời bài hát",
-                    description: "Lời bài hát được lấy từ đâu",
-                    spotify: "Spotify (Musixmatch)",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "URL cơ sở API lời bài hát Spotify",
-                    description: "URL cơ sở của phiên bản tùy chỉnh (ví dụ: http://localhost:8080)."
-                },
                 translateTo: {
                     label: "Dịch sang",
                     description: "Dịch lời bài hát sang - Thay đổi điều này sẽ xóa các bản dịch hiện có",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "Không có",
                     translate: "Dịch",
                     romanize: "La Mã hóa"
-                },
-                fallbackProvider: {
-                    label: "Nhà cung cấp dự phòng",
-                    description: "Khi nhà cung cấp lời bài hát không thành công, hãy thử các nhà cung cấp khác"
                 },
                 showFailedToasts: {
                     label: "Hiển thị lời chúc mừng không thành công",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "Hoàn thành ngay",
                 complete: "Hoàn thành ({{time}})",
                 resume: "Tiếp tục ({{time}})",
-                completed: "Đã hoàn thành"
+                completed: "Đã hoàn thành",
+                startingIn: "Bắt đầu sau {{time}}",
+                waiting: "Đang chờ ({{time}})"
             },
             reward: {
                 orbs: "{{status}} để nhận {{orbQuantity}} Orbs.",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "Chỉ báo chưa nhận:",
                     unclaimedIndicatorTooltip: "Viên hiển thị dấu chưa đọc kiểu Discord bên cạnh nút Quest.\n\nHuy hiệu hiển thị số phần thưởng Quest liên quan chưa nhận.\n\nCả hai hiển thị viên và huy hiệu cùng lúc.\n\nKhông có ẩn các chỉ báo.",
                     badgeColor: "Màu huy hiệu:",
-                    relevancy: "Mức độ liên quan của Quest",
-                    includedRewardTypes: "Loại phần thưởng được tính:",
-                    includedRewardTypesTooltip: "Chỉ tính là chưa nhận các Quest có những loại phần thưởng này khi xác định hiển thị nút, số trên huy hiệu và cảnh báo.",
-                    includedQuestTypes: "Loại Quest được tính:",
-                    includedQuestTypesTooltip: "Chỉ tính là chưa nhận các Quest có những loại nhiệm vụ này khi xác định hiển thị nút, số trên huy hiệu và cảnh báo.",
                     display: {
                         always: "Luôn luôn",
                         unclaimed: "Chưa nhận",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "Tắt hoàn toàn chức năng Quest:",
                     disableEverythingTooltip: "Thao tác này tắt mọi cải tiến của plugin, ẩn trang Quest và các thành phần Quest trên toàn Discord, đồng thời ngăn Discord tải dữ liệu Quest. Cửa hàng không bị ảnh hưởng vì Orbs gắn quá chặt với nó như một loại tiền tệ phụ.",
                     disableSpecific: "Tắt các tính năng cụ thể:",
-                    disableSpecificTooltip: "Biểu ngữ tài trợ là biểu ngữ Quest trả phí ở đầu trang Quest.\n\nThông báo chuyển vị trí là các chỉ báo, ví dụ trên trang Khám phá, cho biết Quest đã được chuyển sang tin nhắn trực tiếp.\n\nQuảng bá danh sách bạn bè là thẻ hiển thị trong mục \"Đang hoạt động\" của danh sách bạn bè khi một người dùng chung máy chủ đang chơi trò chơi có Quest đang diễn ra.\n\nQuảng bá danh sách thành viên là biểu tượng hiển thị cạnh thành viên trong danh sách của máy chủ khi họ đang chơi trò chơi có Quest đang diễn ra.\n\nQuảng bá bảng tài khoản là quảng bá Quest trả phí xuất hiện phía trên bảng tài khoản của bạn.\n\nTiến độ bảng tài khoản là tiến độ Quest đang chạy hoặc đã hoàn thành hiển thị phía trên bảng tài khoản của bạn.\n\nHuy hiệu Quest và Orbs là huy hiệu trên hồ sơ cho người đã hoàn thành ít nhất một Quest hoặc đã mua huy hiệu Orbs.",
+                    disableSpecificTooltip: "Banner tài trợ là banner Quest trả phí ở đầu trang Quest.\n\nQuảng bá danh sách bạn bè là thẻ hiển thị trong mục \"Đang hoạt động\" của danh sách bạn bè khi một người dùng có chung máy chủ với bạn chơi trò chơi có Quest đang hoạt động.\n\nQuảng bá danh sách thành viên là biểu tượng hiển thị cạnh thành viên trong danh sách thành viên của máy chủ khi họ chơi trò chơi có Quest đang hoạt động.\n\nQuảng bá bảng tài khoản là quảng bá Quest trả phí xuất hiện phía trên bảng tài khoản của bạn.\n\nTiến độ bảng tài khoản là tiến độ Quest đang diễn ra hoặc đã hoàn thành hiển thị phía trên bảng tài khoản của bạn.\n\nHuy hiệu Quest & Orbs là huy hiệu trên hồ sơ người dùng khi ai đó đã hoàn thành ít nhất một Quest hoặc đã mua huy hiệu Orbs.",
                     disableOptions: {
                         sponsoredBanner: "Biểu ngữ tài trợ",
-                        relocationNotices: "Thông báo chuyển vị trí",
                         friendsListPromo: "Quảng bá danh sách bạn bè",
                         membersListPromo: "Quảng bá danh sách thành viên",
                         accountPanelPromo: "Quảng bá bảng tài khoản",
@@ -8567,11 +8660,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                     resumeInterrupted: "Tiếp tục các lần tự động hoàn thành bị gián đoạn sau khi tải lại hoặc khởi động lại:",
                     resumeInterruptedTooltip: "Cài đặt này sẽ tự động tiếp tục các lần tự động hoàn thành bị gián đoạn do tải lại hoặc khởi động lại, kể cả xếp hàng lại các Quest đang chờ nhưng chưa bắt đầu.",
                     autoProcess: "Tự động xử lý các Quest tương thích để tự động hoàn thành:",
-                    autoProcessTooltip: "Hoàn thành các Quest đủ điều kiện, chưa nhận, không bị bỏ qua và chưa hết hạn nằm trong bộ lọc phần thưởng và loại Quest của bạn, được phát hiện khi Discord đang chạy. Chỉ bao gồm các loại nhiệm vụ được hỗ trợ đã bật bên dưới.\n\nTự động đăng ký các Quest tương thích trước khi đưa chúng vào hàng đợi tự động hoàn thành. Chờ hết thời gian giới hạn tốc độ đã biết. Dừng khi gặp lỗi không xác định, giới hạn tốc độ không có thời gian thử lại hoặc đăng ký thất bại nhiều lần.",
+                    autoProcessTooltip: "Hoàn thành các Quest đủ điều kiện, hiển thị, chưa nhận, không bị bỏ qua và chưa hết hạn được phát hiện khi Discord đang chạy. Chỉ bao gồm các tổ hợp phần thưởng và nhiệm vụ được hỗ trợ và bật bên dưới.\n\nTự động đăng ký các Quest tương thích trước khi đưa vào hàng đợi tự động hoàn thành. Chờ hết thời gian giới hạn tốc độ đã biết. Dừng khi gặp lỗi không xác định, giới hạn tốc độ không có thời gian thử lại hoặc đăng ký thất bại nhiều lần.",
                     autoEnroll: "Tự động đăng ký các Quest tương thích.",
-                    autoEnrollTooltip: "Đăng ký các Quest đủ điều kiện, chưa nhận, không bị bỏ qua và chưa hết hạn nằm trong bộ lọc phần thưởng và loại Quest của bạn, được phát hiện khi Discord đang chạy.\n\nĐăng ký Quest mà không đưa vào hàng đợi tự động hoàn thành. Chờ hết thời gian giới hạn tốc độ đã biết. Dừng khi gặp lỗi không xác định, giới hạn tốc độ không có thời gian thử lại hoặc đăng ký thất bại nhiều lần.",
-                    autoCompleteTypes: "Tự động hoàn thành các loại Quest cụ thể:",
-                    autoCompleteTypesTooltip: "Quest \"Xem video trên điện thoại\" chỉ hoạt động với Quest điện thoại có thể đăng ký trên máy tính. Nếu Quest chỉ cho đăng ký trên điện thoại, bạn phải đăng ký trên điện thoại trước rồi quay lại máy tính và làm mới Quest.\n\nTất cả Quest liên quan đến video thường gửi stack trace kèm báo cáo tiến độ. Như vậy Discord biết chính xác hàm nào đã được gọi và có thể xác minh tiến độ do hàm của họ khởi tạo. Questify xóa stack trace này, nhưng việc thiếu nó cũng dễ lộ như khi có nó.\n\nCác Quest \"Chơi trên máy tính\", \"Chơi trên PlayStation\", \"Chơi trên Xbox\", \"Chơi hoạt động\" và \"Thành tựu trong hoạt động\" chỉ khả dụng trên ứng dụng máy tính chính thức do giới hạn của Discord. Ứng dụng bên thứ ba như tiện ích trình duyệt, Plextron và các ứng dụng khác không hỗ trợ tự động hoàn thành các loại này.\n\nTất cả Quest liên quan đến trò chơi thường gửi dấu vân tay trò chơi kèm báo cáo heartbeat. Như vậy Discord có thể dùng dữ liệu từ hàng chục nghìn người dùng để xác định người khác có thật sự chạy trò chơi hay đang giả lập tệp thực thi. Không có cách hợp lý để giả mạo giá trị này nên Questify để trống, nhưng việc thiếu nó cũng dễ lộ như giả mạo kém.\n\nTự động hoàn thành bắt đầu từ các nút Quest trên trang Quest hoặc từ xử lý tự động. Quest được hoàn thành theo thứ tự xếp hàng, trừ khi bật hoàn thành đồng thời ở trên.\n\nTự động hoàn thành Quest là cài đặt nguy hiểm rủi ro nhất. Hãy bật nó với rủi ro của riêng bạn."
+                    autoEnrollTooltip: "Đăng ký các Quest đủ điều kiện, hiển thị, chưa nhận, không bị bỏ qua và chưa hết hạn được phát hiện khi Discord đang chạy.\n\nĐăng ký Quest mà không đưa vào hàng đợi tự động hoàn thành. Chờ hết thời gian giới hạn tốc độ đã biết. Dừng khi gặp lỗi không xác định, giới hạn tốc độ không có thời gian thử lại hoặc đăng ký thất bại nhiều lần.",
+                    autoCompleteTypes: "Tự động hoàn thành Quest có các tổ hợp phần thưởng và nhiệm vụ này:",
+                    autoCompleteTypesTooltip: "Quest Xem video trên di động chỉ hoạt động với Quest di động có thể đăng ký từ máy tính. Nếu Quest chỉ cho phép đăng ký trên di động, bạn phải đăng ký trên thiết bị di động trước rồi mới quay lại máy tính và làm mới Quest.\n\nTất cả Quest liên quan đến video thường gửi stack trace cùng báo cáo tiến độ. Điều này có nghĩa Discord biết chính xác hàm nào đã được gọi và có thể xác minh rằng chính hàm của họ đã khởi tạo tiến độ. Questify xóa stack trace này, nhưng việc thiếu nó cũng dễ lộ như việc có nó.\n\nQuest Chơi trên máy tính, Chơi trên PlayStation, Chơi trên Xbox, Chơi hoạt động và Thành tích trong hoạt động chỉ có trên ứng dụng máy tính chính thức do giới hạn của Discord. Ứng dụng bên thứ ba như tiện ích web, Plextron và các ứng dụng khác không hỗ trợ tự động hoàn thành các loại Quest này.\n\nTất cả Quest liên quan đến trò chơi thường gửi dấu vân tay trò chơi cùng báo cáo heartbeat. Điều này có nghĩa Discord có thể dùng dữ liệu từ hàng chục nghìn người dùng để xác định người dùng khác có khả năng đang dùng trò chơi thật hay đang giả lập tệp thực thi. Không có cách hợp lý để giả mạo giá trị này, nên Questify để trống, nhưng việc thiếu nó cũng dễ lộ như giả mạo kém.\n\nCác tổ hợp phần thưởng và nhiệm vụ đã chọn áp dụng cho cả Quest được đưa vào hàng đợi thủ công và Quest được bắt đầu tự động. Tự động hoàn thành bắt đầu từ nút Quest trên trang Quest hoặc xử lý tự động. Quest được hoàn thành theo thứ tự vào hàng đợi, trừ khi hoàn thành đồng thời được bật ở trên.\n\nTự động hoàn thành Quest là cài đặt nguy hiểm rủi ro nhất hiện có. Bật với rủi ro của riêng bạn.",
+                    stagger: "Giãn cách các Quest tự động hoàn thành lần lượt với độ trễ 5 giây-3 phút:",
+                    staggerTooltip: "Chờ một khoảng ngẫu nhiên từ 5 giây đến 3 phút sau khi một Quest kết thúc trước khi bắt đầu Quest tiếp theo trong hàng đợi.\n\nCài đặt này chỉ áp dụng cho tự động hoàn thành tuần tự và không có tác dụng khi hoàn thành đồng thời được bật bên dưới.",
+                    autoCompleteTypesPlaceholder: "Tìm tổ hợp phần thưởng và nhiệm vụ..."
                 },
                 questNotifications: {
                     title: "Thông báo Quest",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "Hiển thị thông báo khi phát hiện Quest mới:",
                     soundOnNew: "Phát âm thanh khi phát hiện Quest mới:",
                     notifyOnNewExcluded: "Hiển thị thông báo khi phát hiện Quest bị loại trừ mới:",
-                    notifyOnNewExcludedTooltip: "Một số Quest bị loại khỏi danh sách Quest khả dụng của bạn do giới hạn khu vực hoặc nền tảng.\n\nKhi bật, Questify sẽ tải cấu hình của chúng, áp dụng bộ lọc loại Quest và phần thưởng của bạn, in dữ liệu Quest bị loại trừ ra console và hiển thị thông báo riêng cho các Quest bị loại trừ phù hợp.",
+                    notifyOnNewExcludedTooltip: "Một số Quest bị loại khỏi danh sách Quest khả dụng của bạn do giới hạn khu vực hoặc nền tảng.\n\nKhi bật, Questify sẽ tải cấu hình của các Quest đó, áp dụng bộ lọc mức độ liên quan Quest của bạn, in dữ liệu Quest bị loại đã phân giải ra console và hiển thị thông báo riêng cho các Quest bị loại phù hợp.",
                     soundOnNewExcluded: "Phát âm thanh khi phát hiện Quest bị loại trừ mới:",
-                    soundOnNewExcludedTooltip: "Một số Quest bị loại khỏi danh sách Quest khả dụng của bạn do giới hạn khu vực hoặc nền tảng.\n\nKhi chọn âm thanh, Questify sẽ tải cấu hình của chúng, áp dụng bộ lọc loại Quest và phần thưởng của bạn, in dữ liệu Quest bị loại trừ ra console và phát âm thanh này cho các Quest bị loại trừ phù hợp.",
+                    soundOnNewExcludedTooltip: "Một số Quest bị loại khỏi danh sách Quest khả dụng của bạn do giới hạn khu vực hoặc nền tảng.\n\nKhi chọn một âm thanh, Questify sẽ tải cấu hình của các Quest đó, áp dụng bộ lọc mức độ liên quan Quest của bạn, in dữ liệu Quest bị loại đã phân giải ra console và phát âm thanh này cho các Quest bị loại phù hợp.",
                     fetchInterval: "Khoảng thời gian tải Quest:",
                     fetchIntervalTooltip: "Discord chỉ tải Quest khi khởi động và khi bạn truy cập trang Quest.\n\nKhoảng thời gian này định kỳ tải Quest khi ứng dụng vẫn mở, để chỉ báo của nút Quest và cảnh báo Quest mới luôn cập nhật suốt cả ngày.\n\nChỉ chạy khi được bật và khi cài đặt nút Quest hoặc thông báo Quest được cấu hình sao cho việc tải định kỳ có ý nghĩa.",
                     disabled: "ĐÃ TẮT",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "Khi tắt, trang Quest luôn mở với tùy chọn sắp xếp Questify.",
                     rememberFilters: "Ghi nhớ bộ lọc đã chọn trên trang Quest:",
                     rememberFiltersTooltip: "Khi tắt, trang Quest luôn mở mà không có bộ lọc nhiệm vụ hay phần thưởng."
+                },
+                questRelevancy: {
+                    termsTooltip: "Phân tách từ khóa bằng dấu phẩy. Không phân biệt chữ hoa chữ thường.\n\nTiền tố nghiêm ngặt tùy chọn giới hạn từ khóa trong một trường:\nname: hoặc quest: khớp tên Quest.\ngame: hoặc title: khớp tên trò chơi.\npub: hoặc publisher: khớp nhà phát hành trò chơi.\n\nTừ khóa không có tiền tố phù hợp sẽ kiểm tra cả ba trường.",
+                    title: "Mức độ liên quan của Quest",
+                    description: "Lọc những Quest đủ điều kiện cho các cài đặt Questify khác nhau. Các Quest trong hàng đợi, đang tự động hoàn thành, đã hoàn thành hoặc có tiến độ của người dùng được miễn khỏi các bộ lọc này.",
+                    preventNotifications: "Chặn thông báo",
+                    hideQuests: "Ẩn Quest",
+                    preventCombinations: "Các Quest khớp với tổ hợp phần thưởng và nhiệm vụ đã chọn sẽ bị bỏ qua bởi khả năng hiển thị nút Quest, số đếm huy hiệu và cảnh báo Quest mới.",
+                    preventTerms: "Các Quest có tên Quest, tên trò chơi hoặc nhà phát hành chứa bất kỳ từ khóa nào trong số này sẽ bị bỏ qua bởi khả năng hiển thị nút Quest, số đếm huy hiệu và cảnh báo Quest mới.",
+                    hiddenCombinations: "Các Quest khớp với tổ hợp phần thưởng và nhiệm vụ đã chọn sẽ bị ẩn khỏi trang Quest và bị bỏ qua bởi mọi cài đặt Questify, bao gồm cảnh báo và tự động hoàn thành.",
+                    hiddenTerms: "Các Quest có tên Quest, tên trò chơi hoặc nhà phát hành chứa bất kỳ từ khóa nào trong số này sẽ bị ẩn khỏi trang Quest và bị bỏ qua bởi mọi cài đặt Questify, bao gồm cảnh báo và tự động hoàn thành.",
+                    termsPlaceholder: "Phân tách từ khóa bằng dấu phẩy. Không phân biệt chữ hoa chữ thường."
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "Tắt mọi thứ",
                     description: "Tắt tất cả tính năng Quest."
-                },
-                disableRelocationNotices: {
-                    label: "Tắt thông báo chuyển vị trí",
-                    description: "Tắt thông báo chuyển vị trí Quest trên trang Khám phá."
                 },
                 disableSponsoredBanner: {
                     label: "Tắt biểu ngữ tài trợ",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "Tự động hoàn thành đồng thời",
-                    description: "Hoàn thành Quest đồng thời thay vì lần lượt."
+                    description: "Tự động hoàn thành Quest đồng thời thay vì lần lượt."
                 },
                 completeVideoQuestsQuicker: {
                     label: "Hoàn thành Quest video nhanh hơn",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "Loại Quest tự động hoàn thành",
-                    description: "Các loại Quest được tự động hoàn thành trong nền."
+                    description: "Những tổ hợp phần thưởng và nhiệm vụ sẽ được tự động hoàn thành."
                 },
                 questButton: {
                     label: "Nút Quest",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Hiển thị nút Quest",
                     description: "Kiểu hiển thị dùng cho nút Quest trong danh sách máy chủ."
-                },
-                questButtonIncludedTypes: {
-                    label: "Loại được tính cho nút Quest",
-                    description: "Các loại phần thưởng và Quest được tính khi hiển thị số lượng trên nút Quest."
                 },
                 questButtonIndicator: {
                     label: "Chỉ báo nút Quest",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "Tự động hoàn thành Quest",
                     description: "Tự động đăng ký và hoàn thành các Quest khả dụng đủ điều kiện có loại nhiệm vụ được hỗ trợ và đã bật khi tải thành công trong lúc Discord đang chạy."
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "Giãn cách tự động hoàn thành tuần tự",
+                    description: "Giãn cách các Quest tự động hoàn thành lần lượt với độ trễ 5 giây-3 phút."
+                },
+                questRelevancy: {
+                    label: "Mức độ liên quan của Quest",
+                    description: "Lọc những Quest đủ điều kiện cho các cài đặt Questify khác nhau."
+                },
+                preventNotificationCombinations: {
+                    label: "Tổ hợp không thông báo",
+                    description: "Tổ hợp phần thưởng và nhiệm vụ bị bỏ qua bởi khả năng hiển thị nút Quest, số đếm huy hiệu và cảnh báo Quest mới."
+                },
+                preventNotificationTerms: {
+                    label: "Từ khóa không thông báo",
+                    description: "Từ khóa phân tách bằng dấu phẩy bị bỏ qua bởi khả năng hiển thị nút Quest, số đếm huy hiệu và cảnh báo Quest mới."
+                },
+                hiddenQuestCombinations: {
+                    label: "Tổ hợp Quest bị ẩn",
+                    description: "Tổ hợp phần thưởng và nhiệm vụ bị ẩn khỏi trang Quest và bị bỏ qua bởi mọi cài đặt Questify."
+                },
+                hiddenQuestTerms: {
+                    label: "Từ khóa Quest bị ẩn",
+                    description: "Từ khóa phân tách bằng dấu phẩy bị ẩn khỏi trang Quest và bị bỏ qua bởi mọi cài đặt Questify."
                 }
             },
             text: {
                 clearQuestQueue: "Xóa hàng đợi nhiệm vụ",
-                hideIncompleteQuestsWith: "Ẩn nhiệm vụ chưa hoàn thành có trạng thái chưa nhận hoặc bị bỏ qua khi không có tác vụ tự hoàn thành nào được hỗ trợ trên nền tảng này và được bật trong danh sách loại nhiệm vụ. Nhiệm vụ đã nhận, hết hạn và đã hoàn thành được loại trừ. Dùng tùy chọn ẩn thứ tự trạng thái để ẩn chúng.",
+                hideIncompleteQuestsWith: "Ẩn các Quest chưa hoàn thành có trạng thái chưa nhận hoặc bị bỏ qua khi không có tổ hợp phần thưởng và nhiệm vụ nào được hỗ trợ trên nền tảng này và được bật trong menu tự động hoàn thành. Các Quest đã nhận, hết hạn, đã hoàn thành, trong hàng đợi, đang tự động hoàn thành và đang thực hiện được miễn. Dùng tùy chọn ẩn theo thứ tự trạng thái để ẩn các Quest đó.",
                 discordForcesYouTo: "Discord buộc bạn phải ở trong client để nhiệm vụ video phát video.",
                 hideNonAutoCompletable: "Ẩn nhiệm vụ không thể tự hoàn thành:",
                 preventVideoQuestsFrom: "Ngăn nhiệm vụ video tạm dừng khi mất tiêu điểm:",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "Hình phạt là mất quyền truy cập Nhiệm vụ và phần thưởng tạm thời hoặc vĩnh viễn.",
                 questBanSystem: "Discord đã triển khai hệ thống cấm Nhiệm vụ, sẽ tạm thời hoặc vĩnh viễn hạn chế quyền hoàn thành Nhiệm vụ và nhận phần thưởng nếu phát hiện bạn hoàn thành chúng bằng cách không chính thức. Việc thay đổi việc hoàn thành Nhiệm vụ vi phạm",
                 begunPunishing: "Discord đã bắt đầu trừng phạt người dùng script và plugin thay đổi việc hoàn thành Nhiệm vụ. Việc thay đổi việc hoàn thành Nhiệm vụ vi phạm",
-                dueToRateLimits: " do giới hạn tần suất"
+                dueToRateLimits: " do giới hạn tần suất",
+                showHiddenQuests: "Hiện Quest bị ẩn"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "WebScreenShareFixes",
-            description: "Gỡ giới hạn bitrate 2500kbps trên các ứng dụng Chromium và Vesktop, bật âm thanh stream stereo với bitrate cao hơn, tăng bitrate khởi đầu của stream, dùng mã hóa H264 bằng phần cứng và khắc phục mức sử dụng CPU tăng mãi khi chia sẻ màn hình.",
+            description: "Gỡ giới hạn bitrate 2500kbps trên ứng dụng Chromium và Vesktop, bật âm thanh stream stereo với bitrate cao hơn, tăng bitrate khởi đầu của stream, dùng mã hóa H264 bằng phần cứng, sửa lỗi mức dùng CPU tăng không ngừng khi chia sẻ màn hình và ngăn phát âm thanh cục bộ khi tạo ảnh thu nhỏ.",
             option: {
                 experimentalAV1Support: {
                     label: "Hỗ trợ AV1 thử nghiệm",

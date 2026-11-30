@@ -6,15 +6,17 @@
  */
 
 import { plugin, t } from "@api/i18n";
-import { QuestTaskType } from "@plexcord/discord-types/enums";
+import { useCallback, useMemo } from "@webpack/common";
 import type { JSX } from "react";
 
 import { getQuestifySettings, useQuestifySettings } from "../settings/access";
 import { resetDangerousSettings } from "../settings/dangerous";
-import { autoCompleteQuestTaskTypes, defaultAutoCompleteQuestTypes, isAutoCompleteCompatible } from "../settings/def";
+import { autoCompleteQuestTaskTypes, isAutoCompleteCompatible, type QuestCombinationKey } from "../settings/def";
 import { validateIgnoredQuests } from "../settings/ignoredQuests";
+import { flushPendingAutoCompleteStagger } from "../utils/completion";
 import { Alerts, q } from "../utils/ui";
-import { ManaButton, type ManaSelectOption, SettingsCard, SettingsDescription, SettingsHeader, SettingsNotice, SettingsParagraph, SettingsSelect, SettingsSubheader, SettingsSubtleSwitch } from "./shared";
+import { useQuestCombinationSelectProps } from "./questCombinationSelect";
+import { ManaButton, type ManaSelectOption, SettingsCard, SettingsComboSelect, SettingsDescription, SettingsHeader, SettingsNotice, SettingsParagraph, SettingsSelect, SettingsSubheader, SettingsSubtleSwitch } from "./shared";
 
 type QuestDisableSettingKey =
     | "disableAccountPanelPromo"
@@ -22,13 +24,13 @@ type QuestDisableSettingKey =
     | "disableFriendsListPromo"
     | "disableMembersListPromo"
     | "disableOrbsAndQuestsBadges"
-    | "disableRelocationNotices"
     | "disableSponsoredBanner";
 
 type QuestModifySettingKey =
     | "autoEnrollQuests"
     | "autoCompleteQuests"
     | "autoCompleteQuestsSimultaneously"
+    | "staggerSequentialAutoCompletes"
     | "resumeInterruptedQuests"
     | "completeVideoQuestsQuicker"
     | "preventVideoQuestsPausing"
@@ -43,7 +45,6 @@ interface QuestDisableOption {
 function getDisableFeatureOptions(): QuestDisableOption[] {
     return [
         { key: "disableSponsoredBanner", label: t(plugin.questify.settings.questFeatures.disableOptions.sponsoredBanner) },
-        { key: "disableRelocationNotices", label: t(plugin.questify.settings.questFeatures.disableOptions.relocationNotices) },
         { key: "disableFriendsListPromo", label: t(plugin.questify.settings.questFeatures.disableOptions.friendsListPromo) },
         { key: "disableMembersListPromo", label: t(plugin.questify.settings.questFeatures.disableOptions.membersListPromo) },
         { key: "disableAccountPanelPromo", label: t(plugin.questify.settings.questFeatures.disableOptions.accountPanelPromo) },
@@ -52,34 +53,10 @@ function getDisableFeatureOptions(): QuestDisableOption[] {
     ];
 }
 
-function getAutoCompleteQuestTypeLabels(): Record<typeof autoCompleteQuestTaskTypes[number], string> {
-    return {
-        [QuestTaskType.WATCH_VIDEO]: t(plugin.questify.questTypes.watchVideo),
-        [QuestTaskType.WATCH_VIDEO_ON_MOBILE]: t(plugin.questify.questTypes.watchVideoOnMobile),
-        [QuestTaskType.ACHIEVEMENT_IN_ACTIVITY]: t(plugin.questify.questTypes.achievementInActivity),
-        [QuestTaskType.PLAY_ACTIVITY]: t(plugin.questify.questTypes.playActivity),
-        [QuestTaskType.PLAY_ON_DESKTOP]: t(plugin.questify.questTypes.playOnDesktop),
-        [QuestTaskType.PLAY_ON_PLAYSTATION]: t(plugin.questify.questTypes.playOnPlayStation),
-        [QuestTaskType.PLAY_ON_XBOX]: t(plugin.questify.questTypes.playOnXbox),
-    };
-}
-
-function getAutoCompleteQuestTypeManaOptions(): ManaSelectOption[] {
-    const labels = getAutoCompleteQuestTypeLabels();
-
-    return autoCompleteQuestTaskTypes.map(questType => ({
-        id: String(questType),
-        label: labels[questType],
-        value: String(questType),
-        disabled: !isAutoCompleteCompatible(questType),
-    }));
-}
-
 export function QuestFeaturesSetting(): JSX.Element {
     const questFeatures = useQuestifySettings([
         "disableQuestsEverything",
         "disableSponsoredBanner",
-        "disableRelocationNotices",
         "disableFriendsListPromo",
         "disableMembersListPromo",
         "disableAccountPanelPromo",
@@ -92,7 +69,8 @@ export function QuestFeaturesSetting(): JSX.Element {
         "autoEnrollQuests",
         "autoCompleteQuests",
         "autoCompleteQuestsSimultaneously",
-        "autoCompleteQuestTypes",
+        "staggerSequentialAutoCompletes",
+        "autoCompleteQuestCombinations",
         "completeVideoQuestsQuicker",
         "preventVideoQuestsPausing",
         "hideNonAutoCompletableQuests",
@@ -104,15 +82,11 @@ export function QuestFeaturesSetting(): JSX.Element {
         label,
         value: key,
     }));
-    const autoCompleteQuestTypeManaOptions = getAutoCompleteQuestTypeManaOptions();
+    const compatibleAutoCompleteTaskTypes = useMemo(() => autoCompleteQuestTaskTypes.filter(isAutoCompleteCompatible), []);
 
     const selectedDisableValues = disableFeatureOptions
         .filter(({ key }) => questFeatures[key])
         .map(({ key }) => key);
-
-    const selectedAutoCompleteQuestTypeValues = autoCompleteQuestTaskTypes
-        .filter(questType => isAutoCompleteCompatible(questType) && questFeatures.autoCompleteQuestTypes[questType] === true)
-        .map(questType => String(questType));
 
     function updateDisableValue(value: string | string[] | null) {
         const selectedKeys = new Set(Array.isArray(value) ? value : value ? [value] : []);
@@ -133,20 +107,12 @@ export function QuestFeaturesSetting(): JSX.Element {
         });
     }
 
-    function updateAutoCompleteQuestTypes(value: string | string[] | null) {
-        const selectedValues = new Set(Array.isArray(value) ? value : value ? [value] : []);
-        const nextAutoCompleteQuestTypes = { ...defaultAutoCompleteQuestTypes };
-
-        for (const questType of autoCompleteQuestTaskTypes) {
-            const nextValue = selectedValues.has(String(questType))
-                && isAutoCompleteCompatible(questType);
-
-            nextAutoCompleteQuestTypes[questType] = nextValue;
-        }
-
-        getQuestifySettings().autoCompleteQuestTypes = nextAutoCompleteQuestTypes;
+    const updateAutoCompleteQuestCombinations = useCallback((combinations: QuestCombinationKey[]) => {
+        getQuestifySettings().autoCompleteQuestCombinations = combinations;
         validateIgnoredQuests();
-    }
+    }, []);
+
+    const autoCompleteComboProps = useQuestCombinationSelectProps({ value: questFeatures.autoCompleteQuestCombinations, onChange: updateAutoCompleteQuestCombinations, taskTypes: compatibleAutoCompleteTaskTypes });
 
     function updateDisableEverything(checked: boolean) {
         function setDisableEverything() {
@@ -187,6 +153,8 @@ export function QuestFeaturesSetting(): JSX.Element {
 
         if (key === "hideNonAutoCompletableQuests" || key === "makeMobileVideoQuestsDesktopCompatible") {
             validateIgnoredQuests();
+        } else if (key === "staggerSequentialAutoCompletes" && !checked) {
+            flushPendingAutoCompleteStagger();
         }
     }
 
@@ -299,6 +267,17 @@ export function QuestFeaturesSetting(): JSX.Element {
                     />
                     <SettingsSubtleSwitch
                         disabled={questFeatures.disableQuestsEverything || !questFeatures.allowChangingDangerousSettings}
+                        checked={questFeatures.staggerSequentialAutoCompletes}
+                        label={t(plugin.questify.settings.questFeatures.stagger)}
+                        onChange={checked => updateModifyValue("staggerSequentialAutoCompletes", checked)}
+                        bottomSpacing="5"
+                        tooltip={{
+                            position: "top",
+                            text: t(plugin.questify.settings.questFeatures.staggerTooltip)
+                        }}
+                    />
+                    <SettingsSubtleSwitch
+                        disabled={questFeatures.disableQuestsEverything || !questFeatures.allowChangingDangerousSettings}
                         checked={questFeatures.autoCompleteQuestsSimultaneously}
                         label={t(plugin.questify.settings.questFeatures.simultaneous)}
                         onChange={checked => updateModifyValue("autoCompleteQuestsSimultaneously", checked)}
@@ -345,16 +324,12 @@ export function QuestFeaturesSetting(): JSX.Element {
                             />
                         </>
                     )}
-                    <SettingsSelect
+                    <SettingsComboSelect
                         label={t(plugin.questify.settings.questFeatures.autoCompleteTypes)}
-                        wrapTags={true}
-                        options={autoCompleteQuestTypeManaOptions}
-                        value={selectedAutoCompleteQuestTypeValues}
-                        closeOnSelect={false}
                         maxOptionsVisible={7}
-                        selectionMode="multiple"
+                        placeholder={t(plugin.questify.settings.questFeatures.autoCompleteTypesPlaceholder)}
                         disabled={questFeatures.disableQuestsEverything || !questFeatures.allowChangingDangerousSettings}
-                        onSelectionChange={updateAutoCompleteQuestTypes}
+                        {...autoCompleteComboProps}
                         tooltip={{
                             position: "top",
                             wider: true,

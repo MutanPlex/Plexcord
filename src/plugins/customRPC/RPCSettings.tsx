@@ -8,31 +8,27 @@
 import "./settings.css";
 
 import { plugin, t } from "@api/i18n";
-import { DataStore } from "@api/index";
 import { isPluginEnabled } from "@api/PluginManager";
 import { Button } from "@components/Button";
+import { Card } from "@components/Card";
 import { Divider } from "@components/Divider";
+import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
+import { PlusIcon } from "@components/Icons";
 import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
 import { resolveError } from "@components/settings/tabs/plugins/components/Common";
 import { ActivityType } from "@plexcord/discord-types/enums";
 import { debounce } from "@shared/debounce";
 import { classNameFactory } from "@utils/css";
-import { useAwaiter } from "@utils/react";
-import { Select, showToast, TextInput, useState } from "@webpack/common";
+import { confirmAction } from "@utils/discord";
+import { Select, TextInput, useState } from "@webpack/common";
 
-import CustomRPCPlugin, { RpcConfig, setRpc, settings, TimestampMode } from ".";
+import CustomRPCPlugin, { ActivityConfig, ActivityPreview, RpcProfile, selectedProfile, selectProfile, setRpc, settings, TimestampMode } from ".";
 
 const cl = classNameFactory("pc-customRPC-settings-");
-const PRESETS_KEY = "CustomRPC_presets";
 
-type SettingsKey = keyof typeof settings.store;
-
-interface RpcPreset {
-    name: string;
-    config: RpcConfig;
-}
+type SettingsKey = keyof ActivityConfig;
 
 interface TextOption<T> {
     settingsKey: SettingsKey;
@@ -58,21 +54,28 @@ const makeValidator = (maxLength: number, isRequired = false) => (value: string)
 const maxLength128 = makeValidator(128);
 
 function isAppIdValid(value: string) {
-    if (!/^\d{16,21}$/.test(value)) return t(plugin.customRPC.error.appIdInvalid);
+    if (value && !/^\d{16,21}$/.test(value)) {
+        return t(plugin.customRPC.error.appIdInvalid);
+    }
     return true;
 }
 
 const updateRPC = debounce(() => {
-    setRpc(true);
-    if (isPluginEnabled(CustomRPCPlugin.name)) setRpc();
+    if (isPluginEnabled(CustomRPCPlugin.name)) {
+        setRpc();
+    }
 });
 
-function isStreamLinkDisabled() {
-    return settings.store.type !== ActivityType.STREAMING;
+function editProfile(changes: Partial<RpcProfile>) {
+    const selected = selectedProfile()!;
+    settings.store.profiles = settings.plain.profiles!.map(profile =>
+        profile.id === selected.id ? { ...profile, ...changes } : profile
+    );
+    updateRPC();
 }
 
 function isStreamLinkValid(value: string) {
-    if (!isStreamLinkDisabled() && !/https?:\/\/(www\.)?(twitch\.tv|youtube\.com)\/\w+/.test(value)) return t(plugin.customRPC.error.validStream);
+    if (!/https?:\/\/(www\.)?(twitch\.tv|youtube\.com)\/\w+/.test(value)) return t(plugin.customRPC.error.validStream);
     if (value && value.length > 512) return t(plugin.customRPC.error.streamCharacters);
     return true;
 }
@@ -111,7 +114,7 @@ function PairSetting<T>(props: { data: [TextOption<T>, TextOption<T>]; }) {
 }
 
 function SingleSetting<T>({ settingsKey, label, disabled, isValid, transform }: TextOption<T>) {
-    const [state, setState] = useState(settings.store[settingsKey] ?? "");
+    const [state, setState] = useState(selectedProfile()![settingsKey] ?? "");
     const [error, setError] = useState<string | null>(null);
 
     function handleChange(newValue: any) {
@@ -123,8 +126,7 @@ function SingleSetting<T>({ settingsKey, label, disabled, isValid, transform }: 
         setError(resolveError(valid));
 
         if (valid === true) {
-            settings.store[settingsKey] = newValue;
-            updateRPC();
+            editProfile({ [settingsKey]: newValue });
         }
     }
 
@@ -153,10 +155,9 @@ function SelectSetting<T>({ settingsKey, label, options, disabled }: SelectOptio
                 maxVisibleItems={5}
                 closeOnSelect={true}
                 select={v => {
-                    settings.store[settingsKey] = v;
-                    updateRPC();
+                    editProfile({ [settingsKey]: v });
                 }}
-                isSelected={v => v === settings.store[settingsKey]}
+                isSelected={v => v === selectedProfile()![settingsKey]}
                 serialize={v => String(v)}
                 isDisabled={disabled}
             />
@@ -164,90 +165,75 @@ function SelectSetting<T>({ settingsKey, label, options, disabled }: SelectOptio
     );
 }
 
-function getCurrentConfig(): RpcConfig {
-    const { config, ...rpcConfig } = settings.store;
-    return rpcConfig;
-}
+export function RPCSettings() {
+    const { profiles = [] } = settings.use(["profiles", "selectedProfileId"]);
+    const profile = selectedProfile();
 
-function PresetSettings({ onLoad }: { onLoad(): void; }) {
-    const [storedPresets] = useAwaiter(async () => await DataStore.get<RpcPreset[]>(PRESETS_KEY) ?? [], { fallbackValue: [] });
-    const [changedPresets, setChangedPresets] = useState<RpcPreset[] | null>(null);
-    const [presetName, setPresetName] = useState("");
-    const [selectedPreset, setSelectedPreset] = useState("");
-    const presets = changedPresets ?? storedPresets;
-
-    async function savePreset() {
-        const name = presetName.trim();
-        if (!name) return;
-
-        const nextPresets = [
-            ...presets.filter(preset => preset.name !== name),
-            { name, config: getCurrentConfig() }
-        ].sort((a, b) => a.name.localeCompare(b.name));
-
-        await DataStore.set(PRESETS_KEY, nextPresets);
-        setChangedPresets(nextPresets);
-        setSelectedPreset(name);
-        showToast({ text: t(plugin.customRPC.toast.savedPresetName, { name }), variant: "success" });
+    function addProfile() {
+        const id = crypto.randomUUID();
+        const newProfile = { id, label: t(plugin.customRPC.profile.newProfile) };
+        settings.store.profiles = [...(settings.plain.profiles ?? []), newProfile];
+        selectProfile(id);
     }
 
-    function loadPreset() {
-        const preset = presets.find(preset => preset.name === selectedPreset);
-        if (!preset) return;
-
-        Object.assign(settings.store, preset.config);
-        onLoad();
-        updateRPC();
-        showToast({ text: t(plugin.customRPC.toast.loadedPresetName, { name: preset.name }), variant: "success" });
-    }
-
-    async function deletePreset() {
-        const nextPresets = presets.filter(preset => preset.name !== selectedPreset);
-        if (nextPresets.length === presets.length) return;
-
-        await DataStore.set(PRESETS_KEY, nextPresets);
-        setChangedPresets(nextPresets);
-        setSelectedPreset("");
-        showToast({ text: t(plugin.customRPC.toast.deletedPresetSelectedpreset, { selectedPreset }), variant: "success" });
+    function deleteProfile(target: RpcProfile) {
+        confirmAction({
+            title: t(plugin.customRPC.profile.deleteProfile),
+            subtitle: t(plugin.customRPC.profile.deleteConfirm, { name: target.label }),
+            confirmText: t(plugin.customRPC.text.delete),
+            onConfirm() {
+                settings.store.profiles = settings.plain.profiles!.filter(p => p.id !== target.id);
+                selectProfile(selectedProfile()?.id);
+            }
+        });
     }
 
     return (
-        <div className={cl("presets")}>
-            <Heading tag="h5" className={Margins.bottom8}>{t(plugin.customRPC.text.presets)}</Heading>
-            <div className={cl("preset-create")}>
-                <TextInput
-                    type="text"
-                    placeholder={t(plugin.customRPC.text.presetName)}
-                    value={presetName}
-                    onChange={setPresetName}
-                />
-                <Button disabled={!presetName.trim()} onClick={savePreset}>{t(plugin.customRPC.text.save)}</Button>
-            </div>
-            {presets.length ? (
-                <div className={cl("preset-actions")}>
-                    <Select
-                        placeholder={t(plugin.customRPC.text.selectAPreset)}
-                        options={presets.map(preset => ({ label: preset.name, value: preset.name }))}
-                        closeOnSelect={true}
-                        select={setSelectedPreset}
-                        isSelected={value => value === selectedPreset}
-                        serialize={String}
-                    />
-                    <Button disabled={!selectedPreset} onClick={loadPreset}>{t(plugin.customRPC.text.load)}</Button>
-                    <Button variant="dangerPrimary" disabled={!selectedPreset} onClick={deletePreset}>{t(plugin.customRPC.text.delete)}</Button>
-                </div>
-            ) : (
-                <Paragraph>{t(plugin.customRPC.text.noSavedPresetsYet)}</Paragraph>
+        <div className={cl("root")}>
+            <Heading>{t(plugin.customRPC.profile.profile)}</Heading>
+            <Select
+                placeholder={t(plugin.customRPC.profile.selectProfile)}
+                options={[
+                    ...profiles.map(p => ({ label: p.label || t(plugin.customRPC.profile.unnamed), value: p.id })),
+                    { label: t(plugin.customRPC.profile.addProfile), value: "add" }
+                ]}
+                renderOptionLabel={({ label, value }) => {
+                    const text = typeof label === "function" ? label() : label;
+                    return value === "add"
+                        ? <Flex alignItems="center" gap=".5em"><PlusIcon width={16} height={16} />{text}</Flex>
+                        : text;
+                }}
+                select={id => {
+                    if (id === "add") {
+                        addProfile();
+                    } else {
+                        selectProfile(id);
+                    }
+                }}
+                isSelected={id => id === profile?.id}
+                serialize={id => id}
+                closeOnSelect
+            />
+            {profile && (
+                <Card key={profile.id} className={cl("root")} defaultPadding>
+                    <Heading>{t(plugin.customRPC.profile.profileName)}</Heading>
+                    <TextInput value={profile.label} onChange={label => editProfile({ label })} />
+
+                    <ActivityPreview profile={profile} />
+                    <ActivityEditor profile={profile} />
+
+                    <Button variant="dangerSecondary" onClick={() => deleteProfile(profile)}>
+                        {t(plugin.customRPC.profile.deleteProfile)}
+                    </Button>
+                </Card>
             )}
         </div>
     );
 }
 
-function RPCFields() {
-    const { type, timestampMode } = settings.use(["type", "timestampMode"]);
-
+function ActivityEditor({ profile: s }: { profile: RpcProfile; }) {
     return (
-        <>
+        <div className={cl("root")}>
             <SelectSetting
                 settingsKey="type"
                 label={t(plugin.customRPC.option.type.label)}
@@ -294,7 +280,7 @@ function RPCFields() {
             <SingleSetting
                 settingsKey="streamLink"
                 label={t(plugin.customRPC.text.streamLinkTwitchOr)}
-                disabled={type !== ActivityType.STREAMING}
+                disabled={s.type !== ActivityType.STREAMING}
                 isValid={isStreamLinkValid}
             />
 
@@ -304,14 +290,14 @@ function RPCFields() {
                     label: t(plugin.customRPC.option.partySize.label),
                     transform: parseNumber,
                     isValid: isNumberValid,
-                    disabled: type !== ActivityType.PLAYING,
+                    disabled: s.type !== ActivityType.PLAYING,
                 },
                 {
                     settingsKey: "partyMaxSize",
                     label: t(plugin.customRPC.option.partyMax.label),
                     transform: parseNumber,
                     isValid: isNumberValid,
-                    disabled: type !== ActivityType.PLAYING,
+                    disabled: s.type !== ActivityType.PLAYING,
                 },
             ]} />
 
@@ -373,28 +359,16 @@ function RPCFields() {
                     label: t(plugin.customRPC.option.startTime.label),
                     transform: parseNumber,
                     isValid: isNumberValid,
-                    disabled: timestampMode !== TimestampMode.CUSTOM,
+                    disabled: s.timestampMode !== TimestampMode.CUSTOM,
                 },
                 {
                     settingsKey: "endTime",
                     label: t(plugin.customRPC.option.endTime.label),
                     transform: parseNumber,
                     isValid: isNumberValid,
-                    disabled: timestampMode !== TimestampMode.CUSTOM,
+                    disabled: s.timestampMode !== TimestampMode.CUSTOM,
                 },
             ]} />
-        </>
-    );
-}
-
-export function RPCSettings() {
-    const [formVersion, setFormVersion] = useState(0);
-
-    return (
-        <div className={cl("root")}>
-            <PresetSettings onLoad={() => setFormVersion(version => version + 1)} />
-            <Divider />
-            <RPCFields key={formVersion} />
         </div>
     );
 }

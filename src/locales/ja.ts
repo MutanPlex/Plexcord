@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "最小ウィンドウ サイズを無効にする",
                 description: "Discord の最小サイズより小さくても、ウィンドウを任意のサイズに変更できます"
             },
-            enableBackgroundRendering: {
-                label: "バックグラウンドレンダリングを有効にする",
-                description: "アプリのウィンドウが完全にフォーカスされていないときも更新を続けます"
+            disableBackgroundOptimization: {
+                label: "バックグラウンド最適化を無効化",
+                description: "アプリのウィンドウが完全にフォーカスされていなくても更新し続けます。Discord のアンロード / 切断を解消します"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "パッチヘルパー",
-        description: "Plexcord プラグインのパッチの作成を支援する開発者ツール。",
         fullPatch: {
             label: "フルパッチ",
-            description: "完全な JSON パッチをここに貼り付けてフィールドに記入します"
+            description: "完全なパッチをここに貼り付けてください。置換配列はこのフィールドで編集します。"
         },
         find: "探す",
         match: "マッチ",
         replacement: "交換",
-        preview: "プレビュー",
-        generatedCode: "生成されたコード",
         group: "グループ",
-        diff: "差分",
         module: "モジュール",
         compile: "コンパイル",
         compiled: "コンパイルに成功しました",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "一致するものが見つかりませんでした。このモジュールは遅延ロードされている可能性がありますか?",
             multipleMatch: "複数の一致が見つかりました。より具体的な検索パターンを使用してください。",
-            noFind: "「検索」フィールドがありません。",
-            noReplacement: "「置換」フィールドがありません。",
-            invalidReplacement: "「置換」フィールドが無効です",
-            replacementMatch: "「replacement.match」フィールドがありません",
-            replacementReplace: "「replacement.replace」フィールドがありません",
-            replacementMustFunction: "「置換」は関数である必要があります"
+            replacementMustFunction: "「置換」は関数である必要があります",
+            invalidFind: "'find' には文字列または RegExp が必要です",
+            noReplacements: "テストする置換がありません",
+            replacementInvalidMatch: "置換 {{index}} には一致条件として文字列または RegExp が必要です",
+            replacementInvalidReplace: "置換 {{index}} には置換値として文字列または関数が必要です",
+            noEffect: "効果がありませんでした"
         },
         cheatSheet: {
-            title: "チートシート",
+            title: "置換の構文",
             identifiers: "識別子 (変数名、クラス名など) に一致する特別な正規表現エスケープ シーケンス",
             dollar: "$を挿入",
             entireMatch: "一致部分全体を挿入します",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "置換を関数として扱う",
             description: "これが有効な場合、「置換」は関数として評価されます。"
-        }
+        },
+        compileAll: "すべての置換をコンパイル",
+        replacementIndex: "置換 {{index}}",
+        replacementPreview: "置換プレビュー",
+        diffTruncated: "差分プレビューは省略されました。",
+        code: "コード"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "今すぐ再起動してください",
                 cancel: "後で！"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "@time で 24m や 2 hours のような期間、UTC 02:45、0300 GMT+2、Europe/Berlin 15:00 のようなタイムゾーン付きの時刻を使えるようにします。"
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,9 +3628,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "完全にカスタマイズ可能なリッチ プレゼンス (ゲーム ステータス) を Discord プロフィールに追加します",
             goTo: "{{portal}} に移動してアプリケーションを作成し、アプリケーション ID を取得します。",
-            upload: "[リッチ プレゼンス] タブで画像をアップロードして画像キーを取得します。",
-            image: "画像リンクを使用したい場合は、画像をダウンロードして {{imgur}} に再アップロードし、画像を右クリックして [画像アドレスをコピー] を選択して画像リンクを取得します。",
-            button: "自分のプロフィールには自分のボタンは表示されませんが、他の人には問題なく表示されます。",
+            button: "自分のプロフィールでは自分のボタンは見えませんが、他の人には問題なく表示されます。",
             font: "一部の奇妙な Unicode テキスト (「フォント」 𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘) によってリッチ プレゼンスが表示されない可能性があります。代わりに通常の文字を使用してみてください。",
             placeholder: "値を入力してください",
             select: "オプションを選択してください",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "アプリID",
-                    description: "アプリケーションID (必須)"
+                    label: "アプリ ID（任意）",
+                    description: "アプリケーション ID（任意）"
                 },
                 appName: {
                     label: "アプリ名",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "プレゼンスを有効化"
                 }
             },
-            toast: {
-                savedPresetName: "プリセット {{name}} を保存しました。",
-                loadedPresetName: "プリセット {{name}} を読み込みました。",
-                deletedPresetSelectedpreset: "プリセット {{selectedPreset}} を削除しました。"
-            },
             text: {
-                presetName: "プリセット名",
-                selectAPreset: "プリセットを選択",
                 streamLinkTwitchOr: "配信リンク（Twitch または YouTube、アクティビティの種類が配信中の場合のみ）",
-                presets: "プリセット",
-                save: "保存",
-                load: "読み込む",
                 delete: "削除",
-                noSavedPresetsYet: "保存されたプリセットはまだありません。",
                 showCustomRpc: "カスタム RPC を表示",
                 customRpcDisabled: "カスタム RPC は無効です",
                 theEnablePresenceSetting: "「プレゼンスを有効化」設定が無効なため、プレゼンスは表示されません。意図しない場合は下で有効にしてください。",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Discord デベロッパーポータル",
                 imgur: "Imgur",
                 enableActivitySharing: "アクティビティ共有を有効化"
+            },
+            profile: {
+                newProfile: "新しいプロフィール",
+                deleteProfile: "プロフィールを削除",
+                deleteConfirm: "「{{name}}」を削除しますか？",
+                profile: "プロフィール",
+                selectProfile: "プロフィールを選択",
+                unnamed: "名前のないプロフィール",
+                addProfile: "プロフィールを追加",
+                profileName: "プロフィール名",
+                rpcProfile: "RPC プロフィール"
+            },
+            help: {
+                images: "画像",
+                imageLinkIntro: "画像リンクを使うには、まず Imgur にアップロードする必要があります:",
+                imageLinkStep1: "{{imgur}} にアクセスして画像をアップロードします。",
+                imageLinkStep2: "アップロード後、画像を右クリックして「画像アドレスをコピー」をクリックします。",
+                imageLinkStep3: "コピーしたリンクを画像リンクとして使用します。",
+                assetsIntro: "アプリケーションアセットを使うには:",
+                assetsStep2: "「Rich Presence」タブに移動して画像をアップロードします。",
+                warning: "警告"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "サーバ"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "表示名",
+                avatar: "アバター",
+                banner: "バナー",
+                profile: "プロフィール"
+            },
+            guild: {
+                hideNicknames: "サーバーニックネームを非表示",
+                preferNicknames: "上書きよりサーバーニックネームを優先",
+                hideAvatars: "サーバーアバターを非表示",
+                preferAvatars: "上書きよりサーバーアバターを優先",
+                hideBanners: "サーバーバナーを非表示",
+                preferBanners: "上書きよりサーバーバナーを優先"
+            },
+            tag: {
+                default: "デフォルト",
+                app: "アプリ",
+                official: "公式",
+                server: "サーバー",
+                originalPoster: "投稿者",
+                hide: "タグを非表示"
+            },
+            modal: {
+                resetColour: "色をリセット",
+                chooseImage: "画像を選択",
+                resetImage: "画像をリセット",
+                avatarImage: "アバター画像",
+                bannerImage: "バナー画像",
+                avatarPreview: "アバターのプレビュー",
+                bannerPreview: "バナーのプレビュー",
+                avatarUrl: "アバター画像の URL",
+                bannerUrl: "バナー画像の URL",
+                avatarUrlPlaceholder: "アバター URL（任意）",
+                bannerUrlPlaceholder: "バナー URL（任意）",
+                usernameColour: "ユーザー名の色",
+                overrideRoleColour: "サーバーロールの色を上書き",
+                overrideRoleColourDescription: "ユーザーに色付きロールがある場合でもカスタムのユーザー名色を使用します。",
+                defaultAvatarPreview: "デフォルトアバターのプレビュー",
+                usingDefaultAvatar: "Discord のデフォルトアバターを使用中。",
+                useDefaultAvatar: "Discord のデフォルトアバターを使用",
+                useDefaultAvatarDescription: "このユーザーについて、すべてのサーバーと DM で Discord のデフォルトアバターを表示します。",
+                bannerColour: "バナーの色",
+                pronouns: "代名詞",
+                pronounsPlaceholder: "代名詞を入力",
+                messageTag: "メッセージタグ",
+                title: "ユーザー {{username}} を編集",
+                resetAll: "すべてリセット",
+                save: "保存"
+            },
+            error: {
+                urlScheme: "画像 URL は http:// または https:// で始まる必要があります。",
+                imageType: "PNG、JPEG、GIF、WebP、または AVIF 画像を選択してください。",
+                imageSize: "画像は 10 MB 以下である必要があります。",
+                imageDecode: "選択したファイルを画像としてデコードできませんでした。",
+                backupImageUrl: "バックアップに無効な画像 URL が含まれています。",
+                backupFormat: "バックアップはユーザー ID と画像を対応付ける JSON オブジェクトである必要があります。",
+                backupUserId: "バックアップに無効なユーザー ID が含まれています。",
+                backupEntry: "各バックアップ項目にはアバターまたはバナーが含まれている必要があります。"
+            },
+            toast: {
+                saved: "ユーザーの編集を保存しました。"
+            },
+            backup: {
+                description: "ローカルのアバターとバナーをバックアップします。インポートすると、ユーザー ID が一致する画像が置き換えられます。",
+                import: "画像をインポート",
+                importedOne: "1 人のユーザーの画像をインポートしました。",
+                imported: "{{count}} 人のユーザーの画像をインポートしました。",
+                export: "画像をエクスポート"
+            },
+            cosmetics: {
+                decoration: "アバターデコレーション",
+                profileEffect: "プロフィールエフェクト",
+                nameplate: "ネームプレート",
+                profileFrame: "プロフィールフレーム",
+                reset: "リセット",
+                error: {
+                    noLink: "Discord ショップの共有リンクを貼り付けるか、SKU ID を入力してください。",
+                    shopItem: "そのショップアイテムを読み込めませんでした。",
+                    unsupported: "そのショップアイテムには対応しているコスメティックがありません。",
+                    noUserId: "Discord のユーザー ID を入力してください。",
+                    noCosmetics: "そのユーザーにはコピーできる装備中のコスメティックがありません。",
+                    profile: "そのユーザーのプロフィールを読み込めませんでした。"
+                },
+                title: "コスメティックの上書き",
+                shopTitle: "ショップから追加",
+                shopLink: "ショップのリンクまたは SKU ID",
+                applyItem: "アイテムを適用",
+                copyTitle: "ユーザーからコピー",
+                userId: "ユーザー ID",
+                copy: "コスメティックをコピー"
+            },
+            context: {
+                editUser: "ユーザーを編集"
+            },
+            name: "EditUsers",
+            description: "Discord クライアントでのユーザーの表示をカスタマイズします。"
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "上記のプレーヤー",
                     below: "プレーヤーの下"
                 },
-                lyricsProvider: {
-                    label: "歌詞プロバイダー",
-                    description: "歌詞の取得元",
-                    spotify: "Spotify（ミュージックマッチ）",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "Spotify 歌詞 API のベース URL",
-                    description: "カスタムインスタンスのベース URL（例: http://localhost:8080）。"
-                },
                 translateTo: {
                     label: "翻訳先",
                     description: "歌詞を翻訳する - これを変更すると、既存の翻訳がクリアされます",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "なし",
                     translate: "翻訳する",
                     romanize: "ロマニ語"
-                },
-                fallbackProvider: {
-                    label: "フォールバックプロバイダー",
-                    description: "歌詞プロバイダーが失敗した場合は、他のプロバイダーを試してください"
                 },
                 showFailedToasts: {
                     label: "失敗したトーストを表示する",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "今すぐ完了",
                 complete: "完了 ({{time}})",
                 resume: "再開 ({{time}})",
-                completed: "完了済み"
+                completed: "完了済み",
+                startingIn: "{{time}} 後に開始",
+                waiting: "待機中 ({{time}})"
             },
             reward: {
                 orbs: "{{status}}：{{orbQuantity}} Orbs",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "未受け取りインジケーター:",
                     unclaimedIndicatorTooltip: "ピル：Quest ボタンの横に Discord の未読マーカーを表示します。\n\nバッジ：関連する未受け取りの Quest 報酬の数を表示します。\n\n両方：ピルとバッジを一緒に表示します。\n\nなし：インジケーターを非表示にします。",
                     badgeColor: "バッジの色:",
-                    relevancy: "Quest の対象",
-                    includedRewardTypes: "対象の報酬タイプ:",
-                    includedRewardTypesTooltip: "ボタンの表示、バッジの数、通知の動作を判断する際、これらの報酬タイプを持つ Quest のみを未受け取りとして数えます。",
-                    includedQuestTypes: "対象の Quest タイプ:",
-                    includedQuestTypesTooltip: "ボタンの表示、バッジの数、通知の動作を判断する際、これらのタスクタイプを持つ Quest のみを未受け取りとして数えます。",
                     display: {
                         always: "常に",
                         unclaimed: "未受け取り",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "Quest 機能を完全に無効化:",
                     disableEverythingTooltip: "プラグインのすべての強化を無効にし、Quest ページと Discord 全体の Quest 要素を非表示にし、Discord が Quest データを取得するのを防ぎます。Orbs は副次通貨としてショップと密接に結びついているため、ショップには影響しません。",
                     disableSpecific: "特定の機能を無効化:",
-                    disableSpecificTooltip: "スポンサーバナーは Quest ページ上部の有料 Quest バナーです。\n\n移転のお知らせは、Quest が DM に移動したことを示す発見ページなどの表示です。\n\nフレンドリストのプロモは、サーバーを共有するユーザーがアクティブな Quest のあるゲームをプレイしている間、フレンドリストの「アクティブ」欄に表示されるカードです。\n\nメンバーリストのプロモは、アクティブな Quest のあるゲームをプレイ中のメンバーにサーバーのメンバーリストで表示されるアイコンです。\n\nアカウントパネルのプロモは、ユーザーアカウントパネルの上に表示される有料 Quest プロモーションです。\n\nアカウントパネルの進捗は、ユーザーアカウントパネルの上に表示される進行中または完了した Quest の進捗です。\n\nQuest と Orbs のバッジは、Quest を 1 つ以上完了した人や Orbs バッジを購入した人のプロフィールに表示されるバッジです。",
+                    disableSpecificTooltip: "スポンサーバナーは、Quest ページ上部に表示される有料の Quest バナーです。\n\nフレンドリストのプロモは、サーバーを共有しているユーザーが有効な Quest のあるゲームをプレイしている間、フレンドリストの「アクティブ」セクションに表示されるカードです。\n\nメンバーリストのプロモは、有効な Quest のあるゲームをプレイしているメンバーの横に、サーバーのメンバーリストで表示されるアイコンです。\n\nアカウントパネルのプロモは、ユーザーアカウントパネルの上に表示される有料の Quest プロモーションです。\n\nアカウントパネルの進捗は、ユーザーアカウントパネルの上に表示される進行中または完了済みの Quest の進捗です。\n\nQuest & Orbs バッジは、それぞれ Quest を 1 つ以上完了したか Orbs バッジを購入したユーザーのプロフィールに表示されるバッジです。",
                     disableOptions: {
                         sponsoredBanner: "スポンサーバナー",
-                        relocationNotices: "移転のお知らせ",
                         friendsListPromo: "フレンドリストのプロモ",
                         membersListPromo: "メンバーリストのプロモ",
                         accountPanelPromo: "アカウントパネルのプロモ",
@@ -8567,11 +8660,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                     resumeInterrupted: "再読み込みや再起動後に中断された自動完了を再開:",
                     resumeInterruptedTooltip: "この設定は、再読み込みや再起動で中断された自動完了を自動的に再開します。キューに入っていたがまだ開始していなかった Quest の再キュー登録も含みます。",
                     autoProcess: "互換性のある Quest を自動完了のために自動処理:",
-                    autoProcessTooltip: "Discord の実行中に検出された、報酬と Quest タイプのフィルターに含まれる、対象で未受け取り・未無視・期限内の Quest を完了します。下で有効にしたサポート対象のタスクタイプのみが含まれます。\n\n互換性のある Quest を自動完了のキューに入れる前に自動で登録します。既知のレート制限の待機時間は待ちます。不明なエラー、再試行待機時間のないレート制限、登録の連続失敗で停止します。",
+                    autoProcessTooltip: "Discord の実行中に検出された、対象となる表示中・未受取・未無視・期限内の Quest を完了します。下で有効にしたサポート対象の報酬とタスクの組み合わせのみが含まれます。\n\n自動完了のキューに入れる前に、互換性のある Quest に自動で参加登録します。既知のレート制限のクールダウンを待機します。不明なエラー、再試行間隔のないレート制限、または参加登録の失敗が繰り返された場合は停止します。",
                     autoEnroll: "互換性のある Quest に自動で登録します。",
-                    autoEnrollTooltip: "Discord の実行中に検出された、報酬と Quest タイプのフィルターに含まれる、対象で未受け取り・未無視・期限内の Quest に登録します。\n\nQuest を自動完了のキューに入れずに登録します。既知のレート制限の待機時間は待ちます。不明なエラー、再試行待機時間のないレート制限、登録の連続失敗で停止します。",
-                    autoCompleteTypes: "特定の Quest タイプを自動完了:",
-                    autoCompleteTypesTooltip: "「モバイルで動画を視聴」Quest は、デスクトップで登録できるモバイル Quest でのみ動作します。モバイルでのみ登録できる Quest の場合は、先にモバイル端末で登録してからデスクトップに戻り、Quest を更新してください。\n\n動画関連の Quest は通常、進捗報告とともにスタックトレースを送信します。そのため Discord はどの関数が呼ばれたかを正確に把握し、自社の関数が進捗を開始したことを検証できます。Questify はこのスタックトレースを消去しますが、存在しないこと自体が存在するのと同じくらい目立ちます。\n\n「デスクトップでプレイ」「PlayStation でプレイ」「Xbox でプレイ」「アクティビティをプレイ」「アクティビティで実績」Quest は、Discord による制限のため公式デスクトップクライアントでのみ利用できます。Web 拡張機能、Plextron などのサードパーティクライアントは、これらのタイプの自動完了に対応していません。\n\nゲーム関連の Quest は通常、ハートビート報告とともにゲームのフィンガープリントを送信します。そのため Discord は数万人のユーザーのデータを使って、他のユーザーが実際のゲームを使っているか実行ファイルを偽装しているかを判断できます。この値を偽装する合理的な方法はないため Questify は空のままにしますが、存在しないことは下手な偽装と同じくらい目立ちます。\n\n自動完了は、Quest ページの Quest ボタンまたは自動処理から開始されます。上で同時完了が有効でない限り、Quest はキューに入った順に完了されます。\n\nQuest の自動完了は最もリスクの高い危険な設定です。自己責任で有効にしてください。"
+                    autoEnrollTooltip: "Discord の実行中に検出された、対象となる表示中・未受取・未無視・期限内の Quest に参加登録します。\n\n自動完了のキューに入れずに Quest に参加登録します。既知のレート制限のクールダウンを待機します。不明なエラー、再試行間隔のないレート制限、または参加登録の失敗が繰り返された場合は停止します。",
+                    autoCompleteTypes: "次の報酬とタスクの組み合わせの Quest を自動完了:",
+                    autoCompleteTypesTooltip: "「モバイルで動画を視聴」Quest は、デスクトップから参加登録できるモバイル Quest でのみ機能します。モバイルでの参加登録に限定されている Quest は、まずモバイル端末で参加登録してからデスクトップに戻り、Quest を更新してください。\n\n動画関連の Quest は通常、進捗レポートとともにスタックトレースを送信します。つまり Discord はどの関数が呼ばれたかを正確に把握でき、自分たちの関数が進捗を開始したことを検証できます。Questify はこのスタックトレースを消去しますが、それがないこと自体も、あることと同じくらい手がかりになります。\n\n「デスクトップでプレイ」「PlayStation でプレイ」「Xbox でプレイ」「アクティビティをプレイ」「アクティビティでの実績」Quest は、Discord による制限のため公式デスクトップクライアントでのみ利用できます。Web 拡張機能や Plextron などのサードパーティクライアントは、これらの Quest タイプの自動完了に対応していません。\n\nゲーム関連の Quest は通常、ハートビートレポートとともにゲームのフィンガープリントを送信します。つまり Discord は数万人のユーザーのデータを使い、他のユーザーが本物のゲームを使っているか実行ファイルをエミュレートしているかを判断できます。この値を偽装する現実的な方法はないため Questify は空のままにしますが、それがないことは下手に偽装するのと同じくらい手がかりになります。\n\n選択した報酬とタスクの組み合わせは、手動でキューに入れた Quest と自動で開始された Quest の両方に適用されます。自動完了は Quest ページの Quest ボタン、または自動処理から開始されます。上で同時完了が有効でない限り、Quest はキューに入れた順に完了します。\n\nQuest の自動完了は、利用可能な中で最もリスクの高い危険な設定です。自己責任で有効にしてください。",
+                    stagger: "順番に自動完了する Quest に 5 秒〜3 分の間隔を入れる:",
+                    staggerTooltip: "Quest が終了した後、次のキュー内の Quest を開始する前に 5 秒から 3 分のランダムな遅延を待ちます。\n\nこの設定は順次自動完了にのみ適用され、下で同時完了が有効な場合は効果がありません。",
+                    autoCompleteTypesPlaceholder: "報酬とタスクの組み合わせを検索..."
                 },
                 questNotifications: {
                     title: "Quest 通知",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "新しい Quest 検出時に通知を表示:",
                     soundOnNew: "新しい Quest 検出時にサウンドを再生:",
                     notifyOnNewExcluded: "新しい除外 Quest 検出時に通知を表示:",
-                    notifyOnNewExcludedTooltip: "一部の Quest は地域やプラットフォームの制限により、利用可能な Quest リストから除外されています。\n\n有効にすると、Questify はそれらの Quest 設定を取得し、対象の Quest タイプと報酬タイプのフィルターを適用し、除外 Quest のデータをコンソールに出力して、一致する除外 Quest について個別の通知を表示します。",
+                    notifyOnNewExcludedTooltip: "一部の Quest は地域やプラットフォームの制限により、利用可能な Quest 一覧から除外されています。\n\n有効にすると、Questify はそれらの Quest 設定を取得し、Quest 関連性フィルターを適用し、解決された除外 Quest のデータをコンソールに出力し、一致する除外 Quest について個別の通知を表示します。",
                     soundOnNewExcluded: "新しい除外 Quest 検出時にサウンドを再生:",
-                    soundOnNewExcludedTooltip: "一部の Quest は地域やプラットフォームの制限により、利用可能な Quest リストから除外されています。\n\nサウンドを選択すると、Questify はそれらの Quest 設定を取得し、対象の Quest タイプと報酬タイプのフィルターを適用し、除外 Quest のデータをコンソールに出力して、一致する除外 Quest についてこのサウンドを再生します。",
+                    soundOnNewExcludedTooltip: "一部の Quest は地域やプラットフォームの制限により、利用可能な Quest 一覧から除外されています。\n\nサウンドを選択すると、Questify はそれらの Quest 設定を取得し、Quest 関連性フィルターを適用し、解決された除外 Quest のデータをコンソールに出力し、一致する除外 Quest についてこのサウンドを再生します。",
                     fetchInterval: "Quest の取得間隔:",
                     fetchIntervalTooltip: "Discord は起動時と Quest ページを開いたときにのみ Quest を取得します。\n\nこの間隔により、クライアントが開いている間 Quest が定期的に取得され、Quest ボタンのインジケーターや新しい Quest のアラートが一日中最新に保たれます。\n\n有効になっていて、Quest ボタンまたは Quest 通知の設定で定期取得が意味を持つ場合にのみ動作します。",
                     disabled: "無効",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "無効にすると、Quest ページは毎回 Questify の並べ替えで開きます。",
                     rememberFilters: "Quest ページで選択したフィルターを記憶:",
                     rememberFiltersTooltip: "無効にすると、Quest ページは毎回タスクや報酬のフィルターなしで開きます。"
+                },
+                questRelevancy: {
+                    termsTooltip: "語句はカンマで区切ります。大文字と小文字は区別しません。\n\n任意の厳密なプレフィックスで語句を 1 つのフィールドに限定できます:\nname: または quest: は Quest 名に一致します。\ngame: または title: はゲームタイトルに一致します。\npub: または publisher: はゲームのパブリッシャーに一致します。\n\n一致するプレフィックスのない語句は 3 つのフィールドすべてを確認します。",
+                    title: "Quest 関連性",
+                    description: "各種 Questify 設定の対象となる Quest を絞り込みます。キュー済み、自動完了中、完了済み、またはユーザーの進捗がある Quest はこれらのフィルターの対象外です。",
+                    preventNotifications: "通知を防ぐ",
+                    hideQuests: "Quest を非表示",
+                    preventCombinations: "選択した報酬とタスクの組み合わせに一致する Quest は、Quest ボタンの表示、バッジ数、新しい Quest の通知で無視されます。",
+                    preventTerms: "Quest 名、ゲームタイトル、またはパブリッシャーにこれらの語句のいずれかを含む Quest は、Quest ボタンの表示、バッジ数、新しい Quest の通知で無視されます。",
+                    hiddenCombinations: "選択した報酬とタスクの組み合わせに一致する Quest は、Quest ページで非表示になり、通知や自動完了を含むすべての Questify 設定で無視されます。",
+                    hiddenTerms: "Quest 名、ゲームタイトル、またはパブリッシャーにこれらの語句のいずれかを含む Quest は、Quest ページで非表示になり、通知や自動完了を含むすべての Questify 設定で無視されます。",
+                    termsPlaceholder: "語句はカンマで区切ります。大文字と小文字は区別しません。"
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "すべて無効化",
                     description: "すべての Quest 機能を無効にします。"
-                },
-                disableRelocationNotices: {
-                    label: "移転のお知らせを無効化",
-                    description: "発見ページの Quest 移転のお知らせを無効にします。"
                 },
                 disableSponsoredBanner: {
                     label: "スポンサーバナーを無効化",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "同時に自動完了",
-                    description: "Quest を順番ではなく同時に完了します。"
+                    description: "Quest を順番ではなく同時に自動完了します。"
                 },
                 completeVideoQuestsQuicker: {
                     label: "動画 Quest を素早く完了",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "自動完了する Quest タイプ",
-                    description: "バックグラウンドで自動完了する Quest のタイプです。"
+                    description: "自動完了する報酬とタスクの組み合わせ。"
                 },
                 questButton: {
                     label: "Quest ボタン",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Quest ボタンの表示",
                     description: "サーバーリストの Quest ボタンに使用する表示タイプです。"
-                },
-                questButtonIncludedTypes: {
-                    label: "Quest ボタンの対象タイプ",
-                    description: "Quest ボタンに Quest 数を表示する際に含める報酬タイプと Quest タイプです。"
                 },
                 questButtonIndicator: {
                     label: "Quest ボタンのインジケーター",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "Quest を自動完了",
                     description: "Discord の実行中、取得に成功したときに、サポートされ有効化されたタスクタイプを持つ対象の利用可能な Quest に自動で登録して完了します。"
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "順次自動完了に間隔を入れる",
+                    description: "順番に自動完了する Quest に 5 秒〜3 分の間隔を入れます。"
+                },
+                questRelevancy: {
+                    label: "Quest 関連性",
+                    description: "各種 Questify 設定の対象となる Quest を絞り込みます。"
+                },
+                preventNotificationCombinations: {
+                    label: "通知しない組み合わせ",
+                    description: "Quest ボタンの表示、バッジ数、新しい Quest の通知で無視される報酬とタスクの組み合わせ。"
+                },
+                preventNotificationTerms: {
+                    label: "通知しない語句",
+                    description: "Quest ボタンの表示、バッジ数、新しい Quest の通知で無視されるカンマ区切りの語句。"
+                },
+                hiddenQuestCombinations: {
+                    label: "非表示の Quest 組み合わせ",
+                    description: "Quest ページで非表示になり、すべての Questify 設定で無視される報酬とタスクの組み合わせ。"
+                },
+                hiddenQuestTerms: {
+                    label: "非表示の Quest 語句",
+                    description: "Quest ページで非表示になり、すべての Questify 設定で無視されるカンマ区切りの語句。"
                 }
             },
             text: {
                 clearQuestQueue: "クエストキューを消去",
-                hideIncompleteQuestsWith: "このプラットフォームで対応し、クエストの種類で有効な自動完了タスクがない場合、未受取または無視状態の未完了クエストを非表示にします。受取済み、期限切れ、完了済みのクエストは対象外です。それらを隠すにはステータス順序の非表示オプションを使います。",
+                hideIncompleteQuestsWith: "このプラットフォームでサポートされ、自動完了ドロップダウンで有効になっている報酬とタスクの組み合わせがない場合、未受取または無視状態の未完了 Quest を非表示にします。受取済み、期限切れ、完了済み、キュー済み、自動完了中、進行中の Quest は対象外です。それらの Quest を非表示にするには「ステータス順の非表示」オプションを使用してください。",
                 discordForcesYouTo: "ビデオクエストの動画を再生するには、Discord はクライアントを前面に表示し続けることを強制します。",
                 hideNonAutoCompletable: "自動完了できないクエストを非表示:",
                 preventVideoQuestsFrom: "フォーカスを失ってもビデオクエストを一時停止しない:",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "処罰内容は、クエストとその報酬へのアクセスの一時的または永久的な喪失です。",
                 questBanSystem: "Discordはクエスト禁止システムを導入しました。非公式な方法でクエストを完了していると判断された場合、クエストの完了と報酬の受け取りが一時的または永久に制限されます。クエストの完了を改変することは次の規約に違反します:",
                 begunPunishing: "Discordはクエストの完了を改変するスクリプトやプラグインの利用者の処罰を開始しました。クエストの完了を改変することは次の規約に違反します:",
-                dueToRateLimits: "（レート制限のため）"
+                dueToRateLimits: "（レート制限のため）",
+                showHiddenQuests: "非表示の Quest を表示"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "WebScreenShareFixes",
-            description: "Chromium と Vesktop クライアントの 2500kbps のビットレート上限を解除し、より高いビットレートでステレオの配信音声を有効にし、配信の開始ビットレートを引き上げ、ハードウェア H264 エンコードを使用し、画面共有中に CPU 使用率が増え続ける問題を修正します。",
+            description: "Chromium および Vesktop クライアントの 2500kbps ビットレート上限を解除し、より高いビットレートでステレオ配信音声を有効にし、配信の開始ビットレートを引き上げ、ハードウェア H264 エンコードを使用し、画面共有中に CPU 使用率が増え続ける問題を修正し、サムネイル生成時のローカル音声再生を防ぎます。",
             option: {
                 experimentalAV1Support: {
                     label: "実験的な AV1 サポート",

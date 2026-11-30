@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "최소 창 크기 비활성화",
                 description: "Discord의 최소 크기보다 작게도 창 크기를 자유롭게 조절할 수 있습니다"
             },
-            enableBackgroundRendering: {
-                label: "백그라운드 렌더링 사용",
-                description: "앱 창이 완전히 포커스되지 않았을 때도 계속 업데이트되도록 합니다"
+            disableBackgroundOptimization: {
+                label: "백그라운드 최적화 비활성화",
+                description: "앱 창이 완전히 포커스되지 않아도 계속 업데이트합니다. Discord 언로드 / 연결 끊김 문제를 해결합니다"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "패치 도우미",
-        description: "Plexcord 플러그인용 패치를 생성하는 데 도움이 되는 개발자 도구입니다.",
         fullPatch: {
             label: "전체 패치",
-            description: "필드를 채우려면 여기에 전체 JSON 패치를 붙여넣으세요."
+            description: "여기에 전체 패치를 붙여넣으세요. 치환 배열은 이 필드에서 편집합니다."
         },
         find: "찾다",
         match: "성냥",
         replacement: "대사",
-        preview: "시사",
-        generatedCode: "생성된 코드",
         group: "그룹",
-        diff: "차이점",
         module: "기준 치수",
         compile: "엮다",
         compiled: "컴파일 성공",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "일치하는 항목이 없습니다. 이 모듈이 지연 로드되었을 수 있습니까?",
             multipleMatch: "일치하는 항목이 여러 개 발견되었습니다. 좀 더 구체적인 검색 패턴을 사용해 보세요.",
-            noFind: "'찾기' 필드가 누락되었습니다.",
-            noReplacement: "'교체' 필드가 누락되었습니다.",
-            invalidReplacement: "'교체' 필드가 잘못되었습니다.",
-            replacementMatch: "'replacement.match' 필드가 누락되었습니다.",
-            replacementReplace: "'replacement.replace' 필드가 누락되었습니다.",
-            replacementMustFunction: "'교체'는 함수여야 합니다."
+            replacementMustFunction: "'교체'는 함수여야 합니다.",
+            invalidFind: "'find'에 문자열 또는 RegExp가 필요합니다",
+            noReplacements: "테스트할 치환이 없습니다",
+            replacementInvalidMatch: "치환 {{index}}에는 일치 조건으로 문자열 또는 RegExp가 필요합니다",
+            replacementInvalidReplace: "치환 {{index}}에는 치환 값으로 문자열 또는 함수가 필요합니다",
+            noEffect: "효과 없음"
         },
         cheatSheet: {
-            title: "치트 시트",
+            title: "치환 구문",
             identifiers: "식별자(varnames, classnames 등)와 일치하는 특수 정규식 이스케이프 시퀀스",
             dollar: "$를 삽입하세요",
             entireMatch: "전체 일치 항목 삽입",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "교체를 함수로 취급",
             description: "'교체'는 활성화된 경우 함수로 평가됩니다."
-        }
+        },
+        compileAll: "모든 치환 컴파일",
+        replacementIndex: "치환 {{index}}",
+        replacementPreview: "치환 미리보기",
+        diffTruncated: "Diff 미리보기가 잘렸습니다.",
+        code: "코드"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "지금 다시 시작",
                 cancel: "나중에!"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "@time에서 24m 또는 2 hours 같은 기간과 UTC 02:45, 0300 GMT+2, Europe/Berlin 15:00 같은 시간대 포함 시간을 사용할 수 있게 합니다."
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,9 +3628,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "Discord 프로필에 완전히 사용자 정의 가능한 Rich Presence(게임 상태)를 추가하세요",
             goTo: "애플리케이션을 생성하고 애플리케이션 ID를 얻으려면 {{portal}}로 이동하세요.",
-            upload: "이미지 키를 얻으려면 Rich Presence 탭에 이미지를 업로드하세요.",
-            image: "이미지 링크를 사용하려면 이미지를 다운로드하고 {{imgur}}에 이미지를 다시 업로드한 후 이미지를 마우스 오른쪽 버튼으로 클릭하고 '이미지 주소 복사'를 선택하여 이미지 링크를 받으세요.",
-            button: "귀하는 귀하의 프로필에서 귀하의 버튼을 볼 수 없지만, 다른 모든 사람들은 그 버튼을 잘 볼 수 있습니다.",
+            button: "자신의 프로필에서는 자신의 버튼이 보이지 않지만, 다른 사람에게는 정상적으로 보입니다.",
             font: "일부 이상한 유니코드 텍스트('fonts' 𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘)로 인해 풍부한 존재감이 표시되지 않을 수 있습니다. 대신 일반 문자를 사용해 보세요.",
             placeholder: "값을 입력하세요",
             select: "옵션을 선택하세요",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "앱 ID",
-                    description: "애플리케이션 ID (필수)"
+                    label: "앱 ID (선택)",
+                    description: "애플리케이션 ID (선택)"
                 },
                 appName: {
                     label: "앱 이름",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "상태 활성화"
                 }
             },
-            toast: {
-                savedPresetName: "프리셋 {{name}}을(를) 저장했습니다.",
-                loadedPresetName: "프리셋 {{name}}을(를) 불러왔습니다.",
-                deletedPresetSelectedpreset: "프리셋 {{selectedPreset}}을(를) 삭제했습니다."
-            },
             text: {
-                presetName: "프리셋 이름",
-                selectAPreset: "프리셋 선택",
                 streamLinkTwitchOr: "방송 링크 (Twitch 또는 YouTube, 활동 유형이 방송 중일 때만)",
-                presets: "프리셋",
-                save: "저장",
-                load: "불러오기",
                 delete: "삭제",
-                noSavedPresetsYet: "저장된 프리셋이 아직 없습니다.",
                 showCustomRpc: "사용자 지정 RPC 표시",
                 customRpcDisabled: "사용자 지정 RPC 꺼짐",
                 theEnablePresenceSetting: "\"상태 활성화\" 설정이 꺼져 있어 상태가 표시되지 않습니다. 의도한 것이 아니라면 아래에서 켜세요.",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Discord 개발자 포털",
                 imgur: "Imgur",
                 enableActivitySharing: "활동 공유 켜기"
+            },
+            profile: {
+                newProfile: "새 프로필",
+                deleteProfile: "프로필 삭제",
+                deleteConfirm: "\"{{name}}\"을(를) 삭제할까요?",
+                profile: "프로필",
+                selectProfile: "프로필 선택",
+                unnamed: "이름 없는 프로필",
+                addProfile: "프로필 추가",
+                profileName: "프로필 이름",
+                rpcProfile: "RPC 프로필"
+            },
+            help: {
+                images: "이미지",
+                imageLinkIntro: "이미지 링크를 사용하려면 먼저 Imgur에 업로드해야 합니다:",
+                imageLinkStep1: "{{imgur}}에 접속해 이미지를 업로드하세요.",
+                imageLinkStep2: "업로드 후 이미지를 우클릭하고 '이미지 주소 복사'를 클릭하세요.",
+                imageLinkStep3: "복사한 링크를 이미지 링크로 사용하세요.",
+                assetsIntro: "애플리케이션 에셋을 사용하려면:",
+                assetsStep2: "'Rich Presence' 탭으로 이동해 이미지를 업로드하세요.",
+                warning: "경고"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "섬기는 사람"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "표시 이름",
+                avatar: "아바타",
+                banner: "배너",
+                profile: "프로필"
+            },
+            guild: {
+                hideNicknames: "서버 별명 숨기기",
+                preferNicknames: "재정의보다 서버 별명 우선",
+                hideAvatars: "서버 아바타 숨기기",
+                preferAvatars: "재정의보다 서버 아바타 우선",
+                hideBanners: "서버 배너 숨기기",
+                preferBanners: "재정의보다 서버 배너 우선"
+            },
+            tag: {
+                default: "기본값",
+                app: "앱",
+                official: "공식",
+                server: "서버",
+                originalPoster: "원 게시자",
+                hide: "태그 숨기기"
+            },
+            modal: {
+                resetColour: "색상 초기화",
+                chooseImage: "이미지 선택",
+                resetImage: "이미지 초기화",
+                avatarImage: "아바타 이미지",
+                bannerImage: "배너 이미지",
+                avatarPreview: "아바타 미리보기",
+                bannerPreview: "배너 미리보기",
+                avatarUrl: "아바타 이미지 URL",
+                bannerUrl: "배너 이미지 URL",
+                avatarUrlPlaceholder: "선택 아바타 URL",
+                bannerUrlPlaceholder: "선택 배너 URL",
+                usernameColour: "사용자 이름 색상",
+                overrideRoleColour: "서버 역할 색상 재정의",
+                overrideRoleColourDescription: "사용자에게 색상 역할이 있어도 사용자 지정 이름 색상을 사용합니다.",
+                defaultAvatarPreview: "기본 아바타 미리보기",
+                usingDefaultAvatar: "Discord 기본 아바타를 사용 중입니다.",
+                useDefaultAvatar: "Discord 기본 아바타 사용",
+                useDefaultAvatarDescription: "모든 서버와 DM에서 이 사용자에게 Discord 기본 아바타를 표시합니다.",
+                bannerColour: "배너 색상",
+                pronouns: "대명사",
+                pronounsPlaceholder: "대명사 입력",
+                messageTag: "메시지 태그",
+                title: "사용자 {{username}} 편집",
+                resetAll: "모두 초기화",
+                save: "저장"
+            },
+            error: {
+                urlScheme: "이미지 URL은 http:// 또는 https://로 시작해야 합니다.",
+                imageType: "PNG, JPEG, GIF, WebP 또는 AVIF 이미지를 선택하세요.",
+                imageSize: "이미지는 10MB 이하여야 합니다.",
+                imageDecode: "선택한 파일을 이미지로 디코딩할 수 없습니다.",
+                backupImageUrl: "백업에 잘못된 이미지 URL이 있습니다.",
+                backupFormat: "백업은 사용자 ID를 이미지에 매핑하는 JSON 객체여야 합니다.",
+                backupUserId: "백업에 잘못된 사용자 ID가 있습니다.",
+                backupEntry: "각 백업 항목에는 아바타 또는 배너가 있어야 합니다."
+            },
+            toast: {
+                saved: "사용자 편집 내용을 저장했습니다."
+            },
+            backup: {
+                description: "로컬 아바타와 배너를 백업합니다. 가져오기는 사용자 ID가 일치하는 이미지를 교체합니다.",
+                import: "이미지 가져오기",
+                importedOne: "사용자 1명의 이미지를 가져왔습니다.",
+                imported: "사용자 {{count}}명의 이미지를 가져왔습니다.",
+                export: "이미지 내보내기"
+            },
+            cosmetics: {
+                decoration: "아바타 꾸미기",
+                profileEffect: "프로필 효과",
+                nameplate: "이름표",
+                profileFrame: "프로필 프레임",
+                reset: "초기화",
+                error: {
+                    noLink: "Discord 상점 공유 링크를 붙여넣거나 SKU ID를 입력하세요.",
+                    shopItem: "해당 상점 아이템을 불러올 수 없습니다.",
+                    unsupported: "해당 상점 아이템에는 지원되는 꾸미기 요소가 없습니다.",
+                    noUserId: "Discord 사용자 ID를 입력하세요.",
+                    noCosmetics: "해당 사용자에게 복사할 장착된 꾸미기 요소가 없습니다.",
+                    profile: "해당 사용자의 프로필을 불러올 수 없습니다."
+                },
+                title: "꾸미기 재정의",
+                shopTitle: "상점에서 추가",
+                shopLink: "상점 링크 또는 SKU ID",
+                applyItem: "아이템 적용",
+                copyTitle: "사용자에게서 복사",
+                userId: "사용자 ID",
+                copy: "꾸미기 복사"
+            },
+            context: {
+                editUser: "사용자 편집"
+            },
+            name: "EditUsers",
+            description: "Discord 클라이언트에서 사용자가 표시되는 방식을 사용자 지정합니다."
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "플레이어 위",
                     below: "아래 플레이어"
                 },
-                lyricsProvider: {
-                    label: "가사 제공자",
-                    description: "가사를 가져오는 위치",
-                    spotify: "스포티파이(Musixmatch)",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "Spotify 가사 API 기본 URL",
-                    description: "사용자 지정 인스턴스 기본 URL (예: http://localhost:8080)."
-                },
                 translateTo: {
                     label: "번역 대상",
                     description: "가사 번역 - 이를 변경하면 기존 번역이 삭제됩니다.",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "없음",
                     translate: "번역하다",
                     romanize: "로마화하다"
-                },
-                fallbackProvider: {
-                    label: "대체 공급자",
-                    description: "가사 제공업체가 실패하면 다른 제공업체를 사용해 보세요."
                 },
                 showFailedToasts: {
                     label: "실패한 토스트 표시",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "지금 완료",
                 complete: "완료 ({{time}})",
                 resume: "재개 ({{time}})",
-                completed: "완료됨"
+                completed: "완료됨",
+                startingIn: "{{time}} 후 시작",
+                waiting: "대기 중 ({{time}})"
             },
             reward: {
                 orbs: "{{status}}: {{orbQuantity}} Orbs",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "미수령 표시기:",
                     unclaimedIndicatorTooltip: "필: Quest 버튼 옆에 Discord의 읽지 않음 표시를 보여줍니다.\n\n배지: 관련된 미수령 Quest 보상 수를 보여줍니다.\n\n둘 다: 필과 배지를 함께 보여줍니다.\n\n없음: 표시기를 숨깁니다.",
                     badgeColor: "배지 색상:",
-                    relevancy: "Quest 대상",
-                    includedRewardTypes: "포함할 보상 유형:",
-                    includedRewardTypesTooltip: "버튼 표시, 배지 수, 알림 동작을 결정할 때 이 보상 유형의 Quest만 미수령으로 계산합니다.",
-                    includedQuestTypes: "포함할 Quest 유형:",
-                    includedQuestTypesTooltip: "버튼 표시, 배지 수, 알림 동작을 결정할 때 이 작업 유형의 Quest만 미수령으로 계산합니다.",
                     display: {
                         always: "항상",
                         unclaimed: "미수령",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "Quest 기능 완전히 비활성화:",
                     disableEverythingTooltip: "모든 플러그인 강화 기능을 끄고, Quest 페이지와 Discord 전역의 Quest 요소를 숨기며, Discord가 Quest 데이터를 가져오지 못하게 합니다. Orbs는 보조 화폐로서 상점과 밀접하게 연결되어 있으므로 상점에는 영향을 주지 않습니다.",
                     disableSpecific: "특정 기능 비활성화:",
-                    disableSpecificTooltip: "스폰서 배너는 Quest 페이지 상단의 유료 Quest 배너입니다.\n\n이전 안내는 Quest가 DM으로 옮겨졌음을 알리는 탐색 페이지 등의 표시입니다.\n\n친구 목록 프로모는 서버를 함께 쓰는 사용자가 활성 Quest가 있는 게임을 플레이하는 동안 친구 목록의 \"현재 활동 중\" 섹션에 표시되는 카드입니다.\n\n멤버 목록 프로모는 활성 Quest가 있는 게임을 플레이 중인 멤버에게 서버 멤버 목록에서 표시되는 아이콘입니다.\n\n계정 패널 프로모는 사용자 계정 패널 위에 표시되는 유료 Quest 홍보입니다.\n\n계정 패널 진행도는 사용자 계정 패널 위에 표시되는 진행 중이거나 완료된 Quest의 진행도입니다.\n\nQuest 및 Orbs 배지는 Quest를 하나 이상 완료했거나 Orbs 배지를 구매한 사람의 프로필에 표시되는 배지입니다.",
+                    disableSpecificTooltip: "스폰서 배너는 Quest 페이지 상단에 표시되는 유료 Quest 배너입니다.\n\n친구 목록 프로모는 서버를 함께 사용하는 사용자가 활성 Quest가 있는 게임을 플레이하는 동안 친구 목록의 \"지금 활동 중\" 섹션에 표시되는 카드입니다.\n\n멤버 목록 프로모는 활성 Quest가 있는 게임을 플레이하는 멤버 옆에 서버 멤버 목록에서 표시되는 아이콘입니다.\n\n계정 패널 프로모는 사용자 계정 패널 위에 표시되는 유료 Quest 홍보입니다.\n\n계정 패널 진행도는 사용자 계정 패널 위에 표시되는 진행 중이거나 완료된 Quest 진행도입니다.\n\nQuest & Orbs 배지는 각각 Quest를 하나 이상 완료했거나 Orbs 배지를 구매한 사용자의 프로필에 표시되는 배지입니다.",
                     disableOptions: {
                         sponsoredBanner: "스폰서 배너",
-                        relocationNotices: "이전 안내",
                         friendsListPromo: "친구 목록 프로모",
                         membersListPromo: "멤버 목록 프로모",
                         accountPanelPromo: "계정 패널 프로모",
@@ -8567,11 +8660,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                     resumeInterrupted: "새로고침 또는 재시작 후 중단된 자동 완료 재개:",
                     resumeInterruptedTooltip: "이 설정은 새로고침이나 재시작으로 중단된 자동 완료를 자동으로 재개하며, 대기열에 있었지만 아직 시작되지 않은 Quest를 다시 대기열에 넣는 것도 포함합니다.",
                     autoProcess: "호환되는 Quest를 자동 완료용으로 자동 처리:",
-                    autoProcessTooltip: "Discord 실행 중 감지된, 보상 및 Quest 유형 필터에 포함된 자격이 있고 미수령이며 무시되지 않고 만료되지 않은 Quest를 완료합니다. 아래에서 활성화한 지원되는 작업 유형만 포함됩니다.\n\n호환되는 Quest를 자동 완료 대기열에 넣기 전에 자동으로 등록합니다. 알려진 속도 제한 대기 시간을 기다립니다. 알 수 없는 오류, 재시도 지연이 없는 속도 제한 또는 반복된 등록 실패 시 중지됩니다.",
+                    autoProcessTooltip: "Discord 실행 중 감지된 자격이 있고, 표시되며, 미수령, 미무시, 미만료 상태인 Quest를 완료합니다. 아래에서 활성화한 지원 보상 및 작업 조합만 포함됩니다.\n\n자동 완료 대기열에 넣기 전에 호환되는 Quest에 자동으로 참여합니다. 알려진 속도 제한 대기 시간을 기다립니다. 알 수 없는 오류, 재시도 지연 없는 속도 제한 또는 반복된 참여 실패 시 중지합니다.",
                     autoEnroll: "호환되는 Quest에 자동으로 등록합니다.",
-                    autoEnrollTooltip: "Discord 실행 중 감지된, 보상 및 Quest 유형 필터에 포함된 자격이 있고 미수령이며 무시되지 않고 만료되지 않은 Quest에 등록합니다.\n\nQuest를 자동 완료 대기열에 넣지 않고 등록합니다. 알려진 속도 제한 대기 시간을 기다립니다. 알 수 없는 오류, 재시도 지연이 없는 속도 제한 또는 반복된 등록 실패 시 중지됩니다.",
-                    autoCompleteTypes: "특정 Quest 유형 자동 완료:",
-                    autoCompleteTypesTooltip: "\"모바일에서 동영상 시청\" Quest는 데스크톱에서 등록 가능한 모바일 Quest에서만 작동합니다. 모바일에서만 등록할 수 있는 Quest라면 먼저 모바일 기기에서 등록한 뒤 데스크톱으로 돌아와 Quest를 새로고침해야 합니다.\n\n모든 동영상 관련 Quest는 보통 진행 보고와 함께 스택 트레이스를 보냅니다. 따라서 Discord는 어떤 함수가 호출되었는지 정확히 알 수 있고, 자사 함수가 진행을 시작했는지 검증할 수 있습니다. Questify는 이 스택 트레이스를 지우지만, 없다는 사실 자체가 있는 것만큼이나 눈에 띕니다.\n\n\"데스크톱에서 플레이\", \"PlayStation에서 플레이\", \"Xbox에서 플레이\", \"활동 플레이\", \"활동 내 업적\" Quest는 Discord의 제한으로 인해 공식 데스크톱 클라이언트에서만 사용할 수 있습니다. 웹 확장 프로그램, Plextron 등 서드파티 클라이언트는 이 유형의 자동 완료를 지원하지 않습니다.\n\n모든 게임 관련 Quest는 보통 하트비트 보고와 함께 게임 지문을 보냅니다. 따라서 Discord는 수만 명의 사용자 데이터를 이용해 다른 사용자가 실제 게임을 사용하는지 실행 파일을 흉내 내는지 판단할 수 있습니다. 이 값을 위조할 합리적인 방법이 없어 Questify는 비워 두지만, 없다는 사실은 엉성한 위조만큼이나 눈에 띕니다.\n\n자동 완료는 Quest 페이지의 Quest 버튼이나 자동 처리에서 시작됩니다. 위에서 동시 완료를 켜지 않았다면 Quest는 대기열에 들어간 순서대로 완료됩니다.\n\nQuest 자동 완료는 가장 위험한 설정입니다. 본인 책임하에 켜세요."
+                    autoEnrollTooltip: "Discord 실행 중 감지된 자격이 있고, 표시되며, 미수령, 미무시, 미만료 상태인 Quest에 참여합니다.\n\n자동 완료 대기열에 넣지 않고 Quest에 참여합니다. 알려진 속도 제한 대기 시간을 기다립니다. 알 수 없는 오류, 재시도 지연 없는 속도 제한 또는 반복된 참여 실패 시 중지합니다.",
+                    autoCompleteTypes: "다음 보상 및 작업 조합의 Quest 자동 완료:",
+                    autoCompleteTypesTooltip: "모바일에서 동영상 시청 Quest는 데스크톱에서 참여할 수 있는 모바일 Quest에서만 작동합니다. Quest 참여가 모바일로 제한된 경우, 먼저 모바일 기기에서 참여한 뒤 데스크톱으로 돌아와 Quest를 새로고침해야 합니다.\n\n모든 동영상 관련 Quest는 보통 진행 보고서와 함께 스택 트레이스를 보냅니다. 즉 Discord는 어떤 함수가 호출되었는지 정확히 알 수 있고, 자체 함수가 진행을 시작했는지 확인할 수 있습니다. Questify는 이 스택 트레이스를 지우지만, 없다는 것 자체도 있는 것만큼 드러납니다.\n\n데스크톱에서 플레이, PlayStation에서 플레이, Xbox에서 플레이, 활동 플레이, 활동 내 업적 Quest는 Discord가 부과한 제한으로 인해 공식 데스크톱 클라이언트에서만 사용할 수 있습니다. 웹 확장 프로그램, Plextron 등 서드파티 클라이언트는 이러한 Quest 유형의 자동 완료를 지원하지 않습니다.\n\n모든 게임 관련 Quest는 보통 하트비트 보고서와 함께 게임 지문을 보냅니다. 즉 Discord는 수만 명의 사용자 데이터를 이용해 다른 사용자가 실제 게임을 사용하는지 실행 파일을 에뮬레이트하는지 판단할 수 있습니다. 이 값을 위조할 합리적인 방법이 없어 Questify는 비워 두지만, 없다는 것은 어설프게 위조한 값만큼 드러납니다.\n\n선택한 보상 및 작업 조합은 수동으로 대기열에 넣은 Quest와 자동으로 시작된 Quest 모두에 적용됩니다. 자동 완료는 Quest 페이지의 Quest 버튼이나 자동 처리에서 시작됩니다. 위에서 동시 완료가 활성화되지 않은 한 Quest는 대기열에 넣은 순서대로 완료됩니다.\n\nQuest 자동 완료는 사용 가능한 가장 위험한 설정입니다. 본인 책임하에 활성화하세요.",
+                    stagger: "순차적으로 자동 완료되는 Quest 사이에 5초-3분 지연 두기:",
+                    staggerTooltip: "Quest가 끝난 후 다음 대기열 Quest를 시작하기 전에 5초에서 3분 사이의 무작위 지연을 기다립니다.\n\n이 설정은 순차 자동 완료에만 적용되며, 아래에서 동시 완료가 활성화되면 효과가 없습니다.",
+                    autoCompleteTypesPlaceholder: "보상 및 작업 조합 검색..."
                 },
                 questNotifications: {
                     title: "Quest 알림",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "새 Quest 감지 시 알림 표시:",
                     soundOnNew: "새 Quest 감지 시 소리 재생:",
                     notifyOnNewExcluded: "새 제외 Quest 감지 시 알림 표시:",
-                    notifyOnNewExcludedTooltip: "일부 Quest는 지역 또는 플랫폼 제한으로 인해 이용 가능한 Quest 목록에서 제외됩니다.\n\n켜면 Questify가 해당 Quest 설정을 가져와 포함할 Quest 및 보상 유형 필터를 적용하고, 제외된 Quest 데이터를 콘솔에 출력하며, 일치하는 제외 Quest에 대해 별도 알림을 표시합니다.",
+                    notifyOnNewExcludedTooltip: "일부 Quest는 지역 또는 플랫폼 제한으로 인해 사용 가능한 Quest 목록에서 제외됩니다.\n\n활성화하면 Questify가 해당 Quest 설정을 가져오고, Quest 관련성 필터를 적용하고, 확인된 제외 Quest 데이터를 콘솔에 출력하며, 일치하는 제외 Quest에 대해 별도의 알림을 표시합니다.",
                     soundOnNewExcluded: "새 제외 Quest 감지 시 소리 재생:",
-                    soundOnNewExcludedTooltip: "일부 Quest는 지역 또는 플랫폼 제한으로 인해 이용 가능한 Quest 목록에서 제외됩니다.\n\n소리를 선택하면 Questify가 해당 Quest 설정을 가져와 포함할 Quest 및 보상 유형 필터를 적용하고, 제외된 Quest 데이터를 콘솔에 출력하며, 일치하는 제외 Quest에 대해 이 소리를 재생합니다.",
+                    soundOnNewExcludedTooltip: "일부 Quest는 지역 또는 플랫폼 제한으로 인해 사용 가능한 Quest 목록에서 제외됩니다.\n\n소리를 선택하면 Questify가 해당 Quest 설정을 가져오고, Quest 관련성 필터를 적용하고, 확인된 제외 Quest 데이터를 콘솔에 출력하며, 일치하는 제외 Quest에 대해 이 소리를 재생합니다.",
                     fetchInterval: "Quest 가져오기 간격:",
                     fetchIntervalTooltip: "Discord는 시작할 때와 Quest 페이지를 방문할 때만 Quest를 가져옵니다.\n\n이 간격은 클라이언트가 열려 있는 동안 주기적으로 Quest를 가져와, Quest 버튼 표시기와 새 Quest 경보가 하루 종일 최신 상태로 유지되게 합니다.\n\n켜져 있고 Quest 버튼 또는 Quest 알림 설정이 주기적 가져오기를 의미 있게 하도록 구성된 경우에만 실행됩니다.",
                     disabled: "꺼짐",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "끄면 Quest 페이지가 매번 Questify 정렬로 열립니다.",
                     rememberFilters: "Quest 페이지에서 선택한 필터 기억:",
                     rememberFiltersTooltip: "끄면 Quest 페이지가 매번 작업 또는 보상 필터 없이 열립니다."
+                },
+                questRelevancy: {
+                    termsTooltip: "용어는 쉼표로 구분하세요. 대소문자를 구분하지 않습니다.\n\n선택적인 엄격 접두사로 용어를 한 필드로 제한할 수 있습니다:\nname: 또는 quest: 는 Quest 이름과 일치합니다.\ngame: 또는 title: 은 게임 제목과 일치합니다.\npub: 또는 publisher: 는 게임 배급사와 일치합니다.\n\n일치하는 접두사가 없는 용어는 세 필드를 모두 확인합니다.",
+                    title: "Quest 관련성",
+                    description: "여러 Questify 설정에 해당하는 Quest를 필터링합니다. 대기열에 있거나, 자동 완료 중이거나, 완료되었거나, 사용자 진행도가 있는 Quest는 이 필터에서 제외됩니다.",
+                    preventNotifications: "알림 차단",
+                    hideQuests: "Quest 숨기기",
+                    preventCombinations: "선택한 보상 및 작업 조합과 일치하는 Quest는 Quest 버튼 표시, 배지 개수, 새 Quest 알림에서 무시됩니다.",
+                    preventTerms: "Quest 이름, 게임 제목 또는 배급사에 이 용어 중 하나가 포함된 Quest는 Quest 버튼 표시, 배지 개수, 새 Quest 알림에서 무시됩니다.",
+                    hiddenCombinations: "선택한 보상 및 작업 조합과 일치하는 Quest는 Quest 페이지에서 숨겨지고 알림과 자동 완료를 포함한 모든 Questify 설정에서 무시됩니다.",
+                    hiddenTerms: "Quest 이름, 게임 제목 또는 배급사에 이 용어 중 하나가 포함된 Quest는 Quest 페이지에서 숨겨지고 알림과 자동 완료를 포함한 모든 Questify 설정에서 무시됩니다.",
+                    termsPlaceholder: "용어는 쉼표로 구분하세요. 대소문자를 구분하지 않습니다."
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "모두 비활성화",
                     description: "모든 Quest 기능을 비활성화합니다."
-                },
-                disableRelocationNotices: {
-                    label: "이전 안내 비활성화",
-                    description: "탐색 페이지의 Quest 이전 안내를 비활성화합니다."
                 },
                 disableSponsoredBanner: {
                     label: "스폰서 배너 비활성화",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "동시에 자동 완료",
-                    description: "Quest를 순차적이 아니라 동시에 완료합니다."
+                    description: "Quest를 순차적이 아니라 동시에 자동 완료합니다."
                 },
                 completeVideoQuestsQuicker: {
                     label: "동영상 Quest 더 빨리 완료",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "자동 완료할 Quest 유형",
-                    description: "백그라운드에서 자동 완료할 Quest 유형입니다."
+                    description: "자동 완료할 보상 및 작업 조합."
                 },
                 questButton: {
                     label: "Quest 버튼",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Quest 버튼 표시",
                     description: "서버 목록의 Quest 버튼에 사용할 표시 유형입니다."
-                },
-                questButtonIncludedTypes: {
-                    label: "Quest 버튼 포함 유형",
-                    description: "Quest 버튼에 Quest 수를 표시할 때 포함할 보상 유형과 Quest 유형입니다."
                 },
                 questButtonIndicator: {
                     label: "Quest 버튼 표시기",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "Quest 자동 완료",
                     description: "Discord 실행 중 가져오기에 성공하면 지원되고 활성화된 작업 유형을 가진 자격이 있는 사용 가능한 Quest에 자동으로 등록하고 완료합니다."
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "순차 자동 완료 간격 두기",
+                    description: "순차적으로 자동 완료되는 Quest 사이에 5초-3분 지연을 둡니다."
+                },
+                questRelevancy: {
+                    label: "Quest 관련성",
+                    description: "여러 Questify 설정에 해당하는 Quest를 필터링합니다."
+                },
+                preventNotificationCombinations: {
+                    label: "알림 차단 조합",
+                    description: "Quest 버튼 표시, 배지 개수, 새 Quest 알림에서 무시되는 보상 및 작업 조합."
+                },
+                preventNotificationTerms: {
+                    label: "알림 차단 용어",
+                    description: "Quest 버튼 표시, 배지 개수, 새 Quest 알림에서 무시되는 쉼표로 구분된 용어."
+                },
+                hiddenQuestCombinations: {
+                    label: "숨긴 Quest 조합",
+                    description: "Quest 페이지에서 숨겨지고 모든 Questify 설정에서 무시되는 보상 및 작업 조합."
+                },
+                hiddenQuestTerms: {
+                    label: "숨긴 Quest 용어",
+                    description: "Quest 페이지에서 숨겨지고 모든 Questify 설정에서 무시되는 쉼표로 구분된 용어."
                 }
             },
             text: {
                 clearQuestQueue: "퀘스트 대기열 비우기",
-                hideIncompleteQuestsWith: "이 플랫폼에서 지원되고 퀘스트 유형 드롭다운에서 활성화된 자동 완료 작업이 없을 때, 미수령 또는 무시 상태의 미완료 퀘스트를 숨깁니다. 수령, 만료, 완료된 퀘스트는 제외됩니다. 해당 퀘스트를 숨기려면 상태 순서 숨김 옵션을 사용하세요.",
+                hideIncompleteQuestsWith: "이 플랫폼에서 지원되며 자동 완료 드롭다운에서 활성화된 보상 및 작업 조합이 없으면, 미수령 또는 무시 상태의 미완료 Quest를 숨깁니다. 수령됨, 만료됨, 완료됨, 대기열, 자동 완료 중, 진행 중인 Quest는 제외됩니다. 해당 Quest를 숨기려면 상태 순서 숨김 옵션을 사용하세요.",
                 discordForcesYouTo: "Discord는 동영상 퀘스트의 영상을 재생하려면 클라이언트를 활성 상태로 두도록 강제합니다.",
                 hideNonAutoCompletable: "자동 완료할 수 없는 퀘스트 숨기기:",
                 preventVideoQuestsFrom: "포커스를 잃어도 동영상 퀘스트가 일시 정지되지 않게 하기:",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "처벌은 퀘스트와 보상에 대한 접근 권한을 일시적 또는 영구적으로 잃는 것입니다.",
                 questBanSystem: "Discord는 비공식적인 방법으로 퀘스트를 완료한 것이 확인되면 퀘스트 완료와 보상 수령을 일시적 또는 영구적으로 제한하는 퀘스트 차단 시스템을 도입했습니다. 퀘스트 완료를 조작하는 것은 다음 정책에 위배됩니다:",
                 begunPunishing: "Discord는 퀘스트 완료를 조작하는 스크립트와 플러그인 사용자를 처벌하기 시작했습니다. 퀘스트 완료를 조작하는 것은 다음 정책에 위배됩니다:",
-                dueToRateLimits: " (속도 제한으로 인해)"
+                dueToRateLimits: " (속도 제한으로 인해)",
+                showHiddenQuests: "숨긴 Quest 표시"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "WebScreenShareFixes",
-            description: "Chromium 및 Vesktop 클라이언트의 2500kbps 비트레이트 제한을 제거하고, 더 높은 비트레이트의 스테레오 방송 오디오를 활성화하며, 방송 시작 비트레이트를 높이고, 하드웨어 H264 인코딩을 사용하고, 화면 공유 중 CPU 사용량이 끝없이 늘어나는 문제를 수정합니다.",
+            description: "Chromium 및 Vesktop 클라이언트의 2500kbps 비트레이트 제한을 해제하고, 더 높은 비트레이트의 스테레오 스트림 오디오를 활성화하고, 스트림 시작 비트레이트를 높이고, 하드웨어 H264 인코딩을 사용하며, 화면 공유 중 CPU 사용량이 끝없이 늘어나는 문제를 수정하고, 썸네일 생성 중 로컬 오디오 재생을 방지합니다.",
             option: {
                 experimentalAV1Support: {
                     label: "실험적인 AV1 지원",

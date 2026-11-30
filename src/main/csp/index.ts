@@ -31,7 +31,6 @@ export const CspPolicies: PolicyMap = {
     "ws://localhost:*": ConnectSrc,
     "ws://127.0.0.1:*": ConnectSrc,
 
-    "lrclib.net": ConnectSrc, // Lyrics library used by some lyrics plugins
     "translate.googleapis.com": ConnectSrc, // Google Translate API
     "*.github.io": ImageAndCssSrc, // GitHub pages, used by most themes
     "github.com": ImageMediaAndCssSrc, // GitHub content (stuff uploaded to markdown forms), used by most themes
@@ -100,7 +99,7 @@ export const CspPolicies: PolicyMap = {
     "audio-ssl.itunes.apple.com": ImageAndMediaSrc,
     "*.tidal.com": ImageAndMediaSrc,
     "embed.tidal.com": ["frame-src"],
-    "spotify-lyrics-api-pi.vercel.app": ConnectSrc,
+    "lyrica.thororen.com": ConnectSrc,
     "dc.songspotlight.nexpid.xyz": ConnectSrc,
     "api.stats.fm": ConnectSrc,
     "openrouter.ai": ConnectSrc,

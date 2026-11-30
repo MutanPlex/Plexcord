@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { plugin, t } from "@api/i18n";
 import { QuestRewardType, QuestTaskType } from "@plexcord/discord-types/enums";
 
 export type QuestButtonDisplayMode = "always" | "unclaimed" | "never";
@@ -39,7 +40,6 @@ export const defaultMiddleClickAction: QuestButtonAction = "plugin-settings";
 export const defaultRightClickAction: QuestButtonAction = "context-menu";
 
 export const defaultDisableQuestsEverything = false;
-export const defaultDisableRelocationNotices = true;
 export const defaultDisableSponsoredBanner = false;
 export const defaultDisableAccountPanelPromo = true;
 export const defaultDisableAccountPanelQuestProgress = false;
@@ -54,6 +54,7 @@ export const defaultCompleteVideoQuestsQuicker = false; // true -> Risky
 export const defaultPreventVideoQuestsPausing = false; // true -> Risky
 export const defaultAutoEnrollQuests = false; // true -> Risky
 export const defaultAutoCompleteQuests = false; // true -> Risky
+export const defaultStaggerSequentialAutoCompletes = true;
 export const defaultAutoCompleteQuestsSimultaneously = false; // true -> Risky
 export const defaultHideNonAutoCompletableQuests = false;
 export const defaultNotifyOnQuestComplete = true;
@@ -107,22 +108,87 @@ export function isAutoCompleteCompatible(questType: QuestTaskType): boolean {
         && (!capability.requiresNativeCompletion || typeof PlexcordNative?.pluginHelpers?.Questify?.complete === "function");
 }
 
-export type AutoCompleteQuestTypes = Partial<Record<QuestTaskType, boolean>>;
+export const allQuestRewardTypes = [
+    QuestRewardType.VIRTUAL_CURRENCY,
+    QuestRewardType.IN_GAME,
+    QuestRewardType.COLLECTIBLE,
+    QuestRewardType.REWARD_CODE,
+    QuestRewardType.FRACTIONAL_PREMIUM,
+] as const satisfies readonly QuestRewardType[];
 
-export const defaultAutoCompleteQuestTypes = Object.fromEntries(
-    autoCompleteQuestTaskTypes.map(questType => [questType, false])
-) as AutoCompleteQuestTypes;
+export const allQuestTaskTypes = [
+    QuestTaskType.WATCH_VIDEO,
+    QuestTaskType.WATCH_VIDEO_ON_MOBILE,
+    QuestTaskType.ACHIEVEMENT_IN_ACTIVITY,
+    QuestTaskType.ACHIEVEMENT_IN_GAME,
+    QuestTaskType.PLAY_ACTIVITY,
+    QuestTaskType.PLAY_ON_DESKTOP,
+    QuestTaskType.PLAY_ON_DESKTOP_V2,
+    QuestTaskType.STREAM_ON_DESKTOP,
+    QuestTaskType.PLAY_ON_PLAYSTATION,
+    QuestTaskType.PLAY_ON_XBOX,
+] as const satisfies readonly QuestTaskType[];
 
-export type QuestButtonIncludedTypes = Record<QuestTaskType | QuestRewardType, boolean>;
+export const questRewardTypeLabels = {
+    get [QuestRewardType.VIRTUAL_CURRENCY]() { return t(plugin.questify.settings.questButton.rewardTypes.orbs); },
+    get [QuestRewardType.FRACTIONAL_PREMIUM]() { return t(plugin.questify.settings.questButton.rewardTypes.nitroCodes); },
+    get [QuestRewardType.REWARD_CODE]() { return t(plugin.questify.settings.questButton.rewardTypes.rewardCodes); },
+    get [QuestRewardType.IN_GAME]() { return t(plugin.questify.settings.questButton.rewardTypes.inGameItems); },
+    get [QuestRewardType.COLLECTIBLE]() { return t(plugin.questify.settings.questButton.rewardTypes.profileCollectibles); },
+} satisfies Record<QuestRewardType, string>;
 
-export const defaultQuestButtonIncludedTypes: QuestButtonIncludedTypes = {
-    ...Object.fromEntries(questTaskTypes.map(questType => [questType, true])),
-    [QuestRewardType.REWARD_CODE]: true,
-    [QuestRewardType.IN_GAME]: true,
-    [QuestRewardType.COLLECTIBLE]: true,
-    [QuestRewardType.VIRTUAL_CURRENCY]: true,
-    [QuestRewardType.FRACTIONAL_PREMIUM]: true,
-} as QuestButtonIncludedTypes;
+export const questTaskTypeLabels = {
+    get [QuestTaskType.WATCH_VIDEO]() { return t(plugin.questify.questTypes.watchVideo); },
+    get [QuestTaskType.WATCH_VIDEO_ON_MOBILE]() { return t(plugin.questify.questTypes.watchVideoOnMobile); },
+    get [QuestTaskType.ACHIEVEMENT_IN_ACTIVITY]() { return t(plugin.questify.questTypes.achievementInActivity); },
+    get [QuestTaskType.ACHIEVEMENT_IN_GAME]() { return t(plugin.questify.questTypes.achievementInGame); },
+    get [QuestTaskType.PLAY_ACTIVITY]() { return t(plugin.questify.questTypes.playActivity); },
+    get [QuestTaskType.PLAY_ON_DESKTOP]() { return t(plugin.questify.questTypes.playOnDesktop); },
+    get [QuestTaskType.PLAY_ON_DESKTOP_V2]() { return t(plugin.questify.questTypes.playOnDesktopV2); },
+    get [QuestTaskType.STREAM_ON_DESKTOP]() { return t(plugin.questify.questTypes.streamOnDesktop); },
+    get [QuestTaskType.PLAY_ON_PLAYSTATION]() { return t(plugin.questify.questTypes.playOnPlayStation); },
+    get [QuestTaskType.PLAY_ON_XBOX]() { return t(plugin.questify.questTypes.playOnXbox); },
+} satisfies Record<QuestTaskType, string>;
+
+export type QuestCombinationKey = `${QuestRewardType}:${QuestTaskType}` | `${QuestTaskType}:${QuestRewardType}`;
+
+export function getQuestCombinationKey(rewardType: QuestRewardType, taskType: QuestTaskType): `${QuestRewardType}:${QuestTaskType}` {
+    return `${rewardType}:${taskType}`;
+}
+
+export function getTaskFirstCombinationKey(taskType: QuestTaskType, rewardType: QuestRewardType): `${QuestTaskType}:${QuestRewardType}` {
+    return `${taskType}:${rewardType}`;
+}
+
+export function parseQuestCombinationKey(key: string): { rewardType: QuestRewardType; taskType: QuestTaskType; } | null {
+    const separatorIndex = key.indexOf(":");
+
+    if (separatorIndex === -1) {
+        return null;
+    }
+
+    const first = key.slice(0, separatorIndex);
+    const second = key.slice(separatorIndex + 1);
+    const firstAsReward = Number(first) as QuestRewardType;
+
+    if (allQuestRewardTypes.includes(firstAsReward) && allQuestTaskTypes.includes(second as QuestTaskType)) {
+        return { rewardType: firstAsReward, taskType: second as QuestTaskType };
+    }
+
+    const secondAsReward = Number(second) as QuestRewardType;
+
+    if (allQuestTaskTypes.includes(first as QuestTaskType) && allQuestRewardTypes.includes(secondAsReward)) {
+        return { rewardType: secondAsReward, taskType: first as QuestTaskType };
+    }
+
+    return null;
+}
+
+export const defaultAutoCompleteQuestCombinations: QuestCombinationKey[] = [];
+export const defaultPreventNotificationCombinations: QuestCombinationKey[] = [];
+export const defaultPreventNotificationTerms = "";
+export const defaultHiddenQuestCombinations: QuestCombinationKey[] = [];
+export const defaultHiddenQuestTerms = "";
 
 export const defaultQuestButtonBadgeCount = 0;
 export const defaultQuestFetchInterval = 2700;

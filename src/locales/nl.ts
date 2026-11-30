@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "Schakel de minimale venstergrootte uit",
                 description: "Hiermee kun je het venster naar elk formaat schalen, zelfs kleiner dan het minimum van Discord"
             },
-            enableBackgroundRendering: {
-                label: "Achtergrondrendering inschakelen",
-                description: "Houdt het app-venster bijgewerkt, zelfs als het niet volledig in focus is"
+            disableBackgroundOptimization: {
+                label: "Achtergrondoptimalisatie uitschakelen",
+                description: "Houdt het appvenster bijgewerkt, ook als het niet volledig in focus is. Lost het ontladen / verbreken van Discord op"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "Patch-helper",
-        description: "Een ontwikkelaarstool waarmee u patches voor Plexcord-plug-ins kunt maken.",
         fullPatch: {
             label: "Volledige patch",
-            description: "Plak hier uw volledige JSON-patch om de velden in te vullen"
+            description: "Plak hier een volledige patch. Vervangingsarrays bewerk je in dit veld."
         },
         find: "Vinden",
         match: "Overeenkomst",
         replacement: "Vervanging",
-        preview: "Voorbeeld",
-        generatedCode: "Gegenereerde code",
         group: "Groep",
-        diff: "Verschil",
         module: "Module",
         compile: "Compileren",
         compiled: "Compilatie succesvol",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "Geen overeenkomst gevonden. Deze module is mogelijk lui geladen?",
             multipleMatch: "Meerdere overeenkomsten gevonden. Gebruik een specifieker zoekpatroon.",
-            noFind: "Het veld 'Zoeken' ontbreekt.",
-            noReplacement: "Het veld 'Vervanging' ontbreekt.",
-            invalidReplacement: "Het veld 'Vervanging' is ongeldig",
-            replacementMatch: "Het veld 'replacement.match' ontbreekt",
-            replacementReplace: "Het veld 'replacement.replace' ontbreekt",
-            replacementMustFunction: "'Vervanging' moet een functie zijn"
+            replacementMustFunction: "'Vervanging' moet een functie zijn",
+            invalidFind: "Een string of RegExp verwacht in 'find'",
+            noReplacements: "Geen vervangingen om te testen",
+            replacementInvalidMatch: "Vervanging {{index}} heeft een string of RegExp als match nodig",
+            replacementInvalidReplace: "Vervanging {{index}} heeft een string of functie als vervanging nodig",
+            noEffect: "Had geen effect"
         },
         cheatSheet: {
-            title: "Spiekbriefje",
+            title: "Vervangingssyntaxis",
             identifiers: "Speciale regex-escape-reeks die overeenkomt met ID's (varnames, classnames, etc.)",
             dollar: "Voer een $ in",
             entireMatch: "Voer de hele wedstrijd in",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "Beschouw vervanging als functie",
             description: "'Vervanging' wordt als functie geëvalueerd als deze is ingeschakeld"
-        }
+        },
+        compileAll: "Alle vervangingen compileren",
+        replacementIndex: "Vervanging {{index}}",
+        replacementPreview: "Voorbeeld van vervanging",
+        diffTruncated: "Diff-voorbeeld ingekort.",
+        code: "Code"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "Start nu opnieuw op",
                 cancel: "Later!"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "Laat @time duren zoals 24m of 2 hours en tijden met tijdzone zoals UTC 02:45, 0300 GMT+2 of Europe/Berlin 15:00 accepteren."
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,9 +3628,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "Voeg een volledig aanpasbare Rich Presence (gamestatus) toe aan je Discord-profiel",
             goTo: "Ga naar {{portal}} om een ​​applicatie te maken en de applicatie-ID op te halen.",
-            upload: "Upload afbeeldingen op het tabblad Rich Presence om de afbeeldingssleutels te verkrijgen.",
-            image: "Als u een afbeeldingslink wilt gebruiken, downloadt u uw afbeelding en uploadt u de afbeelding opnieuw naar {{imgur}}. U krijgt de afbeeldingslink door met de rechtermuisknop op de afbeelding te klikken en 'Afbeeldingsadres kopiëren' te selecteren.",
-            button: "Je kunt je eigen knoppen op je profiel niet zien, maar alle anderen kunnen ze wel zien.",
+            button: "Je kunt je eigen knoppen niet zien op je profiel, maar iedereen anders ziet ze prima.",
             font: "Sommige vreemde Unicode-teksten ('fonts' 𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘) kunnen ervoor zorgen dat de rijke aanwezigheid niet verschijnt. Probeer in plaats daarvan normale letters te gebruiken.",
             placeholder: "Voer een waarde in",
             select: "Selecteer een optie",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "App-ID",
-                    description: "Applicatie-ID (vereist)"
+                    label: "App-ID (optioneel)",
+                    description: "Applicatie-ID (optioneel)"
                 },
                 appName: {
                     label: "App-naam",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Aanwezigheid inschakelen"
                 }
             },
-            toast: {
-                savedPresetName: "Voorinstelling {{name}} opgeslagen.",
-                loadedPresetName: "Voorinstelling {{name}} geladen.",
-                deletedPresetSelectedpreset: "Voorinstelling {{selectedPreset}} verwijderd."
-            },
             text: {
-                presetName: "Naam voorinstelling",
-                selectAPreset: "Kies een voorinstelling",
                 streamLinkTwitchOr: "Streamlink (Twitch of YouTube, alleen als het activiteitstype Streamen is)",
-                presets: "Voorinstellingen",
-                save: "Opslaan",
-                load: "Laden",
                 delete: "Verwijderen",
-                noSavedPresetsYet: "Nog geen opgeslagen voorinstellingen.",
                 showCustomRpc: "Aangepaste RPC tonen",
                 customRpcDisabled: "Aangepaste RPC uitgeschakeld",
                 theEnablePresenceSetting: "De instelling \"Aanwezigheid inschakelen\" staat uit, dus je aanwezigheid wordt niet getoond. Was dat niet de bedoeling, schakel haar dan hieronder in.",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Discord-ontwikkelaarsportaal",
                 imgur: "Imgur",
                 enableActivitySharing: "Activiteit delen inschakelen"
+            },
+            profile: {
+                newProfile: "Nieuw profiel",
+                deleteProfile: "Profiel verwijderen",
+                deleteConfirm: "\"{{name}}\" verwijderen?",
+                profile: "Profiel",
+                selectProfile: "Selecteer een profiel",
+                unnamed: "Naamloos profiel",
+                addProfile: "Profiel toevoegen",
+                profileName: "Profielnaam",
+                rpcProfile: "RPC-profiel"
+            },
+            help: {
+                images: "Afbeeldingen",
+                imageLinkIntro: "Om een afbeeldingslink te gebruiken, moet je de afbeelding eerst naar Imgur uploaden:",
+                imageLinkStep1: "Ga naar {{imgur}} en upload je afbeelding.",
+                imageLinkStep2: "Klik na het uploaden met de rechtermuisknop op de afbeelding en kies 'Afbeeldingsadres kopiëren'.",
+                imageLinkStep3: "Gebruik de gekopieerde link als afbeeldingslink.",
+                assetsIntro: "Om applicatie-assets te gebruiken:",
+                assetsStep2: "Ga naar het tabblad 'Rich Presence' en upload je afbeeldingen.",
+                warning: "Waarschuwing"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "server"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "Weergavenaam",
+                avatar: "Avatar",
+                banner: "Banner",
+                profile: "Profiel"
+            },
+            guild: {
+                hideNicknames: "Serverbijnamen verbergen",
+                preferNicknames: "Serverbijnamen verkiezen boven de overschrijving",
+                hideAvatars: "Serveravatars verbergen",
+                preferAvatars: "Serveravatars verkiezen boven de overschrijving",
+                hideBanners: "Serverbanners verbergen",
+                preferBanners: "Serverbanners verkiezen boven de overschrijving"
+            },
+            tag: {
+                default: "Standaard",
+                app: "App",
+                official: "Officieel",
+                server: "Server",
+                originalPoster: "Oorspronkelijke plaatser",
+                hide: "Tag verbergen"
+            },
+            modal: {
+                resetColour: "Kleur resetten",
+                chooseImage: "Afbeelding kiezen",
+                resetImage: "Afbeelding resetten",
+                avatarImage: "Avatarafbeelding",
+                bannerImage: "Bannerafbeelding",
+                avatarPreview: "Avatarvoorbeeld",
+                bannerPreview: "Bannervoorbeeld",
+                avatarUrl: "URL van avatarafbeelding",
+                bannerUrl: "URL van bannerafbeelding",
+                avatarUrlPlaceholder: "Optionele avatar-URL",
+                bannerUrlPlaceholder: "Optionele banner-URL",
+                usernameColour: "Kleur gebruikersnaam",
+                overrideRoleColour: "Serverrolkleuren overschrijven",
+                overrideRoleColourDescription: "Gebruik de aangepaste kleur van de gebruikersnaam, ook als de gebruiker een gekleurde rol heeft.",
+                defaultAvatarPreview: "Voorbeeld standaardavatar",
+                usingDefaultAvatar: "Discords standaardavatar wordt gebruikt.",
+                useDefaultAvatar: "Discords standaardavatar gebruiken",
+                useDefaultAvatarDescription: "Toon de standaard Discord-avatar voor deze gebruiker in elke server en DM.",
+                bannerColour: "Bannerkleur",
+                pronouns: "Voornaamwoorden",
+                pronounsPlaceholder: "Voornaamwoorden invoeren",
+                messageTag: "Berichttag",
+                title: "Gebruiker {{username}} bewerken",
+                resetAll: "Alles resetten",
+                save: "Opslaan"
+            },
+            error: {
+                urlScheme: "Afbeeldings-URL's moeten beginnen met http:// of https://.",
+                imageType: "Kies een PNG-, JPEG-, GIF-, WebP- of AVIF-afbeelding.",
+                imageSize: "Afbeeldingen mogen maximaal 10 MB zijn.",
+                imageDecode: "Het gekozen bestand kon niet als afbeelding worden gedecodeerd.",
+                backupImageUrl: "De back-up bevat een ongeldige afbeeldings-URL.",
+                backupFormat: "De back-up moet een JSON-object zijn dat gebruikers-ID's aan afbeeldingen koppelt.",
+                backupUserId: "De back-up bevat een ongeldig gebruikers-ID.",
+                backupEntry: "Elk back-upitem moet een avatar of banner bevatten."
+            },
+            toast: {
+                saved: "Gebruikerswijzigingen opgeslagen."
+            },
+            backup: {
+                description: "Maak een back-up van lokale avatars en banners. Importeren vervangt overeenkomende afbeeldingen op basis van gebruikers-ID.",
+                import: "Afbeeldingen importeren",
+                importedOne: "Afbeeldingen geïmporteerd voor 1 gebruiker.",
+                imported: "Afbeeldingen geïmporteerd voor {{count}} gebruikers.",
+                export: "Afbeeldingen exporteren"
+            },
+            cosmetics: {
+                decoration: "Avatardecoratie",
+                profileEffect: "Profieleffect",
+                nameplate: "Naambordje",
+                profileFrame: "Profielkader",
+                reset: "Resetten",
+                error: {
+                    noLink: "Plak een deellink van de Discord Shop of voer een SKU-ID in.",
+                    shopItem: "Kon dat shopitem niet laden.",
+                    unsupported: "Dat shopitem heeft geen ondersteunde cosmetica.",
+                    noUserId: "Voer een Discord-gebruikers-ID in.",
+                    noCosmetics: "Die gebruiker heeft geen uitgeruste cosmetica om te kopiëren.",
+                    profile: "Kon het profiel van die gebruiker niet laden."
+                },
+                title: "Cosmetica-overschrijvingen",
+                shopTitle: "Toevoegen uit de shop",
+                shopLink: "Shoplink of SKU-ID",
+                applyItem: "Item toepassen",
+                copyTitle: "Kopiëren van een gebruiker",
+                userId: "Gebruikers-ID",
+                copy: "Cosmetica kopiëren"
+            },
+            context: {
+                editUser: "Gebruiker bewerken"
+            },
+            name: "EditUsers",
+            description: "Pas aan hoe gebruikers in je Discord-client verschijnen."
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "Bovenstaande speler(s)",
                     below: "Hieronder speler(s)"
                 },
-                lyricsProvider: {
-                    label: "Aanbieder van songteksten",
-                    description: "Waar de songtekst vandaan komt",
-                    spotify: "Spotify (Musixmatch)",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "Basis-URL van Spotify Lyrics API",
-                    description: "Basis-URL van aangepaste instantie (bijvoorbeeld: http://localhost:8080)."
-                },
                 translateTo: {
                     label: "Vertalen naar",
                     description: "Vertaal songteksten naar - Als u dit wijzigt, worden bestaande vertalingen gewist",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "Geen",
                     translate: "Vertalen",
                     romanize: "Romaniseren"
-                },
-                fallbackProvider: {
-                    label: "Terugvalaanbieder",
-                    description: "Als een songtekstprovider faalt, probeer dan andere providers"
                 },
                 showFailedToasts: {
                     label: "Mislukte toastjes weergeven",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "Nu voltooien",
                 complete: "Voltooien ({{time}})",
                 resume: "Hervatten ({{time}})",
-                completed: "Voltooid"
+                completed: "Voltooid",
+                startingIn: "Start over {{time}}",
+                waiting: "Wachten ({{time}})"
             },
             reward: {
                 orbs: "{{status}} voor {{orbQuantity}} Orbs.",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "Indicator niet geclaimd:",
                     unclaimedIndicatorTooltip: "Pil toont Discords ongelezen-markering naast de Quest-knop.\n\nBadge toont het aantal relevante niet-geclaimde Quest-beloningen.\n\nBeide toont de pil en de badge samen.\n\nGeen verbergt de indicatoren.",
                     badgeColor: "Badgekleur:",
-                    relevancy: "Quest-relevantie",
-                    includedRewardTypes: "Meegenomen beloningstypen:",
-                    includedRewardTypesTooltip: "Tel alleen Quests met deze beloningstypen als niet geclaimd bij het bepalen van de knopzichtbaarheid, het badgegetal en het meldingsgedrag.",
-                    includedQuestTypes: "Meegenomen Quest-typen:",
-                    includedQuestTypesTooltip: "Tel alleen Quests met deze taaktypen als niet geclaimd bij het bepalen van de knopzichtbaarheid, het badgegetal en het meldingsgedrag.",
                     display: {
                         always: "Altijd",
                         unclaimed: "Niet geclaimd",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "Quest-functionaliteit volledig uitschakelen:",
                     disableEverythingTooltip: "Dit schakelt alle plugin-verbeteringen uit, verbergt de Quest-pagina en Quest-elementen in heel Discord en voorkomt dat Discord Quest-gegevens ophaalt. De winkel wordt niet beïnvloed, omdat Orbs als tweede valuta te nauw met de winkel verbonden zijn.",
                     disableSpecific: "Specifieke functies uitschakelen:",
-                    disableSpecificTooltip: "Gesponsorde banner is een betaalde Quest-banner bovenaan de Quest-pagina.\n\nVerhuismeldingen zijn aanduidingen, zoals op de Ontdekken-pagina, dat Quests naar DM's zijn verplaatst.\n\nVriendenlijst-promo is een kaart in de sectie \"Nu actief\" van je vriendenlijst terwijl een gebruiker met wie je een server deelt een game met een actieve Quest speelt.\n\nLedenlijst-promo is een pictogram bij leden in de ledenlijst van een server terwijl ze een game met een actieve Quest spelen.\n\nAccountpaneel-promo is een betaalde Quest-promotie boven je accountpaneel.\n\nAccountpaneel-voortgang is de actieve of voltooide Quest-voortgang boven je accountpaneel.\n\nQuest- & Orbs-badges zijn badges op profielen voor wie minstens één Quest heeft voltooid of de Orbs-badge heeft gekocht.",
+                    disableSpecificTooltip: "Gesponsorde banner is een betaalde Quest-banner bovenaan de Quests-pagina.\n\nVriendenlijst-promo is een kaart die in het gedeelte \"Nu actief\" van je vriendenlijst verschijnt terwijl een gebruiker met wie je een server deelt een game met een actieve Quest speelt.\n\nLedenlijst-promo is een pictogram dat bij leden in de ledenlijst van een server verschijnt terwijl ze een game met een actieve Quest spelen.\n\nAccountpaneel-promo is een betaalde Quest-promotie die boven je accountpaneel verschijnt.\n\nAccountpaneel-voortgang is de actieve of voltooide Quest-voortgang die boven je accountpaneel wordt getoond.\n\nQuest- & Orbs-badges zijn badges op gebruikersprofielen voor wanneer iemand respectievelijk minstens één Quest heeft voltooid of de Orbs-badge heeft gekocht.",
                     disableOptions: {
                         sponsoredBanner: "Gesponsorde banner",
-                        relocationNotices: "Verhuismeldingen",
                         friendsListPromo: "Vriendenlijst-promo",
                         membersListPromo: "Ledenlijst-promo",
                         accountPanelPromo: "Accountpaneel-promo",
@@ -8567,11 +8660,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                     resumeInterrupted: "Onderbroken automatische voltooiingen hervatten na herladen of herstarten:",
                     resumeInterruptedTooltip: "Deze instelling hervat automatisch voltooiingen die door herladen of herstarten zijn onderbroken, inclusief het opnieuw in de wachtrij zetten van Quests die al in de wachtrij stonden maar nog niet waren begonnen.",
                     autoProcess: "Compatibele Quests automatisch verwerken voor automatisch voltooien:",
-                    autoProcessTooltip: "Voltooit in aanmerking komende, niet-geclaimde, niet-genegeerde en niet-verlopen Quests die binnen je beloning- en Quest-typefilters vallen en worden gedetecteerd terwijl Discord draait. Alleen ondersteunde taaktypen die hieronder zijn ingeschakeld, worden meegenomen.\n\nSchrijft zich automatisch in voor compatibele Quests voordat ze in de wachtrij worden gezet voor automatisch voltooien. Wacht bekende rate-limit-wachttijden af. Stopt bij onbekende fouten, rate limits zonder wachttijd of herhaalde inschrijvingsfouten.",
+                    autoProcessTooltip: "Voltooi in aanmerking komende, zichtbare, niet-geclaimde, niet-genegeerde en niet-verlopen Quests die worden gedetecteerd terwijl Discord draait. Alleen ondersteunde beloning- en taakcombinaties die hieronder zijn ingeschakeld, worden meegenomen.\n\nSchrijft je automatisch in voor compatibele Quests voordat ze in de wachtrij voor automatisch voltooien worden geplaatst. Wacht bekende rate-limit-afkoeltijden af. Stopt bij onbekende fouten, rate limits zonder wachttijd voor opnieuw proberen of herhaalde inschrijffouten.",
                     autoEnroll: "Automatisch inschrijven voor compatibele Quests.",
-                    autoEnrollTooltip: "Schrijft zich in voor in aanmerking komende, niet-geclaimde, niet-genegeerde en niet-verlopen Quests die binnen je beloning- en Quest-typefilters vallen en worden gedetecteerd terwijl Discord draait.\n\nSchrijft zich in voor Quests zonder ze in de wachtrij te zetten voor automatisch voltooien. Wacht bekende rate-limit-wachttijden af. Stopt bij onbekende fouten, rate limits zonder wachttijd of herhaalde inschrijvingsfouten.",
-                    autoCompleteTypes: "Specifieke Quest-typen automatisch voltooien:",
-                    autoCompleteTypesTooltip: "\"Video bekijken op mobiel\"-Quests werken alleen voor mobiele Quests waarvoor je je op desktop kunt inschrijven. Is inschrijving beperkt tot mobiel, dan moet je je eerst op je mobiele apparaat inschrijven voordat je terugkeert naar desktop en je Quests vernieuwt.\n\nAlle videogerelateerde Quests sturen meestal een stacktrace mee met de voortgangsrapporten. Discord weet dus precies welke functies zijn aangeroepen en kan controleren of de eigen functies de voortgang hebben gestart. Questify wist deze stacktrace, maar de afwezigheid ervan verraadt evenveel als de aanwezigheid.\n\n\"Spelen op desktop\", \"Spelen op PlayStation\", \"Spelen op Xbox\", \"Activiteit spelen\" en \"Prestatie in activiteit\"-Quests zijn door een beperking van Discord alleen beschikbaar in officiële desktopclients. Clients van derden zoals webextensies, Plextron en andere ondersteunen het automatisch voltooien van deze typen niet.\n\nAlle gamegerelateerde Quests sturen meestal een game-fingerprint mee met de heartbeat-rapporten. Discord kan zo met gegevens van tienduizenden gebruikers bepalen of anderen waarschijnlijk een echte game gebruiken of het uitvoerbare bestand emuleren. Er is geen redelijke manier om deze waarde te vervalsen, dus Questify laat hem leeg, maar de afwezigheid ervan verraadt evenveel als een slechte vervalsing.\n\nAutomatisch voltooien start via de Quest-knoppen op de Quest-pagina of via automatische verwerking. Quests worden voltooid in de volgorde waarin ze in de wachtrij zijn gezet, tenzij hierboven gelijktijdig voltooien is ingeschakeld.\n\nHet automatisch voltooien van Quests is de meest riskante gevaarlijke instelling. Schakel het in op eigen risico."
+                    autoEnrollTooltip: "Schrijf je in voor in aanmerking komende, zichtbare, niet-geclaimde, niet-genegeerde en niet-verlopen Quests die worden gedetecteerd terwijl Discord draait.\n\nSchrijft je in voor Quests zonder ze in de wachtrij voor automatisch voltooien te plaatsen. Wacht bekende rate-limit-afkoeltijden af. Stopt bij onbekende fouten, rate limits zonder wachttijd voor opnieuw proberen of herhaalde inschrijffouten.",
+                    autoCompleteTypes: "Quests met deze beloning- en taakcombinaties automatisch voltooien:",
+                    autoCompleteTypesTooltip: "Video bekijken op mobiel-Quests werken alleen bij mobiele Quests waarvoor je je op desktop kunt inschrijven. Als inschrijven voor een Quest beperkt is tot mobiel, moet je je eerst op je mobiele apparaat inschrijven voordat je teruggaat naar desktop en je Quests vernieuwt.\n\nAlle videogerelateerde Quests sturen meestal een stack trace mee met de voortgangsrapporten. Discord weet dus precies welke functies zijn aangeroepen en kan controleren of hun eigen functies de voortgang hebben gestart. Questify wist deze stack trace, maar het ontbreken ervan zegt net zoveel als de aanwezigheid.\n\nSpelen op desktop-, Spelen op PlayStation-, Spelen op Xbox-, Activiteit spelen- en Prestatie in activiteit-Quests zijn door een beperking van Discord alleen beschikbaar in officiële desktopclients. Clients van derden zoals webextensies, Plextron en andere ondersteunen automatisch voltooien van deze Quest-typen niet.\n\nAlle gamegerelateerde Quests sturen meestal een game-fingerprint mee met de heartbeat-rapporten. Discord kan dus gegevens van tienduizenden gebruikers gebruiken om te bepalen of andere gebruikers waarschijnlijk een echte game gebruiken of het uitvoerbare bestand emuleren. Er is geen redelijke manier om deze waarde te vervalsen, dus laat Questify hem leeg, maar het ontbreken ervan zegt net zoveel als een slecht vervalste waarde.\n\nGekozen beloning- en taakcombinaties gelden voor zowel handmatig in de wachtrij geplaatste als automatisch gestarte Quests. Automatisch voltooien start vanuit Quest-knoppen op de Quests-pagina of automatische verwerking. Quests worden voltooid in de volgorde waarin ze in de wachtrij zijn geplaatst, tenzij gelijktijdig voltooien hierboven is ingeschakeld.\n\nQuests automatisch voltooien is de meest riskante gevaarlijke instelling. Schakel het in op eigen risico.",
+                    stagger: "Na elkaar automatisch voltooide Quests spreiden met vertragingen van 5s-3m:",
+                    staggerTooltip: "Wacht een willekeurige vertraging tussen 5 seconden en 3 minuten nadat een Quest klaar is, voordat de volgende Quest in de wachtrij start.\n\nDeze instelling geldt alleen voor sequentieel automatisch voltooien en heeft geen effect als gelijktijdig voltooien hieronder is ingeschakeld.",
+                    autoCompleteTypesPlaceholder: "Beloning- en taakcombinaties zoeken..."
                 },
                 questNotifications: {
                     title: "Quest-meldingen",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "Melding tonen wanneer nieuwe Quests worden gevonden:",
                     soundOnNew: "Geluid afspelen wanneer nieuwe Quests worden gevonden:",
                     notifyOnNewExcluded: "Melding tonen wanneer nieuwe uitgesloten Quests worden gevonden:",
-                    notifyOnNewExcludedTooltip: "Sommige Quests zijn vanwege regio- of platformbeperkingen uitgesloten van je lijst met beschikbare Quests.\n\nIndien ingeschakeld haalt Questify hun configuraties op, past je filters voor Quest- en beloningstypen toe, schrijft de gegevens van uitgesloten Quests naar de console en toont een aparte melding voor overeenkomende uitgesloten Quests.",
+                    notifyOnNewExcludedTooltip: "Sommige Quests zijn uitgesloten van je lijst met beschikbare Quests vanwege regio- of platformbeperkingen.\n\nIndien ingeschakeld haalt Questify hun Quest-configuraties op, past je Quest-relevantiefilters toe, schrijft de gevonden gegevens van uitgesloten Quests naar de console en toont een aparte melding voor overeenkomende uitgesloten Quests.",
                     soundOnNewExcluded: "Geluid afspelen wanneer nieuwe uitgesloten Quests worden gevonden:",
-                    soundOnNewExcludedTooltip: "Sommige Quests zijn vanwege regio- of platformbeperkingen uitgesloten van je lijst met beschikbare Quests.\n\nAls er een geluid is gekozen, haalt Questify hun configuraties op, past je filters voor Quest- en beloningstypen toe, schrijft de gegevens van uitgesloten Quests naar de console en speelt dit geluid af voor overeenkomende uitgesloten Quests.",
+                    soundOnNewExcludedTooltip: "Sommige Quests zijn uitgesloten van je lijst met beschikbare Quests vanwege regio- of platformbeperkingen.\n\nAls er een geluid is gekozen, haalt Questify hun Quest-configuraties op, past je Quest-relevantiefilters toe, schrijft de gevonden gegevens van uitgesloten Quests naar de console en speelt dit geluid af voor overeenkomende uitgesloten Quests.",
                     fetchInterval: "Interval voor het ophalen van Quests:",
                     fetchIntervalTooltip: "Discord haalt Quests alleen op bij het laden en wanneer je de Quest-pagina bezoekt.\n\nDit interval haalt Quests regelmatig op zolang de client open blijft, zodat de Quest-knopindicatoren en meldingen over nieuwe Quests de hele dag actueel blijven.\n\nDit werkt alleen als het is ingeschakeld en de instellingen van de Quest-knop of Quest-meldingen periodiek ophalen zinvol maken.",
                     disabled: "UITGESCHAKELD",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "Indien uitgeschakeld, opent de Quest-pagina elke keer met de Questify-sortering.",
                     rememberFilters: "Gekozen filters van de Quest-pagina onthouden:",
                     rememberFiltersTooltip: "Indien uitgeschakeld, opent de Quest-pagina elke keer zonder taak- of beloningsfilters."
+                },
+                questRelevancy: {
+                    termsTooltip: "Scheid termen met komma's. Hoofdletters maken niet uit.\n\nOptionele strikte voorvoegsels beperken een term tot één veld:\nname: of quest: komt overeen met de Quest-naam.\ngame: of title: komt overeen met de gametitel.\npub: of publisher: komt overeen met de uitgever van de game.\n\nTermen zonder passend voorvoegsel controleren alle drie de velden.",
+                    title: "Quest-relevantie",
+                    description: "Filter welke Quests in aanmerking komen voor diverse Questify-instellingen. Quests die in de wachtrij staan, automatisch voltooid worden, voltooid zijn of gebruikersvoortgang hebben, zijn uitgezonderd van deze filters.",
+                    preventNotifications: "Meldingen voorkomen",
+                    hideQuests: "Quests verbergen",
+                    preventCombinations: "Quests die overeenkomen met de gekozen beloning- en taakcombinaties worden genegeerd door de zichtbaarheid van de Quest-knop, de badgeteller en meldingen over nieuwe Quests.",
+                    preventTerms: "Quests waarvan de Quest-naam, gametitel of uitgever een van deze termen bevat, worden genegeerd door de zichtbaarheid van de Quest-knop, de badgeteller en meldingen over nieuwe Quests.",
+                    hiddenCombinations: "Quests die overeenkomen met de gekozen beloning- en taakcombinaties worden op de Quests-pagina verborgen en door alle Questify-instellingen genegeerd, inclusief meldingen en automatisch voltooien.",
+                    hiddenTerms: "Quests waarvan de Quest-naam, gametitel of uitgever een van deze termen bevat, worden op de Quests-pagina verborgen en door alle Questify-instellingen genegeerd, inclusief meldingen en automatisch voltooien.",
+                    termsPlaceholder: "Scheid termen met komma's. Hoofdletters maken niet uit."
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "Alles uitschakelen",
                     description: "Schakelt alle Quest-functies uit."
-                },
-                disableRelocationNotices: {
-                    label: "Verhuismeldingen uitschakelen",
-                    description: "Schakelt Quest-verhuismeldingen op de Ontdekken-pagina uit."
                 },
                 disableSponsoredBanner: {
                     label: "Gesponsorde banner uitschakelen",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "Tegelijk automatisch voltooien",
-                    description: "Voltooit Quests tegelijk in plaats van na elkaar."
+                    description: "Quests tegelijk in plaats van na elkaar automatisch voltooien."
                 },
                 completeVideoQuestsQuicker: {
                     label: "Video-Quests sneller voltooien",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "Automatisch te voltooien Quest-typen",
-                    description: "Welke Quest-typen op de achtergrond automatisch worden voltooid."
+                    description: "Welke beloning- en taakcombinaties automatisch voltooid worden."
                 },
                 questButton: {
                     label: "Quest-knop",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Weergave Quest-knop",
                     description: "Welk weergavetype voor de Quest-knop in de serverlijst wordt gebruikt."
-                },
-                questButtonIncludedTypes: {
-                    label: "Meegenomen typen Quest-knop",
-                    description: "Welke beloningstypen en Quest-typen worden meegenomen in het aantal op de Quest-knop."
                 },
                 questButtonIndicator: {
                     label: "Indicator Quest-knop",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "Quests automatisch voltooien",
                     description: "Schrijf je automatisch in voor en voltooi beschikbare Quests die in aanmerking komen met ondersteunde en ingeschakelde taaktypen bij succesvolle ophaalacties terwijl Discord draait."
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "Sequentiële automatische voltooiingen spreiden",
+                    description: "Na elkaar automatisch voltooide Quests spreiden met vertragingen van 5s-3m."
+                },
+                questRelevancy: {
+                    label: "Quest-relevantie",
+                    description: "Filter welke Quests in aanmerking komen voor diverse Questify-instellingen."
+                },
+                preventNotificationCombinations: {
+                    label: "Combinaties zonder meldingen",
+                    description: "Beloning- en taakcombinaties die worden genegeerd door de zichtbaarheid van de Quest-knop, de badgeteller en meldingen over nieuwe Quests."
+                },
+                preventNotificationTerms: {
+                    label: "Termen zonder meldingen",
+                    description: "Kommagescheiden termen die worden genegeerd door de zichtbaarheid van de Quest-knop, de badgeteller en meldingen over nieuwe Quests."
+                },
+                hiddenQuestCombinations: {
+                    label: "Verborgen Quest-combinaties",
+                    description: "Beloning- en taakcombinaties die op de Quests-pagina worden verborgen en door alle Questify-instellingen worden genegeerd."
+                },
+                hiddenQuestTerms: {
+                    label: "Verborgen Quest-termen",
+                    description: "Kommagescheiden termen die op de Quests-pagina worden verborgen en door alle Questify-instellingen worden genegeerd."
                 }
             },
             text: {
                 clearQuestQueue: "Questwachtrij wissen",
-                hideIncompleteQuestsWith: "Onvoltooide quests met status niet-geclaimd of genegeerd verbergen als op dit platform geen automatische voltooiingstaak wordt ondersteund en ingeschakeld in de keuzelijst met questtypen. Geclaimde, verlopen en voltooide quests zijn uitgezonderd. Gebruik de opties voor verborgen statusvolgorde om die quests te verbergen.",
+                hideIncompleteQuestsWith: "Verberg onvoltooide Quests met de status niet-geclaimd of genegeerd wanneer geen beloning- en taakcombinatie op dit platform wordt ondersteund en in de keuzelijst voor automatisch voltooien is ingeschakeld. Geclaimde, verlopen, voltooide, in de wachtrij geplaatste, automatisch voltooiende en lopende Quests zijn uitgezonderd. Gebruik de opties voor verborgen statusvolgorde om die Quests te verbergen.",
                 discordForcesYouTo: "Discord dwingt je om de client actief te hebben zodat videoquests hun video afspelen.",
                 hideNonAutoCompletable: "Niet automatisch voltooibare quests verbergen:",
                 preventVideoQuestsFrom: "Voorkomen dat videoquests pauzeren bij focusverlies:",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "De straf bestaat uit tijdelijk of permanent verlies van toegang tot quests en hun beloningen.",
                 questBanSystem: "Discord heeft een questbansysteem ingevoerd dat je toegang tot het voltooien van quests en het claimen van beloningen tijdelijk of permanent beperkt als blijkt dat je ze via onofficiële wegen voltooit. Het aanpassen van het voltooien van quests is in strijd met hun",
                 begunPunishing: "Discord is begonnen met het straffen van gebruikers van scripts en plugins die het voltooien van quests aanpassen. Het aanpassen van het voltooien van quests is in strijd met hun",
-                dueToRateLimits: " vanwege snelheidslimieten"
+                dueToRateLimits: " vanwege snelheidslimieten",
+                showHiddenQuests: "Verborgen Quests tonen"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "WebScreenShareFixes",
-            description: "Verwijdert de bitratelimiet van 2500kbps op Chromium- en Vesktop-clients, schakelt stereo-streamaudio met een hogere bitrate in, verhoogt de startbitrate van streams, gebruikt hardwarematige H264-codering en lost eindeloos stijgend CPU-gebruik tijdens schermdelen op.",
+            description: "Verwijdert de bitratelimiet van 2500 kbps in Chromium- en Vesktop-clients, schakelt stereo-streamaudio met een hogere bitrate in, verhoogt de startbitrate van streams, gebruikt hardware-H264-codering, verhelpt eindeloos stijgend CPU-gebruik tijdens schermdelen en voorkomt lokale audioweergave tijdens het genereren van miniaturen.",
             option: {
                 experimentalAV1Support: {
                     label: "Experimentele AV1-ondersteuning",

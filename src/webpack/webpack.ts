@@ -23,7 +23,7 @@ import { ModuleExports, ModuleFactory, WebpackRequire } from "@plexcord/discord-
 import { makeLazy, proxyLazy } from "@utils/lazy";
 import { LazyComponent } from "@utils/lazyReact";
 import { Logger } from "@utils/Logger";
-import { canonicalizeMatch, escapeRegExp } from "@utils/patches";
+import { canonicalizeMatch, escapeRegExp, wrapFactorySource } from "@utils/patches";
 
 import type { AnyModuleFactory, AnyWebpackRequire } from "./types";
 
@@ -855,10 +855,7 @@ export function extract(moduleId: PropertyKey) {
     const originalFactory = wreq.m[moduleId];
     if (!originalFactory) return null;
 
-    const originalFactoryCode = String(originalFactory);
-    const isArrowFunction = originalFactoryCode.startsWith("(");
-
-    const wrappedCode = "0," + (!isArrowFunction ? "function" : "") + originalFactoryCode.slice(originalFactoryCode.indexOf("("));
+    const wrappedCode = wrapFactorySource(String(originalFactory));
     const code = `
 // [EXTRACTED] WebpackModule${String(moduleId)}
 // WARNING: This module was extracted to be more easily readable.

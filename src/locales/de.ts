@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "Mindestfenstergröße deaktivieren",
                 description: "Ermöglicht es, das Fenster auf jede Größe zu ändern, sogar kleiner als Discords Mindestgröße"
             },
-            enableBackgroundRendering: {
-                label: "Hintergrund-Rendering aktivieren",
-                description: "Hält das App-Fenster aktuell, auch wenn es nicht vollständig im Fokus ist"
+            disableBackgroundOptimization: {
+                label: "Hintergrundoptimierung deaktivieren",
+                description: "Hält das App-Fenster aktuell, auch wenn es nicht vollständig im Fokus ist. Behebt das Entladen / Trennen von Discord"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "Patch-Helper",
-        description: "Ein Entwickler-Tool, das dir hilft, Patches für Plexcord-Plugins zu erstellen.",
         fullPatch: {
             label: "Vollständiger Patch",
-            description: "Füge hier deinen vollständigen JSON-Patch ein, um die Felder auszufüllen"
+            description: "Füge hier einen vollständigen Patch ein. Ersetzungs-Arrays werden in diesem Feld bearbeitet."
         },
         find: "Suchen",
         match: "Treffer",
         replacement: "Ersetzung",
-        preview: "Vorschau",
-        generatedCode: "Generierter Code",
         group: "Gruppe",
-        diff: "Diff",
         module: "Modul",
         compile: "Kompilieren",
         compiled: "Kompilierung erfolgreich",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "Keine Übereinstimmung gefunden. Wird dieses Modul eventuell verzögert geladen (lazy loaded)?",
             multipleMatch: "Mehrere Übereinstimmungen gefunden. Bitte verwende ein spezifischeres Suchmuster.",
-            noFind: "Feld 'Suchen' fehlt.",
-            noReplacement: "Feld 'Ersetzung' fehlt.",
-            invalidReplacement: "Feld 'Ersetzung' ist ungültig",
-            replacementMatch: "Feld 'replacement.match' fehlt",
-            replacementReplace: "Feld 'replacement.replace' fehlt",
-            replacementMustFunction: "'Ersetzung' muss eine Funktion sein"
+            replacementMustFunction: "'Ersetzung' muss eine Funktion sein",
+            invalidFind: "Erwartet einen String oder RegExp in 'find'",
+            noReplacements: "Keine Ersetzungen zum Testen",
+            replacementInvalidMatch: "Ersetzung {{index}} benötigt einen String oder RegExp als Match",
+            replacementInvalidReplace: "Ersetzung {{index}} benötigt einen String oder eine Funktion als Ersetzung",
+            noEffect: "Hatte keine Wirkung"
         },
         cheatSheet: {
-            title: "Spickzettel",
+            title: "Ersetzungssyntax",
             identifiers: "Spezielle Regex-Escape-Sequenz, die Bezeichner (Variablennamen, Klassennamen, etc.) erkennt",
             dollar: "Ein $ einfügen",
             entireMatch: "Die gesamte Übereinstimmung einfügen",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "Ersetzung als Funktion behandeln",
             description: "'Ersetzung' wird als Funktion ausgewertet, wenn dies aktiviert ist"
-        }
+        },
+        compileAll: "Alle Ersetzungen kompilieren",
+        replacementIndex: "Ersetzung {{index}}",
+        replacementPreview: "Ersetzungsvorschau",
+        diffTruncated: "Diff-Vorschau gekürzt.",
+        code: "Code"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "Jetzt neu starten",
                 cancel: "Später!"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "Lässt @time Zeitspannen wie 24m oder 2 hours und Zeiten mit Zeitzone wie UTC 02:45, 0300 GMT+2 oder Europe/Berlin 15:00 verarbeiten."
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,9 +3628,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "Füge deinem Profil eine voll anpassbare Rich Presence (Spielstatus) hinzu.",
             goTo: "Gehe zum {{portal}}, um eine Anwendung zu erstellen und die Anwendungs-ID zu erhalten.",
-            upload: "Lade Bilder im Rich Presence Tab hoch, um Bild-Keys zu erhalten.",
-            image: "Für Bild-Links lade dein Bild herunter, lade es bei {{imgur}} hoch und kopiere die Bildadresse per Rechtsklick.",
-            button: "Du siehst deine eigenen Buttons nicht in deinem Profil, aber alle anderen können sie sehen.",
+            button: "Du kannst deine eigenen Buttons in deinem Profil nicht sehen, alle anderen sehen sie aber problemlos.",
             font: "Einige Unicode-Schriftarten (𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘) können verhindern, dass der Status angezeigt wird. Nutze normale Buchstaben.",
             placeholder: "Wert eingeben",
             select: "Option wählen",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "App-ID",
-                    description: "Anwendungs-ID (erforderlich)"
+                    label: "App-ID (optional)",
+                    description: "Anwendungs-ID (optional)"
                 },
                 appName: {
                     label: "App-Name",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Aktivität aktivieren"
                 }
             },
-            toast: {
-                savedPresetName: "Voreinstellung {{name}} gespeichert.",
-                loadedPresetName: "Voreinstellung {{name}} geladen.",
-                deletedPresetSelectedpreset: "Voreinstellung {{selectedPreset}} gelöscht."
-            },
             text: {
-                presetName: "Name der Voreinstellung",
-                selectAPreset: "Voreinstellung auswählen",
                 streamLinkTwitchOr: "Stream-Link (Twitch oder YouTube, nur wenn der Aktivitätstyp Streaming ist)",
-                presets: "Voreinstellungen",
-                save: "Speichern",
-                load: "Laden",
                 delete: "Löschen",
-                noSavedPresetsYet: "Noch keine gespeicherten Voreinstellungen.",
                 showCustomRpc: "Benutzerdefinierte RPC anzeigen",
                 customRpcDisabled: "Benutzerdefinierte RPC deaktiviert",
                 theEnablePresenceSetting: "Die Einstellung „Aktivität aktivieren“ ist deaktiviert, daher wird deine Aktivität nicht angezeigt. Falls das unbeabsichtigt war, aktiviere sie unten.",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Discord-Entwicklerportal",
                 imgur: "Imgur",
                 enableActivitySharing: "Aktivitätsfreigabe aktivieren"
+            },
+            profile: {
+                newProfile: "Neues Profil",
+                deleteProfile: "Profil löschen",
+                deleteConfirm: "„{{name}}“ löschen?",
+                profile: "Profil",
+                selectProfile: "Profil auswählen",
+                unnamed: "Unbenanntes Profil",
+                addProfile: "Profil hinzufügen",
+                profileName: "Profilname",
+                rpcProfile: "RPC-Profil"
+            },
+            help: {
+                images: "Bilder",
+                imageLinkIntro: "Um einen Bildlink zu verwenden, musst du das Bild zuerst auf Imgur hochladen:",
+                imageLinkStep1: "Gehe zu {{imgur}} und lade dein Bild hoch.",
+                imageLinkStep2: "Klicke nach dem Hochladen mit der rechten Maustaste auf das Bild und wähle 'Bildadresse kopieren'.",
+                imageLinkStep3: "Verwende den kopierten Link als Bildlink.",
+                assetsIntro: "Um Anwendungs-Assets zu verwenden:",
+                assetsStep2: "Öffne den Tab 'Rich Presence' und lade deine Bilder hoch.",
+                warning: "Warnung"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "Server"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "Anzeigename",
+                avatar: "Avatar",
+                banner: "Banner",
+                profile: "Profil"
+            },
+            guild: {
+                hideNicknames: "Server-Spitznamen ausblenden",
+                preferNicknames: "Server-Spitznamen der Überschreibung vorziehen",
+                hideAvatars: "Server-Avatare ausblenden",
+                preferAvatars: "Server-Avatare der Überschreibung vorziehen",
+                hideBanners: "Server-Banner ausblenden",
+                preferBanners: "Server-Banner der Überschreibung vorziehen"
+            },
+            tag: {
+                default: "Standard",
+                app: "App",
+                official: "Offiziell",
+                server: "Server",
+                originalPoster: "Ursprünglicher Verfasser",
+                hide: "Tag ausblenden"
+            },
+            modal: {
+                resetColour: "Farbe zurücksetzen",
+                chooseImage: "Bild auswählen",
+                resetImage: "Bild zurücksetzen",
+                avatarImage: "Avatarbild",
+                bannerImage: "Bannerbild",
+                avatarPreview: "Avatar-Vorschau",
+                bannerPreview: "Banner-Vorschau",
+                avatarUrl: "Avatarbild-URL",
+                bannerUrl: "Bannerbild-URL",
+                avatarUrlPlaceholder: "Optionale Avatar-URL",
+                bannerUrlPlaceholder: "Optionale Banner-URL",
+                usernameColour: "Benutzernamenfarbe",
+                overrideRoleColour: "Server-Rollenfarben überschreiben",
+                overrideRoleColourDescription: "Die eigene Benutzernamenfarbe verwenden, auch wenn der Nutzer eine farbige Rolle hat.",
+                defaultAvatarPreview: "Vorschau des Standard-Avatars",
+                usingDefaultAvatar: "Discords Standard-Avatar wird verwendet.",
+                useDefaultAvatar: "Discords Standard-Avatar verwenden",
+                useDefaultAvatarDescription: "Den Standard-Discord-Avatar für diesen Nutzer auf jedem Server und in jeder DM anzeigen.",
+                bannerColour: "Bannerfarbe",
+                pronouns: "Pronomen",
+                pronounsPlaceholder: "Pronomen eingeben",
+                messageTag: "Nachrichten-Tag",
+                title: "Benutzer {{username}} bearbeiten",
+                resetAll: "Alles zurücksetzen",
+                save: "Speichern"
+            },
+            error: {
+                urlScheme: "Bild-URLs müssen mit http:// oder https:// beginnen.",
+                imageType: "Wähle ein PNG-, JPEG-, GIF-, WebP- oder AVIF-Bild.",
+                imageSize: "Bilder dürfen höchstens 10 MB groß sein.",
+                imageDecode: "Die ausgewählte Datei konnte nicht als Bild dekodiert werden.",
+                backupImageUrl: "Die Sicherung enthält eine ungültige Bild-URL.",
+                backupFormat: "Die Sicherung muss ein JSON-Objekt sein, das Benutzer-IDs Bildern zuordnet.",
+                backupUserId: "Die Sicherung enthält eine ungültige Benutzer-ID.",
+                backupEntry: "Jeder Sicherungseintrag muss einen Avatar oder ein Banner enthalten."
+            },
+            toast: {
+                saved: "Benutzeränderungen gespeichert."
+            },
+            backup: {
+                description: "Lokale Avatare und Banner sichern. Beim Import werden passende Bilder anhand der Benutzer-ID ersetzt.",
+                import: "Bilder importieren",
+                importedOne: "Bilder für 1 Nutzer importiert.",
+                imported: "Bilder für {{count}} Nutzer importiert.",
+                export: "Bilder exportieren"
+            },
+            cosmetics: {
+                decoration: "Avatar-Dekoration",
+                profileEffect: "Profileffekt",
+                nameplate: "Namensschild",
+                profileFrame: "Profilrahmen",
+                reset: "Zurücksetzen",
+                error: {
+                    noLink: "Füge einen Discord-Shop-Link ein oder gib eine SKU-ID ein.",
+                    shopItem: "Dieser Shop-Artikel konnte nicht geladen werden.",
+                    unsupported: "Dieser Shop-Artikel hat keine unterstützten Kosmetika.",
+                    noUserId: "Gib eine Discord-Benutzer-ID ein.",
+                    noCosmetics: "Dieser Nutzer hat keine angelegten Kosmetika zum Kopieren.",
+                    profile: "Das Profil dieses Nutzers konnte nicht geladen werden."
+                },
+                title: "Kosmetik-Überschreibungen",
+                shopTitle: "Aus dem Shop hinzufügen",
+                shopLink: "Shop-Link oder SKU-ID",
+                applyItem: "Artikel anwenden",
+                copyTitle: "Von einem Nutzer kopieren",
+                userId: "Benutzer-ID",
+                copy: "Kosmetika kopieren"
+            },
+            context: {
+                editUser: "Benutzer bearbeiten"
+            },
+            name: "EditUsers",
+            description: "Passe an, wie Nutzer in deinem Discord-Client angezeigt werden."
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "Über dem Player",
                     below: "Unter dem Player"
                 },
-                lyricsProvider: {
-                    label: "Songtext-Anbieter",
-                    description: "Woher die Songtexte geladen werden",
-                    spotify: "Spotify (Musixmatch)",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "Basis-URL der Spotify-Lyrics-API",
-                    description: "Basis-URL einer eigenen Instanz (zum Beispiel: http://localhost:8080)."
-                },
                 translateTo: {
                     label: "Übersetzen in",
                     description: "Songtexte übersetzen in - Ändern löscht bestehende Übersetzungen",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "Keine",
                     translate: "Übersetzen",
                     romanize: "Romanisieren"
-                },
-                fallbackProvider: {
-                    label: "Ausweich-Anbieter",
-                    description: "Andere Anbieter versuchen, wenn einer fehlschlägt"
                 },
                 showFailedToasts: {
                     label: "Fehlermeldungen anzeigen",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "Jetzt abschließen",
                 complete: "Abschließen ({{time}})",
                 resume: "Fortsetzen ({{time}})",
-                completed: "Abgeschlossen"
+                completed: "Abgeschlossen",
+                startingIn: "Startet in {{time}}",
+                waiting: "Warten ({{time}})"
             },
             reward: {
                 orbs: "{{status}} für {{orbQuantity}} Orbs.",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "Indikator für nicht Eingelöstes:",
                     unclaimedIndicatorTooltip: "Pille zeigt Discords Ungelesen-Markierung neben dem Quest-Button.\n\nAbzeichen zeigt die Anzahl relevanter nicht eingelöster Quest-Belohnungen.\n\nBeides zeigt Pille und Abzeichen zusammen.\n\nKeiner blendet die Indikatoren aus.",
                     badgeColor: "Abzeichenfarbe:",
-                    relevancy: "Quest-Relevanz",
-                    includedRewardTypes: "Einbezogene Belohnungstypen:",
-                    includedRewardTypesTooltip: "Nur Quests mit diesen Belohnungstypen werden bei Button-Sichtbarkeit, Abzeichenzahl und Benachrichtigungsverhalten als nicht eingelöst gezählt.",
-                    includedQuestTypes: "Einbezogene Quest-Typen:",
-                    includedQuestTypesTooltip: "Nur Quests mit diesen Aufgabentypen werden bei Button-Sichtbarkeit, Abzeichenzahl und Benachrichtigungsverhalten als nicht eingelöst gezählt.",
                     display: {
                         always: "Immer",
                         unclaimed: "Nicht eingelöst",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "Quest-Funktionalität vollständig deaktivieren:",
                     disableEverythingTooltip: "Dies deaktiviert alle Plugin-Erweiterungen, blendet die Quest-Seite und Quest-Elemente in ganz Discord aus und verhindert, dass Discord Quest-Daten abruft. Der Shop ist davon nicht betroffen, da Orbs als Zweitwährung zu eng mit ihm verknüpft sind.",
                     disableSpecific: "Bestimmte Funktionen deaktivieren:",
-                    disableSpecificTooltip: "Gesponsertes Banner ist ein bezahltes Quest-Banner oben auf der Quest-Seite.\n\nUmzugshinweise sind Hinweise, etwa auf der Entdecken-Seite, dass Quests in die DMs umgezogen sind.\n\nFreundesliste-Werbung ist eine Karte im Bereich \"Jetzt aktiv\" deiner Freundesliste, während ein Nutzer, mit dem du einen Server teilst, ein Spiel mit aktiver Quest spielt.\n\nMitgliederliste-Werbung ist ein Symbol bei Mitgliedern in der Mitgliederliste eines Servers, während sie ein Spiel mit aktiver Quest spielen.\n\nKontopanel-Werbung ist eine bezahlte Quest-Werbung über deinem Benutzerkontopanel.\n\nKontopanel-Fortschritt ist der aktive oder abgeschlossene Quest-Fortschritt über deinem Benutzerkontopanel.\n\nQuest- & Orbs-Abzeichen sind Abzeichen in Benutzerprofilen, wenn jemand mindestens eine Quest abgeschlossen bzw. das Orbs-Abzeichen gekauft hat.",
+                    disableSpecificTooltip: "Gesponsertes Banner ist ein bezahltes Quest-Banner oben auf der Quests-Seite.\n\nFreundesliste-Promo ist eine Karte, die im Bereich „Jetzt aktiv“ deiner Freundesliste angezeigt wird, während ein Nutzer, mit dem du einen Server teilst, ein Spiel mit einer aktiven Quest spielt.\n\nMitgliederliste-Promo ist ein Symbol, das bei Mitgliedern in der Mitgliederliste eines Servers angezeigt wird, während sie ein Spiel mit einer aktiven Quest spielen.\n\nKontobereich-Promo ist eine bezahlte Quest-Werbung, die über deinem Benutzerkontobereich erscheint.\n\nKontobereich-Fortschritt ist der aktive oder abgeschlossene Quest-Fortschritt, der über deinem Benutzerkontobereich angezeigt wird.\n\nQuest- & Orbs-Abzeichen sind Abzeichen in Benutzerprofilen, wenn jemand mindestens eine Quest abgeschlossen bzw. das Orbs-Abzeichen gekauft hat.",
                     disableOptions: {
                         sponsoredBanner: "Gesponsertes Banner",
-                        relocationNotices: "Umzugshinweise",
                         friendsListPromo: "Freundesliste-Werbung",
                         membersListPromo: "Mitgliederliste-Werbung",
                         accountPanelPromo: "Kontopanel-Werbung",
@@ -8567,11 +8660,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                     resumeInterrupted: "Unterbrochene Auto-Abschlüsse nach Neuladen oder Neustart fortsetzen:",
                     resumeInterruptedTooltip: "Diese Einstellung setzt durch Neuladen oder Neustarts unterbrochene Auto-Abschlüsse automatisch fort, einschließlich des erneuten Einreihens von Quests, die in der Warteschlange standen, aber noch nicht begonnen hatten.",
                     autoProcess: "Kompatible Quests automatisch für den Auto-Abschluss verarbeiten:",
-                    autoProcessTooltip: "Schließt berechtigte, nicht eingelöste, nicht ignorierte und nicht abgelaufene Quests ab, die von deinen Belohnungs- und Quest-Typ-Filtern erfasst und erkannt werden, während Discord läuft. Nur unten aktivierte, unterstützte Aufgabentypen werden einbezogen.\n\nMeldet sich automatisch bei kompatiblen Quests an, bevor sie für den Auto-Abschluss eingereiht werden. Wartet bekannte Rate-Limit-Abklingzeiten ab. Stoppt bei unbekannten Fehlern, Rate-Limits ohne Wiederholungsverzögerung oder wiederholten Anmeldefehlern.",
+                    autoProcessTooltip: "Schließt berechtigte, sichtbare, nicht eingelöste, nicht ignorierte und nicht abgelaufene Quests ab, die erkannt werden, während Discord läuft. Nur unten aktivierte, unterstützte Belohnungs- und Aufgabenkombinationen werden berücksichtigt.\n\nTritt kompatiblen Quests automatisch bei, bevor sie für den Auto-Abschluss eingereiht werden. Wartet bekannte Rate-Limit-Abklingzeiten ab. Stoppt bei unbekannten Fehlern, Rate-Limits ohne Wiederholungsverzögerung oder wiederholten Beitrittsfehlern.",
                     autoEnroll: "Automatisch bei kompatiblen Quests anmelden.",
-                    autoEnrollTooltip: "Meldet sich bei berechtigten, nicht eingelösten, nicht ignorierten und nicht abgelaufenen Quests an, die von deinen Belohnungs- und Quest-Typ-Filtern erfasst und erkannt werden, während Discord läuft.\n\nMeldet sich bei Quests an, ohne sie für den Auto-Abschluss einzureihen. Wartet bekannte Rate-Limit-Abklingzeiten ab. Stoppt bei unbekannten Fehlern, Rate-Limits ohne Wiederholungsverzögerung oder wiederholten Anmeldefehlern.",
-                    autoCompleteTypes: "Bestimmte Quest-Typen automatisch abschließen:",
-                    autoCompleteTypesTooltip: "\"Video auf Mobilgerät ansehen\"-Quests funktionieren nur bei mobilen Quests, für die man sich auf dem Desktop anmelden kann. Ist die Anmeldung auf Mobilgeräte beschränkt, musst du dich zuerst auf deinem Mobilgerät anmelden, bevor du zum Desktop zurückkehrst und deine Quests aktualisierst.\n\nAlle videobezogenen Quests senden normalerweise einen Stacktrace mit den Fortschrittsberichten. Discord wüsste also genau, welche Funktionen aufgerufen wurden, und kann prüfen, ob die eigenen Funktionen den Fortschritt ausgelöst haben. Questify entfernt diesen Stacktrace, aber sein Fehlen ist genauso verräterisch wie sein Vorhandensein.\n\n\"Auf Desktop spielen\", \"Auf PlayStation spielen\", \"Auf Xbox spielen\", \"Aktivität spielen\" und \"Erfolg in Aktivität\"-Quests sind aufgrund einer Einschränkung von Discord nur in offiziellen Desktop-Clients verfügbar. Drittanbieter-Clients wie Web-Erweiterungen, Plextron und andere unterstützen den Auto-Abschluss dieser Quest-Typen nicht.\n\nAlle spielbezogenen Quests senden normalerweise einen Spiel-Fingerabdruck mit den Heartbeat-Berichten. Discord kann so mit Daten von Zehntausenden Nutzern feststellen, ob andere Nutzer wahrscheinlich ein echtes Spiel verwenden oder die ausführbare Datei emulieren. Es gibt keine vernünftige Methode, diesen Wert zu fälschen, daher lässt Questify ihn leer, aber sein Fehlen ist genauso verräterisch wie eine schlechte Fälschung.\n\nDer Auto-Abschluss startet über die Quest-Buttons auf der Quest-Seite oder über die automatische Verarbeitung. Quests werden in der Reihenfolge abgeschlossen, in der sie eingereiht wurden, sofern oben nicht der gleichzeitige Abschluss aktiviert ist.\n\nDas automatische Abschließen von Quests ist die riskanteste verfügbare gefährliche Einstellung. Aktiviere sie auf eigenes Risiko."
+                    autoEnrollTooltip: "Tritt berechtigten, sichtbaren, nicht eingelösten, nicht ignorierten und nicht abgelaufenen Quests bei, die erkannt werden, während Discord läuft.\n\nTritt Quests bei, ohne sie für den Auto-Abschluss einzureihen. Wartet bekannte Rate-Limit-Abklingzeiten ab. Stoppt bei unbekannten Fehlern, Rate-Limits ohne Wiederholungsverzögerung oder wiederholten Beitrittsfehlern.",
+                    autoCompleteTypes: "Quests mit diesen Belohnungs- und Aufgabenkombinationen automatisch abschließen:",
+                    autoCompleteTypesTooltip: "„Video auf Mobilgerät ansehen“-Quests funktionieren nur bei mobilen Quests, denen man am Desktop beitreten kann. Ist eine Quest auf den Beitritt per Mobilgerät beschränkt, musst du ihr zuerst auf deinem Mobilgerät beitreten, bevor du zum Desktop zurückkehrst und deine Quests aktualisierst.\n\nAlle videobezogenen Quests senden mit den Fortschrittsberichten normalerweise einen Stack-Trace. Discord wüsste also genau, welche Funktionen aufgerufen wurden, und kann prüfen, ob die eigenen Funktionen den Fortschritt ausgelöst haben. Questify entfernt diesen Stack-Trace, aber sein Fehlen ist genauso aufschlussreich wie seine Anwesenheit.\n\n„Auf Desktop spielen“-, „Auf PlayStation spielen“-, „Auf Xbox spielen“-, „Aktivität spielen“- und „Erfolg in Aktivität“-Quests sind aufgrund einer Einschränkung von Discord nur in offiziellen Desktop-Clients verfügbar. Drittanbieter-Clients wie Web-Erweiterungen, Plextron und andere unterstützen den Auto-Abschluss dieser Quest-Typen nicht.\n\nAlle spielbezogenen Quests senden mit den Heartbeat-Berichten normalerweise einen Spiel-Fingerabdruck. Discord kann also anhand der Daten von zehntausenden Nutzern feststellen, ob andere Nutzer wahrscheinlich ein echtes Spiel verwenden oder die ausführbare Datei emulieren. Es gibt keine sinnvolle Methode, diesen Wert zu fälschen, daher lässt Questify ihn leer, aber sein Fehlen ist genauso aufschlussreich wie ein schlecht gefälschter Wert.\n\nAusgewählte Belohnungs- und Aufgabenkombinationen gelten sowohl für manuell eingereihte als auch für automatisch gestartete Quests. Der Auto-Abschluss startet über Quest-Buttons auf der Quests-Seite oder über die automatische Verarbeitung. Quests werden in der Reihenfolge ihrer Einreihung abgeschlossen, außer der gleichzeitige Abschluss ist oben aktiviert.\n\nDas automatische Abschließen von Quests ist die riskanteste gefährliche Einstellung. Aktiviere sie auf eigenes Risiko.",
+                    stagger: "Nacheinander automatisch abgeschlossene Quests mit 5s–3m Verzögerung staffeln:",
+                    staggerTooltip: "Wartet nach Abschluss einer Quest eine zufällige Zeit zwischen 5 Sekunden und 3 Minuten, bevor die nächste eingereihte Quest startet.\n\nDiese Einstellung gilt nur für den sequenziellen Auto-Abschluss und hat keine Wirkung, wenn der gleichzeitige Abschluss unten aktiviert ist.",
+                    autoCompleteTypesPlaceholder: "Belohnungs- und Aufgabenkombinationen suchen..."
                 },
                 questNotifications: {
                     title: "Quest-Benachrichtigungen",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "Benachrichtigung anzeigen, wenn neue Quests entdeckt werden:",
                     soundOnNew: "Ton abspielen, wenn neue Quests entdeckt werden:",
                     notifyOnNewExcluded: "Benachrichtigung anzeigen, wenn neue ausgeschlossene Quests entdeckt werden:",
-                    notifyOnNewExcludedTooltip: "Einige Quests sind aufgrund von Regions- oder Plattformbeschränkungen von deiner Liste verfügbarer Quests ausgeschlossen.\n\nWenn aktiviert, ruft Questify deren Quest-Konfigurationen ab, wendet deine Filter für Quest- und Belohnungstypen an, gibt die aufgelösten Daten ausgeschlossener Quests in der Konsole aus und zeigt eine separate Benachrichtigung für passende ausgeschlossene Quests.",
+                    notifyOnNewExcludedTooltip: "Einige Quests sind aufgrund von Regions- oder Plattformbeschränkungen aus deiner Liste verfügbarer Quests ausgeschlossen.\n\nWenn aktiviert, ruft Questify deren Quest-Konfigurationen ab, wendet deine Quest-Relevanz-Filter an, gibt die ermittelten Daten ausgeschlossener Quests in der Konsole aus und zeigt eine separate Benachrichtigung für passende ausgeschlossene Quests an.",
                     soundOnNewExcluded: "Ton abspielen, wenn neue ausgeschlossene Quests entdeckt werden:",
-                    soundOnNewExcludedTooltip: "Einige Quests sind aufgrund von Regions- oder Plattformbeschränkungen von deiner Liste verfügbarer Quests ausgeschlossen.\n\nWenn ein Ton ausgewählt ist, ruft Questify deren Quest-Konfigurationen ab, wendet deine Filter für Quest- und Belohnungstypen an, gibt die aufgelösten Daten ausgeschlossener Quests in der Konsole aus und spielt diesen Ton für passende ausgeschlossene Quests ab.",
+                    soundOnNewExcludedTooltip: "Einige Quests sind aufgrund von Regions- oder Plattformbeschränkungen aus deiner Liste verfügbarer Quests ausgeschlossen.\n\nWenn ein Ton ausgewählt ist, ruft Questify deren Quest-Konfigurationen ab, wendet deine Quest-Relevanz-Filter an, gibt die ermittelten Daten ausgeschlossener Quests in der Konsole aus und spielt diesen Ton für passende ausgeschlossene Quests ab.",
                     fetchInterval: "Quest-Abrufintervall:",
                     fetchIntervalTooltip: "Discord ruft Quests nur beim Laden und beim Besuch der Quest-Seite ab.\n\nDieses Intervall ruft Quests regelmäßig ab, solange der Client geöffnet bleibt, damit Quest-Button-Indikatoren und Hinweise auf neue Quests den ganzen Tag aktuell bleiben.\n\nDies läuft nur, wenn es aktiviert ist und die Quest-Button- oder Quest-Benachrichtigungseinstellungen so konfiguriert sind, dass ein regelmäßiger Abruf sinnvoll ist.",
                     disabled: "DEAKTIVIERT",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "Wenn deaktiviert, öffnet sich die Quest-Seite jedes Mal mit der Questify-Sortierung.",
                     rememberFilters: "Gewählte Filter der Quest-Seite merken:",
                     rememberFiltersTooltip: "Wenn deaktiviert, öffnet sich die Quest-Seite jedes Mal ohne Aufgaben- oder Belohnungsfilter."
+                },
+                questRelevancy: {
+                    termsTooltip: "Trenne Begriffe mit Kommas. Groß-/Kleinschreibung wird ignoriert.\n\nOptionale strikte Präfixe beschränken einen Begriff auf ein Feld:\nname: oder quest: prüft den Quest-Namen.\ngame: oder title: prüft den Spieltitel.\npub: oder publisher: prüft den Spiel-Publisher.\n\nBegriffe ohne passendes Präfix prüfen alle drei Felder.",
+                    title: "Quest-Relevanz",
+                    description: "Filtere, welche Quests für verschiedene Questify-Einstellungen berücksichtigt werden. Eingereihte, automatisch abschließende, abgeschlossene oder bereits begonnene Quests sind von diesen Filtern ausgenommen.",
+                    preventNotifications: "Benachrichtigungen verhindern",
+                    hideQuests: "Quests ausblenden",
+                    preventCombinations: "Quests mit den ausgewählten Belohnungs- und Aufgabenkombinationen werden von Quest-Button-Sichtbarkeit, Abzeichenzähler und Benachrichtigungen über neue Quests ignoriert.",
+                    preventTerms: "Quests, deren Quest-Name, Spieltitel oder Publisher einen dieser Begriffe enthält, werden von Quest-Button-Sichtbarkeit, Abzeichenzähler und Benachrichtigungen über neue Quests ignoriert.",
+                    hiddenCombinations: "Quests mit den ausgewählten Belohnungs- und Aufgabenkombinationen werden auf der Quests-Seite ausgeblendet und von allen Questify-Einstellungen ignoriert, einschließlich Benachrichtigungen und Auto-Abschluss.",
+                    hiddenTerms: "Quests, deren Quest-Name, Spieltitel oder Publisher einen dieser Begriffe enthält, werden auf der Quests-Seite ausgeblendet und von allen Questify-Einstellungen ignoriert, einschließlich Benachrichtigungen und Auto-Abschluss.",
+                    termsPlaceholder: "Trenne Begriffe mit Kommas. Groß-/Kleinschreibung wird ignoriert."
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "Alles deaktivieren",
                     description: "Deaktiviert alle Quest-Funktionen."
-                },
-                disableRelocationNotices: {
-                    label: "Umzugshinweise deaktivieren",
-                    description: "Deaktiviert Quest-Umzugshinweise auf der Entdecken-Seite."
                 },
                 disableSponsoredBanner: {
                     label: "Gesponsertes Banner deaktivieren",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "Quests gleichzeitig automatisch abschließen",
-                    description: "Schließt Quests gleichzeitig statt nacheinander ab."
+                    description: "Quests gleichzeitig statt nacheinander automatisch abschließen."
                 },
                 completeVideoQuestsQuicker: {
                     label: "Video-Quests schneller abschließen",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "Quest-Typen für Auto-Abschluss",
-                    description: "Welche Quest-Typen im Hintergrund automatisch abgeschlossen werden."
+                    description: "Welche Belohnungs- und Aufgabenkombinationen automatisch abgeschlossen werden sollen."
                 },
                 questButton: {
                     label: "Quest-Button",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Quest-Button-Anzeige",
                     description: "Welche Anzeigeart für den Quest-Button in der Serverliste verwendet wird."
-                },
-                questButtonIncludedTypes: {
-                    label: "Einbezogene Typen des Quest-Buttons",
-                    description: "Welche Belohnungs- und Quest-Typen bei der Anzeige der Quest-Anzahl auf dem Quest-Button berücksichtigt werden."
                 },
                 questButtonIndicator: {
                     label: "Quest-Button-Indikator",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "Quests automatisch abschließen",
                     description: "Meldet sich bei erfolgreichen Abrufen automatisch bei berechtigten verfügbaren Quests mit unterstützten und aktivierten Aufgabentypen an und schließt sie ab, während Discord läuft."
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "Sequenzielle Auto-Abschlüsse staffeln",
+                    description: "Nacheinander automatisch abgeschlossene Quests mit 5s–3m Verzögerung staffeln."
+                },
+                questRelevancy: {
+                    label: "Quest-Relevanz",
+                    description: "Filtere, welche Quests für verschiedene Questify-Einstellungen berücksichtigt werden."
+                },
+                preventNotificationCombinations: {
+                    label: "Kombinationen ohne Benachrichtigung",
+                    description: "Belohnungs- und Aufgabenkombinationen, die von Quest-Button-Sichtbarkeit, Abzeichenzähler und Benachrichtigungen über neue Quests ignoriert werden."
+                },
+                preventNotificationTerms: {
+                    label: "Begriffe ohne Benachrichtigung",
+                    description: "Kommagetrennte Begriffe, die von Quest-Button-Sichtbarkeit, Abzeichenzähler und Benachrichtigungen über neue Quests ignoriert werden."
+                },
+                hiddenQuestCombinations: {
+                    label: "Ausgeblendete Quest-Kombinationen",
+                    description: "Belohnungs- und Aufgabenkombinationen, die auf der Quests-Seite ausgeblendet und von allen Questify-Einstellungen ignoriert werden."
+                },
+                hiddenQuestTerms: {
+                    label: "Ausgeblendete Quest-Begriffe",
+                    description: "Kommagetrennte Begriffe, die auf der Quests-Seite ausgeblendet und von allen Questify-Einstellungen ignoriert werden."
                 }
             },
             text: {
                 clearQuestQueue: "Quest-Warteschlange leeren",
-                hideIncompleteQuestsWith: "Unvollständige Quests mit Status „nicht eingelöst“ oder „ignoriert“ ausblenden, wenn auf dieser Plattform keine Auto-Abschluss-Aufgabe unterstützt und im Quest-Typen-Dropdown aktiviert ist. Eingelöste, abgelaufene und abgeschlossene Quests sind ausgenommen. Nutze die Optionen „Statusreihenfolge ausgeblendet“, um diese Quests auszublenden.",
+                hideIncompleteQuestsWith: "Unvollständige Quests mit Status „nicht eingelöst“ oder „ignoriert“ ausblenden, wenn auf dieser Plattform keine Belohnungs- und Aufgabenkombination unterstützt und im Auto-Abschluss-Dropdown aktiviert ist. Eingelöste, abgelaufene, abgeschlossene, eingereihte, automatisch abschließende und begonnene Quests sind ausgenommen. Verwende die Optionen „Status-Reihenfolge ausgeblendet“, um diese Quests auszublenden.",
                 discordForcesYouTo: "Discord zwingt dich, den Client im Vordergrund zu haben, damit Video-Quests ihr Video abspielen.",
                 hideNonAutoCompletable: "Nicht automatisch abschließbare Quests ausblenden:",
                 preventVideoQuestsFrom: "Verhindern, dass Video-Quests bei Fokusverlust pausieren:",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "Die Strafe besteht aus einem vorübergehenden oder dauerhaften Verlust des Zugangs zu Quests und deren Belohnungen.",
                 questBanSystem: "Discord hat ein Quest-Sperrsystem eingeführt, das deinen Zugang zum Abschließen von Quests und zum Einlösen ihrer Belohnungen vorübergehend oder dauerhaft einschränkt, wenn du sie auf inoffiziellem Weg abschließt. Das Verändern des Quest-Abschlusses verstößt gegen ihre",
                 begunPunishing: "Discord hat begonnen, Nutzer von Skripten und Plugins zu bestrafen, die den Abschluss von Quests verändern. Das Verändern des Quest-Abschlusses verstößt gegen ihre",
-                dueToRateLimits: " aufgrund von Ratenbegrenzungen"
+                dueToRateLimits: " aufgrund von Ratenbegrenzungen",
+                showHiddenQuests: "Ausgeblendete Quests anzeigen"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "WebScreenShareFixes",
-            description: "Entfernt die 2500-kbps-Bitratenbegrenzung bei Chromium- und Vesktop-Clients, aktiviert Stereo-Stream-Audio mit höherer Bitrate, erhöht die Startbitrate von Streams, nutzt Hardware-H264-Kodierung und behebt endlos steigende CPU-Auslastung beim Bildschirmteilen.",
+            description: "Entfernt die 2500-kbps-Bitratenbegrenzung in Chromium- und Vesktop-Clients, aktiviert Stereo-Stream-Audio mit höherer Bitrate, erhöht die Start-Bitrate von Streams, nutzt H264-Hardwarekodierung, behebt endlos steigende CPU-Auslastung beim Bildschirmteilen und verhindert lokale Audiowiedergabe bei der Vorschaubild-Erstellung.",
             option: {
                 experimentalAV1Support: {
                     label: "Experimenteller AV1-Support",

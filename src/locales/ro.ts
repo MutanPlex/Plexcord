@@ -82,9 +82,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 label: "Dezactivează dimensiunea minimă a ferestrei",
                 description: "Îți permite să redimensionezi fereastra la orice mărime, chiar mai mică decât minimul Discord"
             },
-            enableBackgroundRendering: {
-                label: "Activează randarea în fundal",
-                description: "Menține fereastra aplicației actualizată chiar și atunci când nu este complet în focus"
+            disableBackgroundOptimization: {
+                label: "Dezactivează optimizarea în fundal",
+                description: "Menține fereastra aplicației actualizată chiar și când nu este complet în focus. Rezolvă descărcarea / deconectarea Discord"
             }
         },
         quickActions: {
@@ -451,18 +451,14 @@ const translations: MatchStructure<typeof enTranslations> = {
 
     patchHelper: {
         title: "Ajutor Patch",
-        description: "Un instrument pentru dezvoltatori care te ajută să creezi patch-uri pentru plugin-urile Plexcord.",
         fullPatch: {
             label: "Patch Complet",
-            description: "Lipește patch-ul JSON complet aici pentru a completa câmpurile"
+            description: "Lipește aici un patch complet. Array-urile de înlocuiri se editează în acest câmp."
         },
         find: "Caută",
         match: "Potrivire",
         replacement: "Înlocuire",
-        preview: "Previzualizare",
-        generatedCode: "Cod Generat",
         group: "Grup",
-        diff: "Diferență (Diff)",
         module: "Modul",
         compile: "Compilează",
         compiled: "Compilare Reușită",
@@ -473,15 +469,15 @@ const translations: MatchStructure<typeof enTranslations> = {
         error: {
             noMatch: "Nicio potrivire găsită. Acest modul este cumva încărcat prin lazy loading?",
             multipleMatch: "S-au găsit mai multe potriviri. Te rugăm să folosești un model de căutare mai specific.",
-            noFind: "Câmpul 'Caută' lipsește.",
-            noReplacement: "Câmpul 'Înlocuire' lipsește.",
-            invalidReplacement: "Câmpul 'Înlocuire' este invalid",
-            replacementMatch: "Câmpul 'replacement.match' lipsește",
-            replacementReplace: "Câmpul 'replacement.replace' lipsește",
-            replacementMustFunction: "'Înlocuirea' trebuie să fie o funcție"
+            replacementMustFunction: "'Înlocuirea' trebuie să fie o funcție",
+            invalidFind: "Se aștepta un șir sau RegExp în 'find'",
+            noReplacements: "Nicio înlocuire de testat",
+            replacementInvalidMatch: "Înlocuirea {{index}} are nevoie de un șir sau RegExp ca potrivire",
+            replacementInvalidReplace: "Înlocuirea {{index}} are nevoie de un șir sau o funcție ca înlocuire",
+            noEffect: "Nu a avut niciun efect"
         },
         cheatSheet: {
-            title: "Listă Rapidă (Cheat Sheet)",
+            title: "Sintaxa înlocuirii",
             identifiers: "Secvență escape regex specială care se potrivește cu identificatori (nume variabile, clase, etc.)",
             dollar: "Inserează un $",
             entireMatch: "Inserează întreaga potrivire",
@@ -493,7 +489,12 @@ const translations: MatchStructure<typeof enTranslations> = {
         replacementEval: {
             label: "Tratează Înlocuirea ca funcție",
             description: "'Înlocuirea' va fi evaluată ca o funcție dacă acest lucru este activat"
-        }
+        },
+        compileAll: "Compilează toate înlocuirile",
+        replacementIndex: "Înlocuirea {{index}}",
+        replacementPreview: "Previzualizare înlocuire",
+        diffTruncated: "Previzualizarea diff a fost trunchiată.",
+        code: "Cod"
     },
 
     sync: {
@@ -1781,6 +1782,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 confirm: "Repornește acum",
                 cancel: "Mai târziu!"
             }
+        },
+        betterTimeMention: {
+            name: "BetterTimeMention",
+            description: "Permite ca @time să accepte durate precum 24m sau 2 hours și ore cu fus orar precum UTC 02:45, 0300 GMT+2 sau Europe/Berlin 15:00."
         },
         betterUploadButton: {
             name: "BetterUploadButton",
@@ -3623,9 +3628,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             name: "CustomRPC",
             description: "Adaugă un Rich Presence (stare de joc) complet personalizabil profilului tău Discord",
             goTo: "Mergi la {{portal}} pentru a crea o aplicație și a obține ID-ul aplicației.",
-            upload: "Încarcă imagini în fila Rich Presence pentru a obține cheile de imagine.",
-            image: "Dacă vrei să folosești un link de imagine, descarc-o și reîncarc-o pe {{imgur}}, apoi obține linkul dând click dreapta și selectând 'Copy image address'.",
-            button: "Nu îți poți vedea propriile butoane pe profil, dar toți ceilalți le pot vedea normal.",
+            button: "Nu îți poți vedea propriile butoane pe profil, dar toți ceilalți le văd fără probleme.",
             font: "Unele caractere unicode ciudate ('fonturi' 𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘) pot face ca prezența să nu apară, încearcă litere normale.",
             placeholder: "Introdu o valoare",
             select: "Selectează o opțiune",
@@ -3649,8 +3652,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             option: {
                 appId: {
-                    label: "ID Aplicație",
-                    description: "ID-ul aplicației (obligatoriu)"
+                    label: "ID aplicație (opțional)",
+                    description: "ID-ul aplicației (opțional)"
                 },
                 appName: {
                     label: "Nume Aplicație",
@@ -3754,20 +3757,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Activează prezența"
                 }
             },
-            toast: {
-                savedPresetName: "Presetarea {{name}} a fost salvată.",
-                loadedPresetName: "Presetarea {{name}} a fost încărcată.",
-                deletedPresetSelectedpreset: "Presetarea {{selectedPreset}} a fost ștearsă."
-            },
             text: {
-                presetName: "Numele presetării",
-                selectAPreset: "Selectează o presetare",
                 streamLinkTwitchOr: "Link de stream (Twitch sau YouTube, doar dacă tipul activității este Streaming)",
-                presets: "Presetări",
-                save: "Salvează",
-                load: "Încarcă",
                 delete: "Șterge",
-                noSavedPresetsYet: "Încă nu există presetări salvate.",
                 showCustomRpc: "Afișează RPC personalizat",
                 customRpcDisabled: "RPC personalizat dezactivat",
                 theEnablePresenceSetting: "Setarea „Activează prezența” este dezactivată, așa că prezența ta nu va fi afișată. Dacă nu a fost intenționat, activeaz-o mai jos.",
@@ -3775,6 +3767,27 @@ const translations: MatchStructure<typeof enTranslations> = {
                 discordDeveloperPortal: "Portalul pentru dezvoltatori Discord",
                 imgur: "Imgur",
                 enableActivitySharing: "Activează partajarea activității"
+            },
+            profile: {
+                newProfile: "Profil nou",
+                deleteProfile: "Șterge profilul",
+                deleteConfirm: "Ștergi „{{name}}”?",
+                profile: "Profil",
+                selectProfile: "Selectează un profil",
+                unnamed: "Profil fără nume",
+                addProfile: "Adaugă profil",
+                profileName: "Numele profilului",
+                rpcProfile: "Profil RPC"
+            },
+            help: {
+                images: "Imagini",
+                imageLinkIntro: "Pentru a folosi un link de imagine, trebuie mai întâi să o încarci pe Imgur:",
+                imageLinkStep1: "Accesează {{imgur}} și încarcă imaginea.",
+                imageLinkStep2: "După încărcare, dă clic dreapta pe imagine și apasă 'Copiază adresa imaginii'.",
+                imageLinkStep3: "Folosește linkul copiat ca link de imagine.",
+                assetsIntro: "Pentru a folosi resursele aplicației:",
+                assetsStep2: "Mergi la fila 'Rich Presence' și încarcă imaginile.",
+                warning: "Avertisment"
             }
         },
         customSounds: {
@@ -4489,6 +4502,104 @@ const translations: MatchStructure<typeof enTranslations> = {
                     server: "server"
                 }
             }
+        },
+        editUsers: {
+            tab: {
+                name: "Nume afișat",
+                avatar: "Avatar",
+                banner: "Banner",
+                profile: "Profil"
+            },
+            guild: {
+                hideNicknames: "Ascunde poreclele de server",
+                preferNicknames: "Preferă poreclele de server în locul suprascrierii",
+                hideAvatars: "Ascunde avatarurile de server",
+                preferAvatars: "Preferă avatarurile de server în locul suprascrierii",
+                hideBanners: "Ascunde bannerele de server",
+                preferBanners: "Preferă bannerele de server în locul suprascrierii"
+            },
+            tag: {
+                default: "Implicit",
+                app: "Aplicație",
+                official: "Oficial",
+                server: "Server",
+                originalPoster: "Autorul original",
+                hide: "Ascunde eticheta"
+            },
+            modal: {
+                resetColour: "Resetează culoarea",
+                chooseImage: "Alege imaginea",
+                resetImage: "Resetează imaginea",
+                avatarImage: "Imagine avatar",
+                bannerImage: "Imagine banner",
+                avatarPreview: "Previzualizare avatar",
+                bannerPreview: "Previzualizare banner",
+                avatarUrl: "URL imagine avatar",
+                bannerUrl: "URL imagine banner",
+                avatarUrlPlaceholder: "URL avatar opțional",
+                bannerUrlPlaceholder: "URL banner opțional",
+                usernameColour: "Culoarea numelui de utilizator",
+                overrideRoleColour: "Suprascrie culorile rolurilor de server",
+                overrideRoleColourDescription: "Folosește culoarea personalizată a numelui chiar dacă utilizatorul are un rol colorat.",
+                defaultAvatarPreview: "Previzualizare avatar implicit",
+                usingDefaultAvatar: "Se folosește avatarul implicit Discord.",
+                useDefaultAvatar: "Folosește avatarul implicit Discord",
+                useDefaultAvatarDescription: "Afișează avatarul implicit Discord pentru acest utilizator pe fiecare server și în fiecare DM.",
+                bannerColour: "Culoarea bannerului",
+                pronouns: "Pronume",
+                pronounsPlaceholder: "Introdu pronumele",
+                messageTag: "Etichetă mesaj",
+                title: "Editează utilizatorul {{username}}",
+                resetAll: "Resetează tot",
+                save: "Salvează"
+            },
+            error: {
+                urlScheme: "URL-urile imaginilor trebuie să înceapă cu http:// sau https://.",
+                imageType: "Alege o imagine PNG, JPEG, GIF, WebP sau AVIF.",
+                imageSize: "Imaginile trebuie să aibă cel mult 10 MB.",
+                imageDecode: "Fișierul selectat nu a putut fi decodat ca imagine.",
+                backupImageUrl: "Copia de rezervă conține un URL de imagine nevalid.",
+                backupFormat: "Copia de rezervă trebuie să fie un obiect JSON care asociază ID-uri de utilizator cu imagini.",
+                backupUserId: "Copia de rezervă conține un ID de utilizator nevalid.",
+                backupEntry: "Fiecare intrare din copia de rezervă trebuie să conțină un avatar sau un banner."
+            },
+            toast: {
+                saved: "Modificările utilizatorului au fost salvate."
+            },
+            backup: {
+                description: "Fă o copie de rezervă a avatarurilor și bannerelor locale. Importul înlocuiește imaginile corespunzătoare după ID-ul utilizatorului.",
+                import: "Importă imagini",
+                importedOne: "Au fost importate imagini pentru 1 utilizator.",
+                imported: "Au fost importate imagini pentru {{count}} utilizatori.",
+                export: "Exportă imagini"
+            },
+            cosmetics: {
+                decoration: "Decorațiune avatar",
+                profileEffect: "Efect de profil",
+                nameplate: "Plăcuță de nume",
+                profileFrame: "Ramă de profil",
+                reset: "Resetează",
+                error: {
+                    noLink: "Lipește un link de distribuire din Magazinul Discord sau introdu un ID SKU.",
+                    shopItem: "Nu s-a putut încărca acel articol din magazin.",
+                    unsupported: "Acel articol din magazin nu are elemente cosmetice acceptate.",
+                    noUserId: "Introdu un ID de utilizator Discord.",
+                    noCosmetics: "Acel utilizator nu are elemente cosmetice echipate de copiat.",
+                    profile: "Nu s-a putut încărca profilul acelui utilizator."
+                },
+                title: "Suprascrieri cosmetice",
+                shopTitle: "Adaugă din magazin",
+                shopLink: "Link magazin sau ID SKU",
+                applyItem: "Aplică articolul",
+                copyTitle: "Copiază de la un utilizator",
+                userId: "ID utilizator",
+                copy: "Copiază elementele cosmetice"
+            },
+            context: {
+                editUser: "Editează utilizatorul"
+            },
+            name: "EditUsers",
+            description: "Personalizează cum apar utilizatorii în clientul tău Discord."
         },
         elementHighlighter: {
             name: "ElementHighlighter",
@@ -7559,16 +7670,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     above: "Deasupra player-ului",
                     below: "Sub player"
                 },
-                lyricsProvider: {
-                    label: "Furnizor versuri",
-                    description: "Sursa de unde sunt preluate versurile",
-                    spotify: "Spotify (Musixmatch)",
-                    LRCLIB: "LRCLIB"
-                },
-                spotifyLyricsApiUrl: {
-                    label: "URL de bază API versuri Spotify",
-                    description: "URL de bază al unei instanțe personalizate (de exemplu: http://localhost:8080)."
-                },
                 translateTo: {
                     label: "Tradu în",
                     description: "Tradu versurile în limba selectată - Schimbarea acestei setări va șterge traducerile existente",
@@ -7580,10 +7681,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     none: "Niciuna",
                     translate: "Tradu",
                     romanize: "Romanizează (Romanise)"
-                },
-                fallbackProvider: {
-                    label: "Furnizor de rezervă",
-                    description: "Când un furnizor de versuri eșuează, încearcă alți furnizori"
                 },
                 showFailedToasts: {
                     label: "Arată notificări la eșec",
@@ -8420,7 +8517,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 completeNow: "Finalizează acum",
                 complete: "Finalizează ({{time}})",
                 resume: "Reia ({{time}})",
-                completed: "Finalizat"
+                completed: "Finalizat",
+                startingIn: "Începe în {{time}}",
+                waiting: "Se așteaptă ({{time}})"
             },
             reward: {
                 orbs: "{{status}} pentru {{orbQuantity}} Orbs.",
@@ -8503,11 +8602,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                     unclaimedIndicator: "Indicator nerevendicate:",
                     unclaimedIndicatorTooltip: "Pastilă afișează marcajul de necitit al Discord lângă butonul Quest.\n\nInsignă afișează numărul de recompense Quest relevante nerevendicate.\n\nAmbele afișează pastila și insigna împreună.\n\nNiciunul ascunde indicatorii.",
                     badgeColor: "Culoarea insignei:",
-                    relevancy: "Relevanța Quest-urilor",
-                    includedRewardTypes: "Tipuri de recompense incluse:",
-                    includedRewardTypesTooltip: "Consideră nerevendicate doar Quest-urile cu aceste tipuri de recompense la stabilirea vizibilității butonului, a numărului de pe insignă și a alertelor.",
-                    includedQuestTypes: "Tipuri de Quest incluse:",
-                    includedQuestTypesTooltip: "Consideră nerevendicate doar Quest-urile cu aceste tipuri de sarcini la stabilirea vizibilității butonului, a numărului de pe insignă și a alertelor.",
                     display: {
                         always: "Întotdeauna",
                         unclaimed: "Nerevendicat",
@@ -8540,10 +8634,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     disableEverything: "Dezactivează complet funcționalitatea Quest-urilor:",
                     disableEverythingTooltip: "Aceasta dezactivează toate îmbunătățirile pluginului, ascunde pagina Quest-urilor și elementele Quest din tot Discord-ul și împiedică Discord să preia datele Quest-urilor. Magazinul nu va fi afectat, deoarece Orbs sunt prea strâns legate de el ca monedă secundară.",
                     disableSpecific: "Dezactivează anumite funcții:",
-                    disableSpecificTooltip: "Bannerul sponsorizat este un banner Quest plătit în partea de sus a paginii Quest-urilor.\n\nNotificările de mutare sunt indicatori, de exemplu pe pagina Descoperă, că Quest-urile au fost mutate în mesajele directe.\n\nPromo în lista de prieteni este un card afișat în secțiunea \"Activ acum\" a listei de prieteni când un utilizator cu care ai un server comun joacă un joc cu un Quest activ.\n\nPromo în lista de membri este o pictogramă afișată la membrii din lista unui server când joacă un joc cu un Quest activ.\n\nPromo în panoul contului este o promovare Quest plătită afișată deasupra panoului contului tău.\n\nProgresul din panoul contului este progresul Quest-ului activ sau finalizat afișat deasupra panoului contului tău.\n\nInsignele Quest și Orbs sunt insigne în profilurile celor care au finalizat cel puțin un Quest sau au cumpărat insigna Orbs.",
+                    disableSpecificTooltip: "Bannerul sponsorizat este un banner Quest plătit din partea de sus a paginii Quest-urilor.\n\nPromo listă de prieteni este un card afișat în secțiunea „Activ acum” a listei de prieteni cât timp un utilizator cu care ai un server comun joacă un joc cu un Quest activ.\n\nPromo listă de membri este o pictogramă afișată lângă membri în lista de membri a unui server cât timp joacă un joc cu un Quest activ.\n\nPromo panou cont este o promovare Quest plătită care apare deasupra panoului contului tău.\n\nProgres panou cont este progresul Quest activ sau finalizat afișat deasupra panoului contului tău.\n\nInsignele Quest și Orbs sunt insigne pe profilurile utilizatorilor care au finalizat cel puțin un Quest, respectiv au cumpărat insigna Orbs.",
                     disableOptions: {
                         sponsoredBanner: "Banner sponsorizat",
-                        relocationNotices: "Notificări de mutare",
                         friendsListPromo: "Promo în lista de prieteni",
                         membersListPromo: "Promo în lista de membri",
                         accountPanelPromo: "Promo în panoul contului",
@@ -8567,11 +8660,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                     resumeInterrupted: "Reia finalizările automate întrerupte după reîncărcare sau repornire:",
                     resumeInterruptedTooltip: "Această setare reia automat finalizările automate întrerupte de reîncărcări sau reporniri, inclusiv repunerea în coadă a Quest-urilor care erau în coadă dar nu începuseră încă.",
                     autoProcess: "Procesează automat Quest-urile compatibile pentru finalizare automată:",
-                    autoProcessTooltip: "Finalizează Quest-urile eligibile, nerevendicate, neignorate și neexpirate incluse de filtrele tale de recompensă și tip de Quest, detectate cât timp Discord rulează. Sunt incluse doar tipurile de sarcini acceptate activate mai jos.\n\nSe înscrie automat în Quest-urile compatibile înainte de a le pune în coadă pentru finalizare automată. Așteaptă perioadele cunoscute de limitare a ratei. Se oprește la erori necunoscute, limitări fără timp de reîncercare sau eșecuri repetate de înscriere.",
+                    autoProcessTooltip: "Finalizează Quest-urile eligibile, vizibile, nerevendicate, neignorate și neexpirate detectate cât timp Discord rulează. Sunt incluse doar combinațiile acceptate de recompensă și sarcină activate mai jos.\n\nSe înscrie automat în Quest-urile compatibile înainte de a le pune în coadă pentru finalizare automată. Așteaptă perioadele cunoscute de limitare a ratei. Se oprește la erori necunoscute, limitări fără întârziere de reîncercare sau eșecuri repetate de înscriere.",
                     autoEnroll: "Înscrie-te automat în Quest-urile compatibile.",
-                    autoEnrollTooltip: "Se înscrie în Quest-urile eligibile, nerevendicate, neignorate și neexpirate incluse de filtrele tale de recompensă și tip de Quest, detectate cât timp Discord rulează.\n\nSe înscrie în Quest-uri fără a le pune în coadă pentru finalizare automată. Așteaptă perioadele cunoscute de limitare a ratei. Se oprește la erori necunoscute, limitări fără timp de reîncercare sau eșecuri repetate de înscriere.",
-                    autoCompleteTypes: "Finalizează automat anumite tipuri de Quest:",
-                    autoCompleteTypesTooltip: "Quest-urile \"Urmărește video pe mobil\" funcționează doar cu Quest-uri mobile la care te poți înscrie de pe desktop. Dacă înscrierea e limitată la mobil, înscrie-te mai întâi de pe dispozitivul mobil, apoi revino pe desktop și reîmprospătează Quest-urile.\n\nToate Quest-urile video trimit de obicei un stack trace împreună cu rapoartele de progres. Astfel Discord știe exact ce funcții au fost apelate și poate verifica dacă progresul a fost inițiat de propriile funcții. Questify șterge acest stack trace, dar absența lui este la fel de grăitoare ca prezența.\n\nQuest-urile \"Joacă pe desktop\", \"Joacă pe PlayStation\", \"Joacă pe Xbox\", \"Joacă activitate\" și \"Realizare în activitate\" sunt disponibile doar în clienții desktop oficiali, din cauza unei limitări impuse de Discord. Clienții terți precum extensiile web, Plextron și alții nu acceptă finalizarea automată a acestor tipuri.\n\nToate Quest-urile de jocuri trimit de obicei o amprentă a jocului împreună cu rapoartele heartbeat. Astfel Discord poate folosi datele a zeci de mii de utilizatori pentru a stabili dacă alții folosesc probabil un joc real sau emulează executabilul. Nu există o metodă rezonabilă de a falsifica această valoare, așa că Questify o lasă goală, dar absența ei este la fel de grăitoare ca o falsificare proastă.\n\nFinalizarea automată pornește de la butoanele Quest de pe pagina Quest-urilor sau de la procesarea automată. Quest-urile sunt finalizate în ordinea în care au fost puse în coadă, cu excepția cazului în care finalizarea simultană este activată mai sus.\n\nFinalizarea automată a Quest-urilor este cea mai riscantă setare periculoasă. Activeaz-o pe propriul risc."
+                    autoEnrollTooltip: "Se înscrie în Quest-urile eligibile, vizibile, nerevendicate, neignorate și neexpirate detectate cât timp Discord rulează.\n\nSe înscrie în Quest-uri fără a le pune în coadă pentru finalizare automată. Așteaptă perioadele cunoscute de limitare a ratei. Se oprește la erori necunoscute, limitări fără întârziere de reîncercare sau eșecuri repetate de înscriere.",
+                    autoCompleteTypes: "Finalizează automat Quest-urile cu aceste combinații de recompensă și sarcină:",
+                    autoCompleteTypesTooltip: "Quest-urile Urmărește video pe mobil funcționează doar pentru Quest-urile mobile în care te poți înscrie de pe desktop. Dacă înscrierea într-un Quest este limitată la mobil, trebuie mai întâi să te înscrii de pe dispozitivul mobil înainte de a reveni pe desktop și a reîmprospăta Quest-urile.\n\nToate Quest-urile video trimit de obicei un stack trace împreună cu rapoartele de progres. Asta înseamnă că Discord ar ști exact ce funcții au fost apelate și poate verifica dacă propriile funcții au inițiat progresul. Questify șterge acest stack trace, dar absența lui este la fel de revelatoare ca prezența.\n\nQuest-urile Joacă pe desktop, Joacă pe PlayStation, Joacă pe Xbox, Joacă activitate și Realizare în activitate sunt disponibile doar în clienții desktop oficiali din cauza unei limitări impuse de Discord. Clienții terți, precum extensiile web, Plextron și alții, nu acceptă finalizarea automată a acestor tipuri de Quest.\n\nToate Quest-urile de jocuri trimit de obicei o amprentă a jocului împreună cu rapoartele heartbeat. Asta înseamnă că Discord poate folosi date de la zeci de mii de utilizatori pentru a determina dacă alți utilizatori folosesc probabil un joc real sau emulează executabilul. Nu există o metodă rezonabilă de a falsifica această valoare, așa că Questify o lasă goală, dar absența ei este la fel de revelatoare ca o valoare falsificată prost.\n\nCombinațiile de recompensă și sarcină selectate se aplică atât Quest-urilor puse manual în coadă, cât și celor pornite automat. Finalizarea automată pornește de la butoanele Quest de pe pagina Quest-urilor sau de la procesarea automată. Quest-urile sunt finalizate în ordinea în care au fost puse în coadă, cu excepția cazului în care finalizarea simultană este activată mai sus.\n\nFinalizarea automată a Quest-urilor este cea mai riscantă setare periculoasă disponibilă. Activeaz-o pe propriul risc.",
+                    stagger: "Eșalonează Quest-urile finalizate automat pe rând cu întârzieri de 5s-3m:",
+                    staggerTooltip: "Așteaptă o întârziere aleatorie între 5 secunde și 3 minute după terminarea unui Quest înainte de a porni următorul Quest din coadă.\n\nAceastă setare se aplică doar finalizării automate secvențiale și nu are efect când finalizarea simultană este activată mai jos.",
+                    autoCompleteTypesPlaceholder: "Caută combinații de recompensă și sarcină..."
                 },
                 questNotifications: {
                     title: "Notificări Quest",
@@ -8584,9 +8680,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                     notifyOnNew: "Afișează o notificare când sunt detectate Quest-uri noi:",
                     soundOnNew: "Redă un sunet când sunt detectate Quest-uri noi:",
                     notifyOnNewExcluded: "Afișează o notificare când sunt detectate Quest-uri excluse noi:",
-                    notifyOnNewExcludedTooltip: "Unele Quest-uri sunt excluse din lista ta de Quest-uri disponibile din cauza restricțiilor regionale sau de platformă.\n\nCând este activat, Questify va prelua configurațiile lor, va aplica filtrele tale de tipuri de Quest și recompensă, va afișa în consolă datele Quest-urilor excluse și va arăta o notificare separată pentru cele potrivite.",
+                    notifyOnNewExcludedTooltip: "Unele Quest-uri sunt excluse din lista ta de Quest-uri disponibile din cauza restricțiilor de regiune sau platformă.\n\nCând este activat, Questify va prelua configurațiile acestor Quest-uri, va aplica filtrele tale de relevanță a Quest-urilor, va afișa în consolă datele rezolvate ale Quest-urilor excluse și va afișa o notificare separată pentru Quest-urile excluse care se potrivesc.",
                     soundOnNewExcluded: "Redă un sunet când sunt detectate Quest-uri excluse noi:",
-                    soundOnNewExcludedTooltip: "Unele Quest-uri sunt excluse din lista ta de Quest-uri disponibile din cauza restricțiilor regionale sau de platformă.\n\nCând este selectat un sunet, Questify va prelua configurațiile lor, va aplica filtrele tale de tipuri de Quest și recompensă, va afișa în consolă datele Quest-urilor excluse și va reda acest sunet pentru cele potrivite.",
+                    soundOnNewExcludedTooltip: "Unele Quest-uri sunt excluse din lista ta de Quest-uri disponibile din cauza restricțiilor de regiune sau platformă.\n\nCând este selectat un sunet, Questify va prelua configurațiile acestor Quest-uri, va aplica filtrele tale de relevanță a Quest-urilor, va afișa în consolă datele rezolvate ale Quest-urilor excluse și va reda acest sunet pentru Quest-urile excluse care se potrivesc.",
                     fetchInterval: "Intervalul de preluare a Quest-urilor:",
                     fetchIntervalTooltip: "Discord preia Quest-urile doar la pornire și când vizitezi pagina Quest-urilor.\n\nAcest interval preia periodic Quest-urile cât timp clientul rămâne deschis, astfel încât indicatorii butonului Quest și alertele pentru Quest-uri noi să rămână actualizate pe parcursul zilei.\n\nRulează doar dacă este activat și dacă setările butonului sau ale notificărilor Quest fac ca preluarea periodică să aibă sens.",
                     disabled: "DEZACTIVAT",
@@ -8657,6 +8753,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                     rememberSortTooltip: "Când este dezactivat, pagina Quest-urilor se deschide de fiecare dată cu sortarea Questify.",
                     rememberFilters: "Memorează filtrele selectate ale paginii Quest:",
                     rememberFiltersTooltip: "Când este dezactivat, pagina Quest-urilor se deschide de fiecare dată fără filtre de sarcini sau recompense."
+                },
+                questRelevancy: {
+                    termsTooltip: "Separă termenii prin virgule. Potrivirea nu ține cont de majuscule.\n\nPrefixele stricte opționale limitează un termen la un câmp:\nname: sau quest: se potrivește cu numele Quest-ului.\ngame: sau title: se potrivește cu titlul jocului.\npub: sau publisher: se potrivește cu editorul jocului.\n\nTermenii fără prefix potrivit verifică toate cele trei câmpuri.",
+                    title: "Relevanța Quest-urilor",
+                    description: "Filtrează ce Quest-uri sunt eligibile pentru diverse setări Questify. Quest-urile din coadă, în finalizare automată, finalizate sau cu orice progres al utilizatorului sunt exceptate de la aceste filtre.",
+                    preventNotifications: "Previne notificările",
+                    hideQuests: "Ascunde Quest-uri",
+                    preventCombinations: "Quest-urile care se potrivesc cu combinațiile de recompensă și sarcină selectate vor fi ignorate de vizibilitatea butonului Quest, numărul de pe insignă și alertele pentru Quest-uri noi.",
+                    preventTerms: "Quest-urile al căror nume, titlu de joc sau editor conține oricare dintre acești termeni vor fi ignorate de vizibilitatea butonului Quest, numărul de pe insignă și alertele pentru Quest-uri noi.",
+                    hiddenCombinations: "Quest-urile care se potrivesc cu combinațiile de recompensă și sarcină selectate vor fi ascunse din pagina Quest-urilor și ignorate de toate setările Questify, inclusiv alertele și finalizarea automată.",
+                    hiddenTerms: "Quest-urile al căror nume, titlu de joc sau editor conține oricare dintre acești termeni vor fi ascunse din pagina Quest-urilor și ignorate de toate setările Questify, inclusiv alertele și finalizarea automată.",
+                    termsPlaceholder: "Separă termenii prin virgule. Potrivirea nu ține cont de majuscule."
                 }
             },
             option: {
@@ -8671,10 +8779,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableQuestsEverything: {
                     label: "Dezactivează tot",
                     description: "Dezactivează toate funcțiile Quest-urilor."
-                },
-                disableRelocationNotices: {
-                    label: "Dezactivează notificările de mutare",
-                    description: "Dezactivează notificările de mutare a Quest-urilor pe pagina Descoperă."
                 },
                 disableSponsoredBanner: {
                     label: "Dezactivează bannerul sponsorizat",
@@ -8714,7 +8818,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestsSimultaneously: {
                     label: "Finalizare automată simultană",
-                    description: "Finalizează Quest-urile simultan, nu pe rând."
+                    description: "Finalizează automat Quest-urile simultan, nu pe rând."
                 },
                 completeVideoQuestsQuicker: {
                     label: "Finalizează mai rapid Quest-urile video",
@@ -8722,7 +8826,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 autoCompleteQuestTypes: {
                     label: "Tipuri de Quest pentru finalizare automată",
-                    description: "Ce tipuri de Quest-uri să fie finalizate automat în fundal."
+                    description: "Ce combinații de recompensă și sarcină să fie finalizate automat."
                 },
                 questButton: {
                     label: "Butonul Quest",
@@ -8731,10 +8835,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 questButtonDisplay: {
                     label: "Afișarea butonului Quest",
                     description: "Ce tip de afișare să folosească butonul Quest din lista de servere."
-                },
-                questButtonIncludedTypes: {
-                    label: "Tipuri incluse în butonul Quest",
-                    description: "Ce tipuri de recompense și Quest-uri să fie incluse în numărul afișat pe butonul Quest."
                 },
                 questButtonIndicator: {
                     label: "Indicatorul butonului Quest",
@@ -8911,11 +9011,35 @@ const translations: MatchStructure<typeof enTranslations> = {
                 autoCompleteQuests: {
                     label: "Finalizare automată a Quest-urilor",
                     description: "Înscrie-te automat și finalizează Quest-urile disponibile eligibile cu tipuri de sarcini acceptate și activate la preluările reușite, cât timp Discord rulează."
+                },
+                staggerSequentialAutoCompletes: {
+                    label: "Eșalonează finalizările automate secvențiale",
+                    description: "Eșalonează Quest-urile finalizate automat pe rând cu întârzieri de 5s-3m."
+                },
+                questRelevancy: {
+                    label: "Relevanța Quest-urilor",
+                    description: "Filtrează ce Quest-uri sunt eligibile pentru diverse setări Questify."
+                },
+                preventNotificationCombinations: {
+                    label: "Combinații fără notificări",
+                    description: "Combinații de recompensă și sarcină ignorate de vizibilitatea butonului Quest, numărul de pe insignă și alertele pentru Quest-uri noi."
+                },
+                preventNotificationTerms: {
+                    label: "Termeni fără notificări",
+                    description: "Termeni separați prin virgulă ignorați de vizibilitatea butonului Quest, numărul de pe insignă și alertele pentru Quest-uri noi."
+                },
+                hiddenQuestCombinations: {
+                    label: "Combinații de Quest-uri ascunse",
+                    description: "Combinații de recompensă și sarcină ascunse din pagina Quest-urilor și ignorate de toate setările Questify."
+                },
+                hiddenQuestTerms: {
+                    label: "Termeni de Quest-uri ascunși",
+                    description: "Termeni separați prin virgulă ascunși din pagina Quest-urilor și ignorați de toate setările Questify."
                 }
             },
             text: {
                 clearQuestQueue: "Golește coada misiunilor",
-                hideIncompleteQuestsWith: "Ascunde misiunile incomplete cu stare nerevendicată sau ignorată când nicio sarcină de completare automată nu este acceptată pe această platformă și activată în lista tipurilor de misiuni. Misiunile revendicate, expirate și finalizate sunt exceptate. Folosește opțiunile de ordine a stărilor ascunse pentru a le ascunde.",
+                hideIncompleteQuestsWith: "Ascunde Quest-urile nefinalizate cu stare nerevendicată sau ignorată când nicio combinație de recompensă și sarcină nu este acceptată pe această platformă și activată în meniul de finalizare automată. Quest-urile revendicate, expirate, finalizate, în coadă, în finalizare automată și în desfășurare sunt exceptate. Folosește opțiunile de stări ascunse din ordine pentru a ascunde acele Quest-uri.",
                 discordForcesYouTo: "Discord te obligă să ai clientul în prim-plan pentru ca misiunile video să-și redea videoclipul.",
                 hideNonAutoCompletable: "Ascunde misiunile care nu pot fi completate automat:",
                 preventVideoQuestsFrom: "Împiedică misiunile video să se oprească la pierderea focusului:",
@@ -8942,7 +9066,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 punishmentConsists: "Sancțiunea constă în pierderea temporară sau permanentă a accesului la misiuni și la recompensele lor.",
                 questBanSystem: "Discord a implementat un sistem de interdicție pentru misiuni care îți va limita temporar sau permanent accesul la finalizarea misiunilor și revendicarea recompenselor dacă se constată că le finalizezi prin mijloace neoficiale. Modificarea finalizării misiunilor încalcă",
                 begunPunishing: "Discord a început să sancționeze utilizatorii de scripturi și pluginuri care modifică finalizarea misiunilor. Modificarea finalizării misiunilor încalcă",
-                dueToRateLimits: " din cauza limitelor de rată"
+                dueToRateLimits: " din cauza limitelor de rată",
+                showHiddenQuests: "Afișează Quest-urile ascunse"
             }
         },
         questionMarkReplacement: {
@@ -11873,7 +11998,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         webScreenShareFixes: {
             name: "WebScreenShareFixes",
-            description: "Elimină limita de bitrate de 2500kbps pe clienții Chromium și Vesktop, activează audio stereo în stream cu un bitrate mai mare, crește bitrate-ul de pornire al streamurilor, folosește codare H264 hardware și repară utilizarea CPU care crește la nesfârșit în timpul partajării ecranului.",
+            description: "Elimină limita de bitrate de 2500 kbps în clienții Chromium și Vesktop, activează audio stereo pentru stream cu bitrate mai mare, crește bitrate-ul inițial al stream-urilor, folosește codare H264 hardware, remediază utilizarea CPU care crește la nesfârșit în timpul partajării ecranului și previne redarea audio locală în timpul generării miniaturilor.",
             option: {
                 experimentalAV1Support: {
                     label: "Suport experimental AV1",
