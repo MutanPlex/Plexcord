@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "Перезапустити Discord",
             openSettingsFolder: "Відкрити папку налаштувань",
             viewSourceCode: "Переглянути вихідний код",
-            openPlayground: "Відкрити пісочницю компонентів"
+            openPlayground: "Пісочниця компонентів"
         },
         specialCards: {
             donations: {
@@ -113,7 +113,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             contributions: {
                 title: "Внески",
                 subtitle: "Дякуємо за ваш внесок!",
-                description: "Оскільки ви зробили внесок у Plexcord, тепер у вас є новий крутий значок!",
+                description: "Оскільки ти зробив внесок у Plexcord, тепер у тебе є новий крутий значок!",
                 buttonTitle: "Подивитися, у що ви зробили внесок"
             }
         },
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "Виправлення інтерфейсу",
                     description: "У деяких випадках таймер може ламати інтерфейс. Увімкніть цю опцію для виправлення."
+                },
+                showInHoverCard: {
+                    label: "Показувати в картці при наведенні",
+                    description: "Показувати, як довго користувач підключений, коли наводиш на нього в голосовому каналі"
                 }
+            },
+            text: {
+                inVoiceFor: "У голосовому каналі вже"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "Посилання на кліпи",
                     link: "Змінюйте FPS та тривалість у налаштуваннях кліпів!"
+                },
+                forceAutoClips: {
+                    label: "Примусові автокліпи",
+                    description: "Примусово ввімкнути автоматичні кліпи."
+                },
+                forceAutoMontage: {
+                    label: "Примусовий автомонтаж",
+                    description: "Примусово ввімкнути автоматичний монтаж кліпів."
+                },
+                forceDistributedClips: {
+                    label: "Примусові розподілені кліпи",
+                    description: "Примусово ввімкнути зв'язування POV-кліпів інших учасників голосового каналу."
+                },
+                forceMediaComments: {
+                    label: "Примусові медіакоментарі",
+                    description: "Примусово ввімкнути коментарі з мітками часу в кліпах."
+                },
+                removeWatermark: {
+                    label: "Прибрати водяний знак",
+                    description: "Прибирати водяний знак Discord з експортованих і надісланих кліпів."
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "Вилучити прикрасу Decor",
                 decoration: "Прикраса Decor",
                 none: "Немає",
-                decorationFile: "Файл прикраси"
+                decorationFile: "Файл прикраси",
+                changeDecoration: "Змінити прикрасу Decor"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "Вимкнути перевірку прав на вбудовування",
                     description: "Не перевіряти дозвіл на вбудовування посилань при надсиланні"
+                },
+                enableClipsBypass: {
+                    label: "Увімкнути обхід кліпів",
+                    description: "Дозволити використовувати кліпи без Nitro"
                 }
             },
             modal: {
@@ -4925,9 +4957,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 preview: "Попередній перегляд",
                 intro: "Після ввімкнення ви бачитимете кастомні кольори інших користувачів цього плагіна.",
                 setColor: "Щоб встановити свої кольори:",
-                step1: "• Виберіть кольори нижче",
-                step2: "• Натисніть кнопку {{copy}}",
-                step3: "• Вставте невидимий текст у будь-яке місце вашого Біо",
+                step1: "• Використай палітри нижче, щоб вибрати свої кольори",
+                step2: "• Натисни кнопку «{{copy}}»",
+                step3: "• Встав невидимий текст будь-де у своєму описі",
                 pickers: "Вибір кольору",
                 primary: "Основний",
                 accent: "Акцент"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "Кольори Nitro",
                     fake: "Фейкові кольори"
                 }
+            },
+            text: {
+                copied: "3y3 скопійовано до буфера обміну!",
+                sectionHeading: "Підроблена тема профілю"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Гучність",
                     description: "Рівень гучності % для Spotify. Значення вище 10% зазвичай дуже гучні"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "Повертає пункти підменю «Копіювати інформацію про сервер» до контекстного меню сервера."
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "Додає до тек налаштування сповіщень для масових змін",
+            toast: {
+                muted: "Вимкнено звук серверів у {{folder}}: {{count}}",
+                unmuted: "Увімкнено звук серверів у {{folder}}: {{count}}",
+                oneFolder: "1 теці",
+                notificationsUpdated: "Оновлено налаштування сповіщень серверів у {{folder}}: {{count}}",
+                suppressionUpdated: "Оновлено налаштування приглушення серверів у {{folder}}: {{count}}"
+            },
+            context: {
+                allMessages: "Усі повідомлення",
+                onlyMentions: "Лише @згадки",
+                nothing: "Нічого",
+                muteFolder: "Вимкнути звук теки",
+                unmuteFolder: "Увімкнути звук теки",
+                notificationSettings: "Налаштування сповіщень",
+                mixed: "Змішано",
+                suppressEveryone: "Приглушувати @everyone і @here",
+                suppressRoles: "Приглушувати згадки @ролей"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "Інверсія Shift+Відповідь",
                     description: "Інвертувати поведінку Shift (увімкніть, щоб Shift+Відповідь робив пінг)"
+                },
+                dmMentionToggle: {
+                    label: "Перемикач згадки в ПП",
+                    description: "Показувати перемикач згадки під час відповіді в ПП і групових ПП"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "Посилання відкрито в нативному додатку"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "Відкриває відеовкладення та вбудовування в mpv.",
+            option: {
+                openOnClick: {
+                    label: "Відкривати за кліком",
+                    description: "Відкривати відео в mpv за кліком. Утримуй Alt, Shift, Ctrl або Meta, щоб відтворити їх просто в чаті."
+                }
+            },
+            text: {
+                openInMpv: "Відкрити в mpv",
+                failed: "Не вдалося відкрити mpv: {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "Автоматично записуватися на сумісні Квести.",
                     autoEnrollTooltip: "Записується на придатні, видимі, не отримані, не ігноровані й не прострочені Квести, виявлені під час роботи Discord.\n\nЗаписується на Квести без додавання до черги автовиконання. Чекає відомі періоди обмеження запитів. Зупиняється за невідомих помилок, обмежень без затримки повтору або повторних помилок запису.",
                     autoCompleteTypes: "Автоматично виконувати Квести з цими комбінаціями нагород і завдань:",
-                    autoCompleteTypesTooltip: "Квести «Переглянути відео на мобільному» працюють лише для мобільних Квестів, на які можна записатися з комп'ютера. Якщо запис на Квест доступний лише з мобільного, спершу запишіться на мобільному пристрої, потім поверніться на комп'ютер і оновіть Квести.\n\nУсі Квести з відео зазвичай надсилають stack trace разом зі звітами про прогрес. Отже, Discord точно знає, які функції було викликано, і може перевірити, що прогрес запустили його власні функції. Questify видаляє цей stack trace, але його відсутність видає так само, як і наявність.\n\nКвести «Грати на комп'ютері», «Грати на PlayStation», «Грати на Xbox», «Грати в активність» і «Досягнення в активності» доступні лише в офіційних десктопних клієнтах через обмеження Discord. Сторонні клієнти, як-от веброзширення, Plextron та інші, не підтримують автовиконання цих типів Квестів.\n\nУсі ігрові Квести зазвичай надсилають відбиток гри разом із heartbeat-звітами. Отже, Discord може за даними десятків тисяч користувачів визначити, чи інші користувачі ймовірно використовують справжню гру, чи емулюють виконуваний файл. Розумного способу підробити це значення немає, тому Questify залишає його порожнім, але його відсутність видає так само, як погано підроблене значення.\n\nВибрані комбінації нагород і завдань застосовуються і до Квестів, доданих до черги вручну, і до запущених автоматично. Автовиконання запускається кнопками Квестів на сторінці Квестів або автоматичною обробкою. Квести виконуються в порядку додавання до черги, якщо вище не увімкнено одночасне виконання.\n\nАвтовиконання Квестів — найризикованіше з небезпечних налаштувань. Вмикайте на власний ризик.",
+                    autoCompleteTypesTooltip: "Квести «Переглянути відео на мобільному» працюють лише для мобільних Квестів, на які можна записатися з комп'ютера. Якщо запис на Квест доступний лише з мобільного, спершу запишіться на мобільному пристрої, потім поверніться на комп'ютер і оновіть Квести.\n\nУсі Квести з відео зазвичай надсилають stack trace разом зі звітами про прогрес. Отже, Discord точно знає, які функції було викликано, і може перевірити, що прогрес запустили його власні функції. Questify видаляє цей stack trace, але його відсутність видає так само, як і наявність.\n\nКвести «Грати на комп'ютері», «Грати в активність» і «Досягнення в активності» доступні лише в офіційних десктопних клієнтах через обмеження Discord. Сторонні клієнти, як-от веброзширення, Plextron та інші, не підтримують автовиконання цих типів Квестів. Квести «Грати на PlayStation» і «Грати на Xbox» доступні лише на відповідних платформах, якщо вони не є також Квестами «Грати на комп'ютері».\n\nУсі ігрові Квести зазвичай надсилають відбиток гри разом із heartbeat-звітами. Отже, Discord може за даними десятків тисяч користувачів визначити, чи інші користувачі ймовірно використовують справжню гру, чи емулюють виконуваний файл. Розумного способу підробити це значення немає, тому Questify залишає його порожнім, але його відсутність видає так само, як погано підроблене значення.\n\nВибрані комбінації нагород і завдань застосовуються і до Квестів, доданих до черги вручну, і до запущених автоматично. Автовиконання запускається кнопками Квестів на сторінці Квестів або автоматичною обробкою. Квести виконуються в порядку додавання до черги, якщо вище не увімкнено одночасне виконання.\n\nАвтовиконання Квестів — найризикованіше з небезпечних налаштувань. Вмикайте на власний ризик.",
                     stagger: "Розносити послідовно автовиконувані Квести із затримкою 5с–3хв:",
                     staggerTooltip: "Після завершення Квесту чекає випадкову затримку від 5 секунд до 3 хвилин перед запуском наступного Квесту в черзі.\n\nЦе налаштування діє лише для послідовного автовиконання й не має ефекту, якщо нижче увімкнено одночасне виконання.",
                     autoCompleteTypesPlaceholder: "Пошук комбінацій нагород і завдань..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "Групи",
                     description: "Сповіщати про видалення з групового чату"
+                },
+                roles: {
+                    label: "Ролі",
+                    description: "Сповіщати, коли в тебе забирають роль"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "Ви більше не на сервері {{server}}.",
                 noLongerFriend: "Ви більше не друзі з {{user}}.",
                 friendRequestRevoked: "Запит у друзі від {{user}} було відкликано.",
-                ok: "ОК"
+                ok: "ОК",
+                lostRoles: "Ти втратив роль(і) {{roles}} на сервері {{server}}"
             },
             text: {
                 relationshipNotifier: "Сповіщення про стосунки"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "Статус списку доступу за замовчуванням",
                     description: "Чи має бути випадаючий список дозволених користувачів та ролей відкритим за замовчуванням"
+                },
+                channelFilter: {
+                    label: "Фільтр каналів",
+                    description: "Які приховані канали показувати. Інші приховані канали показують лише назву й тему, якщо Discord їх не приховав, але в голосових каналах усе одно видно, хто підключений.",
+                    all: "Усі приховані канали",
+                    voice: "Лише голосові канали та сцени",
+                    voiceWithUsers: "Лише голосові канали та сцени з підключеними користувачами"
                 }
             },
             channelType: {
@@ -10163,7 +10255,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "оголошення",
                 forum: "форум",
                 voice: "голосовий",
-                stage: "трибуна"
+                stage: "трибуна",
+                media: "медіа"
             },
             sortOrder: {
                 latestActivity: "Остання активність",
@@ -10175,7 +10268,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 grid: "Галерея"
             },
             videoQuality: {
-                auto: "Автоматична",
+                auto: "Авто",
                 full: "720p"
             },
             modal: {
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord виправив більшу частину функціональності цього плагіна ({{link}}). Приховані канали тепер відображаються як «Немає доступу», і побачити назву, тему чи людей з доступом більше неможливо.",
                 announcement: "прочитайте їхнє оголошення",
                 nothingToDo: "Ми нічого не можемо зробити, щоб це виправити. Однак ви все ще можете знати, що канали існують, і бачити, хто підключений до приватних голосових каналів."
+            },
+            lockScreen: {
+                off: "Вимк.",
+                none: "Немає",
+                hiddenCategory: "Прихована назва категорії",
+                category: "Категорія",
+                created: "Створено",
+                postSlowmode: "Повільний режим публікацій",
+                slowmode: "Повільний режим",
+                slowmodeInPosts: "Повільний режим у публікаціях",
+                hidesInactivePosts: "Приховує неактивні публікації через",
+                hidesInactiveThreads: "Приховує неактивні гілки через",
+                defaultLayout: "Типовий макет",
+                defaultSortOrder: "Типове сортування",
+                bitrate: "Бітрейт",
+                users: "{{count}} користувачів",
+                unlimited: "Без обмежень",
+                userLimit: "Ліміт користувачів",
+                videoQuality: "Якість відео",
+                region: "Регіон",
+                automatic: "Автоматично",
+                ageRestricted: "З віковим обмеженням",
+                spoiler: "Спойлер",
+                requireTag: "Публікації потребують тегу",
+                titleHidden: "Прихований канал ({{type}})",
+                titleLocked: "Заблокований канал ({{type}})",
+                descObfuscated: "У тебе немає доступу, тому Discord приховує його назву та вміст.",
+                descHidden: "У тебе немає доступу до цього каналу ({{type}}).",
+                descLocked: "У тебе немає дозволу на підключення до цього каналу ({{type}}).",
+                descLockedObfuscated: "У тебе немає дозволу на підключення до цього каналу.",
+                unknownUser: "Невідомий користувач",
+                connected: "Підключені",
+                nobodyConnected: "Зараз ніхто не підключений.",
+                details: "Подробиці",
+                subscriptionTiers: "Рівні підписки"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "Додати правило",
                 empty: "Порожнє правило",
                 rule: "Правило",
+                notIncludes: "Лише якщо не містить"
             },
             text: {
                 optionallyOnlyApplyThis: "За потреби застосовувати це правило, лише якщо повідомлення містить цей текст.",
                 emptyRule: "Порожнє правило {{number}}",
-                ruleWithFind: "Правило {{number}} - {{find}}"
+                ruleWithFind: "Правило {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "За бажанням застосовувати це правило, лише якщо повідомлення не містить цього тексту."
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         unitConverter: {
             name: "UnitConverter",
-            description: "Конвертує метричні одиниці в імперські та навпаки",
+            description: "Перетворює метричні одиниці на імперські й навпаки",
             tooltip: "Конвертувати одиниці",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "У голосовому чаті"
+                inVoiceChat: "У голосовому чаті",
+                inHiddenStage: "У прихованому каналі-сцені",
+                inHiddenVoice: "У прихованому голосовому каналі"
             },
             notification: {
                 cannotJoin: "Ви не можете приєднатися до голосового каналу цього користувача."
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "Кращі кодеки",
-                    description: "МОЖЕ СПРИЧИНИТИ ПРОБЛЕМИ! Надавати перевагу кращим кодекам, як-от AV1 і VP9, під час трансляції. Має покращити якість, але може призвести до проблем, наприклад трансляцій, що завантажуються безкінечно."
+                    description: "МОЖЕ СПРИЧИНИТИ ПРОБЛЕМИ! Вмикає кодек AV1, якому надається перевага над H264, якщо твій пристрій може апаратно його кодувати. Має покращити якість, але може спричинити проблеми, як-от нескінченне завантаження трансляцій."
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "Якщо ввімкнено, натискання на аватар користувача, що відреагував, відкриє його профіль замість додавання реакції",
                     label: "Клікабельні аватари"
+                },
+                reactionLimit: {
+                    label: "Ліміт реакцій",
+                    description: "Показувати лише для повідомлень, що мають не більше стількох реакцій"
+                },
+                reactorLimit: {
+                    label: "Ліміт тих, хто відреагував",
+                    description: "Показувати лише для реакцій, що мають не більше стількох користувачів (0 — показувати завжди)"
+                },
+                disableReadOnlyChannels: {
+                    label: "Вимкнути в каналах лише для читання",
+                    description: "Не показувати для повідомлень у каналах, де ти не можеш писати, як-от у каналах оголошень"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "Відкрити файл набору наліпок",
                 stickers: "Наліпки+",
                 categoryTitle: "Категорія, {{title}}",
-                searchStickers: "Пошук наліпок",
+                searchStickers: "Знайди ідеальний стікер",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext не визначено",
                 recentlyUsed: "Нещодавні",
                 addFromUrl: "Додати за URL",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Базовий URL API екземпляра"
                 },
                 apiKey: {
-                    description: "API-ключ Last.fm. Не обов'язковий, але дуже рекомендований, щоб уникнути обмежень спільного ключа",
+                    description: "API-ключ Last.fm. Потрібен обліковий запис Last.fm Pro",
                     label: "API-ключ"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "Лише назва пісні",
                 useAlbumNameFalls: "Використовувати назву альбому (якщо її немає — власний текст статусу)",
                 useGenericPlaceholder: "Використовувати загальну заглушку",
-                lastFm: "Last.FM",
                 howToCreateAn: "Як створити API-ключ",
                 set: "Задайте",
                 applicationName: "Назва застосунку",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "Щоб використовувати власний екземпляр ListenBrainz, спочатку дозвольте Plexcord підключатися до нього.",
                 allowInstance: "Дозволити екземпляр",
                 listenBrainzCompatible: "Сумісний з ListenBrainz (власний сервер)",
-                and: "і"
+                and: "і",
+                aboutApiKeys: "Про API-ключі Last.fm",
+                proRequired: "Щоб отримати API-ключ, потрібна підписка Last.fm Pro (5 $/місяць). Якщо в тебе є Pro, створи API-ключ і введи його в налаштуваннях.",
+                scrapeFallback: "Для тих, хто не має Pro, Plexcord намагається отримувати дані зі сторінок Last.fm. Це може бути менш надійно, ніж власний API-ключ.",
+                freeKeyTitle: "Як отримати API-ключ безкоштовно",
+                freeKeyApps: "Можна використати API-ключ інших застосунків Last.fm, як-от Web Scrobbler, OpenScrobbler, fmbot тощо.",
+                freeKeyCopy: "Почни входити в один із них і подивись на URL, який відкриється. Скопіюй значення після",
+                freeKeyExample: "API-ключ виглядає приблизно так:",
+                freeKeyNotReal: "(цей несправжній)",
+                freeKeySafe: "Last.fm ставиться до цих застосунків особливо, тож можна не хвилюватися."
             }
         },
         noMiddleClickPaste: {

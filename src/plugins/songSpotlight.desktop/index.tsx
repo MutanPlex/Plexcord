@@ -30,15 +30,15 @@ export default definePlugin({
         {
             find: ".MUTUAL_GUILDS})),",
             replacement: {
-                match: /(\i).push\({text.{0,50}.ACTIVITY\}\),/,
+                match: /(\i)\.push\(\{text.{0,50}\.WIDGETS.{0,25}\}\),\1\.push\(\{text.{0,50}\.ACTIVITY\}\),/,
                 replace: '$&$1.push({text:$self.getSectionTitle(),section:"SONG_SPOTLIGHT"}),',
             },
         },
         {
             find: ".hasUnsavedChanges()&&",
             replacement: {
-                match: /({user:(\i),.{0,80}return (\i===))/,
-                replace: '$1"SONG_SPOTLIGHT"?$self.renderWidgetSongs({user:$2}):$3',
+                match: /return (\i===(?=\i\.\i\.ACTIVITY))/,
+                replace: '$&"SONG_SPOTLIGHT"?$self.renderWidgetSongs({user:arguments[0].user}):$1',
             },
         },
     ],

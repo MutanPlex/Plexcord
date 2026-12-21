@@ -50,9 +50,8 @@ function RolesAndUsersPermissionsComponent({ permissions, guild, modalProps, hea
 
     useStateFromStores(
         [GuildMemberStore],
-        () => GuildMemberStore.getMemberIds(guild.id),
-        null,
-        (old, current) => old.length === current.length
+        () => GuildMemberStore.getMemberIds(guild.id).length,
+        [guild.id]
     );
 
     useEffect(() => {

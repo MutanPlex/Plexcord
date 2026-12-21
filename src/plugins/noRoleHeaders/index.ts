@@ -16,7 +16,7 @@ export default definePlugin({
     tags: ["roles", "servers", "appearance"],
     patches: [
         {
-            find: "this.updateMaxContentFeedRowSeen()",
+            find: '"\\xa0\\u2014 "',
             replacement: {
                 match: /return \i===\i\.\i\.UNKNOWN/,
                 replace: "return null;$&"

@@ -1027,12 +1027,14 @@ export function SettingsComponent() {
                     </SettingsSection>
                 )}
 
-                <SettingSwitch
-                    name={t(plugin.fileUpload.panel.convertApngToGif)}
-                    description={t(plugin.fileUpload.text.convertApngFilesTo)}
-                    checked={settings.store.apngToGif}
-                    onChange={v => settings.store.apngToGif = v}
-                />
+                {!IS_EXTENSION && (
+                    <SettingSwitch
+                        name={t(plugin.fileUpload.panel.convertApngToGif)}
+                        description={t(plugin.fileUpload.text.convertApngFilesTo)}
+                        checked={settings.store.apngToGif}
+                        onChange={v => settings.store.apngToGif = v}
+                    />
+                )}
 
                 <SettingSwitch
                     name={t(plugin.fileUpload.panel.preserveOriginalFilename)}

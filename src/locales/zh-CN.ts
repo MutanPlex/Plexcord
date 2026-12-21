@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "重新启动不和谐",
             openSettingsFolder: "打开设置文件夹",
             viewSourceCode: "查看源代码",
-            openPlayground: "打开组件试验场"
+            openPlayground: "组件演练场"
         },
         specialCards: {
             donations: {
@@ -113,7 +113,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             contributions: {
                 title: "贡献",
                 subtitle: "感谢您的贡献！",
-                description: "由于您为 Plexcord 做出了贡献，您现在拥有了一个很酷的新徽章！",
+                description: "因为你为 Plexcord 做出了贡献，你现在拥有了一枚很酷的新徽章！",
                 buttonTitle: "查看您做出的贡献"
             }
         },
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "用户界面修复",
                     description: "在某些情况下，计时器可能会破坏用户界面。启用此选项可以修复它。"
+                },
+                showInHoverCard: {
+                    label: "在悬停卡片中显示",
+                    description: "在语音频道中悬停于用户上时显示其已连接时长"
                 }
+            },
+            text: {
+                inVoiceFor: "语音中已持续"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "剪辑链接",
                     link: "更改剪辑设置中的 FPS 和持续时间选项！"
+                },
+                forceAutoClips: {
+                    label: "强制自动剪辑",
+                    description: "强制启用自动剪辑。"
+                },
+                forceAutoMontage: {
+                    label: "强制自动合集",
+                    description: "强制启用自动剪辑合集。"
+                },
+                forceDistributedClips: {
+                    label: "强制分布式剪辑",
+                    description: "强制启用关联其他语音频道成员的 POV 剪辑。"
+                },
+                forceMediaComments: {
+                    label: "强制媒体评论",
+                    description: "强制启用剪辑中的带时间戳评论。"
+                },
+                removeWatermark: {
+                    label: "移除水印",
+                    description: "从导出和分享的剪辑中移除 Discord 水印。"
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "移除 Decor 装饰",
                 decoration: "Decor 装饰",
                 none: "无",
-                decorationFile: "装饰文件"
+                decorationFile: "装饰文件",
+                changeDecoration: "更改 Decor 装饰"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "禁用嵌入权限检查",
                     description: "发送虚假表情符号和贴纸时是否禁用嵌入权限检查"
+                },
+                enableClipsBypass: {
+                    label: "启用剪辑绕过",
+                    description: "允许在没有 Nitro 的情况下使用剪辑"
                 }
             },
             modal: {
@@ -4925,9 +4957,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 preview: "预览",
                 intro: "启用此插件后，您将在使用兼容插件的其他人的个人资料中看到自定义颜色。",
                 setColor: "设置您自己的颜色：",
-                step1: "• 使用下面的颜色选择器选择您的颜色",
-                step2: "• 单击{{copy}} 按钮",
-                step3: "• 将不可见文本粘贴到您的个人简介中的任意位置",
+                step1: "• 使用下方的颜色选择器选择你的颜色",
+                step2: "• 点击 {{copy}} 按钮",
+                step3: "• 将隐形文本粘贴到个人简介中的任意位置",
                 pickers: "颜色选择器",
                 primary: "基本的",
                 accent: "口音"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "硝基色",
                     fake: "假色"
                 }
+            },
+            text: {
+                copied: "已将 3y3 复制到剪贴板！",
+                sectionHeading: "伪造个人资料主题"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "体积",
                     description: "为 Spotify 嵌入设置的音量 %。任何高于 10% 的声音都会非常响亮"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "将“复制服务器信息”子菜单项移回服务器右键菜单。"
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "为文件夹添加通知设置以便批量更改",
+            toast: {
+                muted: "已静音 {{folder}} 中的 {{count}} 个服务器",
+                unmuted: "已取消静音 {{folder}} 中的 {{count}} 个服务器",
+                oneFolder: "1 个文件夹",
+                notificationsUpdated: "已更新 {{folder}} 中 {{count}} 个服务器的通知设置",
+                suppressionUpdated: "已更新 {{folder}} 中 {{count}} 个服务器的屏蔽设置"
+            },
+            context: {
+                allMessages: "所有消息",
+                onlyMentions: "仅 @提及",
+                nothing: "无",
+                muteFolder: "静音文件夹",
+                unmuteFolder: "取消静音文件夹",
+                notificationSettings: "通知设置",
+                mixed: "混合",
+                suppressEveryone: "屏蔽 @everyone 和 @here",
+                suppressRoles: "屏蔽 @身份组 提及"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "反移回复",
                     description: "反转 Discord 的轮班回复行为（允许轮班回复提及用户）"
+                },
+                dmMentionToggle: {
+                    label: "私信提及开关",
+                    description: "在私信和群组私信中显示回复提及开关"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "在本机应用程序中打开链接"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "在 mpv 中打开视频附件和嵌入内容。",
+            option: {
+                openOnClick: {
+                    label: "点击时打开",
+                    description: "点击时在 mpv 中打开视频。按住 Alt、Shift、Ctrl 或 Meta 可直接内嵌播放。"
+                }
+            },
+            text: {
+                openInMpv: "在 mpv 中打开",
+                failed: "无法打开 mpv：{{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "自动报名兼容的 Quest。",
                     autoEnrollTooltip: "报名 Discord 运行期间检测到的符合条件、可见、未领取、未忽略且未过期的 Quest。\n\n报名 Quest 但不将其加入自动完成队列。等待已知的速率限制冷却。遇到未知错误、没有重试延迟的速率限制或多次报名失败时停止。",
                     autoCompleteTypes: "自动完成具有以下奖励与任务组合的 Quest：",
-                    autoCompleteTypesTooltip: "“在手机上观看视频”Quest 仅适用于可在桌面端报名的移动端 Quest。如果某个 Quest 只能在移动端报名，你必须先在移动设备上报名，然后再回到桌面端刷新 Quest。\n\n所有视频相关的 Quest 通常会随进度报告发送堆栈跟踪。这意味着 Discord 能准确知道调用了哪些函数，从而验证进度是否由其自身函数发起。Questify 会清除此堆栈跟踪，但缺少它与存在它同样容易暴露。\n\n“在桌面上游玩”“在 PlayStation 上游玩”“在 Xbox 上游玩”“游玩活动”和“活动中的成就”Quest 由于 Discord 的限制仅在官方桌面客户端可用。网页扩展、Plextron 等第三方客户端不支持自动完成这些类型的 Quest。\n\n所有游戏相关的 Quest 通常会随心跳报告发送游戏指纹。这意味着 Discord 可以利用数万用户的数据来判断其他用户是在使用真实游戏还是在模拟可执行文件。没有合理的方法伪造此值，因此 Questify 将其留空，但缺少它与拙劣地伪造它同样容易暴露。\n\n所选的奖励与任务组合同时适用于手动排队和自动开始的 Quest。自动完成从 Quest 页面上的 Quest 按钮或自动处理开始。除非在上方启用了同时完成，Quest 会按排队顺序完成。\n\n自动完成 Quest 是目前风险最高的危险设置。启用风险自负。",
+                    autoCompleteTypesTooltip: "“在手机上观看视频”Quest 仅适用于可在桌面端报名的移动端 Quest。如果某个 Quest 只能在移动端报名，你必须先在移动设备上报名，然后再回到桌面端刷新 Quest。\n\n所有视频相关的 Quest 通常会随进度报告发送堆栈跟踪。这意味着 Discord 能准确知道调用了哪些函数，从而验证进度是否由其自身函数发起。Questify 会清除此堆栈跟踪，但缺少它与存在它同样容易暴露。\n\n“在桌面上游玩”“游玩活动”和“活动中的成就”Quest 由于 Discord 的限制仅在官方桌面客户端可用。网页扩展、Plextron 等第三方客户端不支持自动完成这些类型的 Quest。“在 PlayStation 上游玩”和“在 Xbox 上游玩”Quest 仅在各自平台上可用，除非它们同时也是“在桌面上游玩”Quest。\n\n所有游戏相关的 Quest 通常会随心跳报告发送游戏指纹。这意味着 Discord 可以利用数万用户的数据来判断其他用户是在使用真实游戏还是在模拟可执行文件。没有合理的方法伪造此值，因此 Questify 将其留空，但缺少它与拙劣地伪造它同样容易暴露。\n\n所选的奖励与任务组合同时适用于手动排队和自动开始的 Quest。自动完成从 Quest 页面上的 Quest 按钮或自动处理开始。除非在上方启用了同时完成，Quest 会按排队顺序完成。\n\n自动完成 Quest 是目前风险最高的危险设置。启用风险自负。",
                     stagger: "依次自动完成的 Quest 之间间隔 5 秒至 3 分钟：",
                     staggerTooltip: "在一个 Quest 完成后，等待 5 秒到 3 分钟之间的随机延迟，再开始队列中的下一个 Quest。\n\n此设置仅适用于依次自动完成，在下方启用同时完成时无效。",
                     autoCompleteTypesPlaceholder: "搜索奖励与任务组合..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "团体",
                     description: "从群聊中删除时发出通知"
+                },
+                roles: {
+                    label: "身份组",
+                    description: "当你被移除身份组时通知"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "您不再位于服务器 {{server}} 中。",
                 noLongerFriend: "您不再是 {{user}} 的朋友。",
                 friendRequestRevoked: "来自 {{user}} 的好友请求已被撤销。",
-                ok: "好的"
+                ok: "好的",
+                lostRoles: "你在 {{server}} 中失去了身份组 {{roles}}"
             },
             text: {
                 relationshipNotifier: "关系通知"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "默认允许的用户和角色下拉状态",
                     description: "默认情况下是否应打开隐藏频道上允许的用户和角色下拉列表"
+                },
+                channelFilter: {
+                    label: "频道过滤",
+                    description: "要显示哪些隐藏频道。若 Discord 未隐藏，其他隐藏频道只显示名称和主题，但在语音频道中你仍能看到谁已连接。",
+                    all: "所有隐藏频道",
+                    voice: "仅语音和舞台频道",
+                    voiceWithUsers: "仅有用户连接的语音和舞台频道"
                 }
             },
             channelType: {
@@ -10163,19 +10255,20 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "公告",
                 forum: "论坛",
                 voice: "嗓音",
-                stage: "阶段"
+                stage: "阶段",
+                media: "媒体"
             },
             sortOrder: {
-                latestActivity: "最新活动",
+                latestActivity: "最近活动",
                 creationDate: "创建日期"
             },
             forumLayout: {
                 default: "未设置",
-                list: "列表视图",
-                grid: "画廊视图"
+                list: "列表",
+                grid: "画廊"
             },
             videoQuality: {
-                auto: "自动的",
+                auto: "自动",
                 full: "720p"
             },
             modal: {
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord 已修补此插件的大部分功能({{link}})。隐藏频道现在显示为“无权访问”,并且无法再看到名称、主题或有权访问的人等信息。",
                 announcement: "阅读他们的公告",
                 nothingToDo: "我们无法修复此问题。不过,你仍然可以知道频道的存在,并看到谁连接到了私人语音频道。"
+            },
+            lockScreen: {
+                off: "关闭",
+                none: "无",
+                hiddenCategory: "隐藏的类别名称",
+                category: "类别",
+                created: "创建于",
+                postSlowmode: "帖子慢速模式",
+                slowmode: "慢速模式",
+                slowmodeInPosts: "帖子内慢速模式",
+                hidesInactivePosts: "隐藏不活跃帖子的时间",
+                hidesInactiveThreads: "隐藏不活跃子区的时间",
+                defaultLayout: "默认布局",
+                defaultSortOrder: "默认排序",
+                bitrate: "比特率",
+                users: "{{count}} 位用户",
+                unlimited: "无限制",
+                userLimit: "用户上限",
+                videoQuality: "视频画质",
+                region: "地区",
+                automatic: "自动",
+                ageRestricted: "年龄限制",
+                spoiler: "剧透",
+                requireTag: "帖子需要标签",
+                titleHidden: "隐藏的{{type}}频道",
+                titleLocked: "已锁定的{{type}}频道",
+                descObfuscated: "你没有访问权限，因此 Discord 隐藏了它的名称和内容。",
+                descHidden: "你无权访问此{{type}}频道。",
+                descLocked: "你没有连接到此{{type}}频道的权限。",
+                descLockedObfuscated: "你没有连接到此频道的权限。",
+                unknownUser: "未知用户",
+                connected: "已连接",
+                nobodyConnected: "当前无人连接。",
+                details: "详情",
+                subscriptionTiers: "订阅等级"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "添加规则",
                 empty: "空规则",
                 rule: "规则",
+                notIncludes: "仅当不包含时"
             },
             text: {
                 optionallyOnlyApplyThis: "可选：仅当消息包含此文本时才应用此规则。",
                 emptyRule: "空规则 {{number}}",
-                ruleWithFind: "规则 {{number}} - {{find}}"
+                ruleWithFind: "规则 {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "可选：仅当消息不包含此文本时才应用此规则。"
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         unitConverter: {
             name: "UnitConverter",
-            description: "将公制单位转换为英制单位，反之亦然",
+            description: "在公制单位与英制单位之间相互转换",
             tooltip: "转换单位",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "语音聊天中"
+                inVoiceChat: "语音聊天中",
+                inHiddenStage: "在隐藏的舞台频道中",
+                inHiddenVoice: "在隐藏的语音频道中"
             },
             notification: {
                 cannotJoin: "您无法加入用户的语音频道。"
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "更好的编解码器",
-                    description: "可能导致问题!直播时优先使用 AV1 和 VP9 等更好的编解码器。应能提升画质,但可能导致直播无限加载等问题。"
+                    description: "可能导致问题！当你的设备支持硬件编码时，启用优先于 H264 的 AV1 编解码器。应能提升画质，但可能导致直播无限加载等问题。"
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "启用后，点击做出反应的用户头像将打开其个人资料，而不是添加该反应",
                     label: "可点击头像"
+                },
+                reactionLimit: {
+                    label: "反应数量上限",
+                    description: "仅在反应数量不超过此值的消息上显示"
+                },
+                reactorLimit: {
+                    label: "反应用户数上限",
+                    description: "仅在反应用户数不超过此值的反应上显示（0 为始终显示）"
+                },
+                disableReadOnlyChannels: {
+                    label: "在只读频道中禁用",
+                    description: "不在你无法发送消息的频道（如公告频道）中的消息上显示"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "打开贴纸包文件",
                 stickers: "贴纸+",
                 categoryTitle: "分类，{{title}}",
-                searchStickers: "搜索贴纸",
+                searchStickers: "找到完美的贴纸",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext 未定义",
                 recentlyUsed: "最近使用",
                 addFromUrl: "从 URL 添加",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "实例 API 基础 URL"
                 },
                 apiKey: {
-                    description: "Last.fm API 密钥。非必需，但强烈建议填写，以避免共享密钥被限流",
+                    description: "Last.fm API 密钥。需要 Last.fm Pro 账户",
                     label: "API 密钥"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "仅使用歌曲名称",
                 useAlbumNameFalls: "使用专辑名称（若歌曲无专辑则回退到自定义状态文本）",
                 useGenericPlaceholder: "使用通用占位图",
-                lastFm: "Last.FM",
                 howToCreateAn: "如何创建 API 密钥",
                 set: "设置",
                 applicationName: "应用名称",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "要使用你的自定义 ListenBrainz 实例，必须先允许 Plexcord 连接到它。",
                 allowInstance: "允许实例",
                 listenBrainzCompatible: "兼容 ListenBrainz（自托管）",
-                and: "和"
+                and: "和",
+                aboutApiKeys: "关于 Last.fm API 密钥",
+                proRequired: "要获取 API 密钥，你需要订阅 Last.fm Pro（每月 5 美元）。如果你有 Pro，请创建一个 API 密钥并填入设置中。",
+                scrapeFallback: "对于没有 Pro 的用户，Plexcord 会尝试从 Last.fm 抓取数据。这可能不如使用你自己的 API 密钥可靠。",
+                freeKeyTitle: "如何免费获取 API 密钥",
+                freeKeyApps: "你可以使用其他 Last.fm 应用的 API 密钥，例如 Web Scrobbler、OpenScrobbler、fmbot 等。",
+                freeKeyCopy: "开始登录其中一个应用，然后查看它打开的 URL。复制以下内容之后的值",
+                freeKeyExample: "API 密钥大致如下：",
+                freeKeyNotReal: "（这个不是真的）",
+                freeKeySafe: "这些应用受到 Last.fm 的特殊对待，所以无需担心。"
             }
         },
         noMiddleClickPaste: {

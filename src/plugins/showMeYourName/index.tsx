@@ -617,7 +617,7 @@ function getDisplayNameEffectClassName(
     ].filter(Boolean).join(" ");
 }
 
-function DisplayNameEffectName({ name, styles, animate, ignoreFont = false, showStaticEffect = true, useMessageLayout = false }: {
+const DisplayNameEffectName = ErrorBoundary.wrap(function DisplayNameEffectName({ name, styles, animate, ignoreFont = false, showStaticEffect = true, useMessageLayout = false }: {
     name: string;
     styles: DisplayNameStyles;
     animate: boolean;
@@ -642,7 +642,7 @@ function DisplayNameEffectName({ name, styles, animate, ignoreFont = false, show
             loop
         />
     );
-}
+}, { noop: true });
 
 function needsGradientAnimationOverride(styles: DisplayNameStyles | null | undefined): boolean {
     return styles?.effectId === DisplayNameEffects.GRADIENT
@@ -1546,7 +1546,7 @@ export default definePlugin({
             group: true,
             replacement: [
                 {
-                    match: /(handleMouseEnter:(\i),handleMouseLeave:(\i),hasHovered:\i,isHovered:(\i).{0,2000})(let \i=\i.id===\i,\i=)/,
+                    match: /(handleMouseEnter:(\i),handleMouseLeave:(\i),hasHovered:\i,isHovered:(\i).{0,2000})(let \i=\i.id===\i)/,
                     replace: "$1const smynMessageHoverProps={onMouseMove:$2,onMouseLeave:$3};arguments[0].message.showMeYourNameGroupId=!!arguments[0].groupId?`g-${arguments[0].groupId}`:null;$self.handleHoveringMessage(arguments[0].message,$4);$5",
                 },
                 {

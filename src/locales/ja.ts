@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "Discordを再起動する",
             openSettingsFolder: "設定フォルダーを開く",
             viewSourceCode: "ソースコードを表示",
-            openPlayground: "コンポーネントプレイグラウンドを開く"
+            openPlayground: "コンポーネントプレイグラウンド"
         },
         specialCards: {
             donations: {
@@ -113,7 +113,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             contributions: {
                 title: "貢献",
                 subtitle: "ご協力いただきありがとうございます!",
-                description: "Plexcord に貢献したので、クールな新しいバッジが手に入りました。",
+                description: "Plexcord に貢献してくれたので、クールな新しいバッジが付与されました！",
                 buttonTitle: "あなたが貢献したものを見る"
             }
         },
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "UIの修正",
                     description: "場合によっては、タイマーがユーザー インターフェイスを破壊する可能性があります。それを修正するには、このオプションを有効にしてください。"
+                },
+                showInHoverCard: {
+                    label: "ホバーカードに表示",
+                    description: "ボイスチャンネルでユーザーにカーソルを合わせたときに、接続している時間を表示する"
                 }
+            },
+            text: {
+                inVoiceFor: "ボイス接続時間"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "クリップリンク",
                     link: "クリップ設定で FPS と再生時間のオプションを変更してください。"
+                },
+                forceAutoClips: {
+                    label: "自動クリップを強制",
+                    description: "自動クリップを強制的に有効にします。"
+                },
+                forceAutoMontage: {
+                    label: "自動モンタージュを強制",
+                    description: "クリップの自動モンタージュを強制的に有効にします。"
+                },
+                forceDistributedClips: {
+                    label: "分散クリップを強制",
+                    description: "他のボイスチャンネルメンバーの POV クリップのリンクを強制的に有効にします。"
+                },
+                forceMediaComments: {
+                    label: "メディアコメントを強制",
+                    description: "クリップのタイムスタンプ付きコメントを強制的に有効にします。"
+                },
+                removeWatermark: {
+                    label: "透かしを削除",
+                    description: "エクスポート・共有したクリップから Discord の透かしを削除します。"
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "Decorのデコレーションを削除",
                 decoration: "Decorのデコレーション",
                 none: "なし",
-                decorationFile: "デコレーションファイル"
+                decorationFile: "デコレーションファイル",
+                changeDecoration: "Decor のデコレーションを変更"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "埋め込み権限チェックを無効にする",
                     description: "偽の絵文字やステッカーを送信するときに埋め込み許可チェックを無効にするかどうか"
+                },
+                enableClipsBypass: {
+                    label: "クリップのバイパスを有効化",
+                    description: "Nitro なしでクリップを使えるようにする"
                 }
             },
             modal: {
@@ -4925,9 +4957,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 preview: "プレビュー",
                 intro: "このプラグインを有効にすると、互換性のあるプラグインを使用している他の人のプロフィールにカスタムカラーが表示されるようになります。",
                 setColor: "独自の色を設定するには:",
-                step1: "• 以下のカラーピッカーを使用して色を選択します",
-                step2: "• [{{copy}}] ボタンをクリックします。",
-                step3: "• 非表示のテキストを自己紹介の任意の場所に貼り付けます",
+                step1: "• 下のカラーピッカーで色を選びます",
+                step2: "• {{copy}} ボタンをクリックします",
+                step3: "• 透明なテキストを自己紹介の好きな場所に貼り付けます",
                 pickers: "カラーピッカー",
                 primary: "主要な",
                 accent: "アクセント"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "ニトロカラー",
                     fake: "フェイクカラー"
                 }
+            },
+            text: {
+                copied: "3y3 をクリップボードにコピーしました！",
+                sectionHeading: "偽のプロフィールテーマ"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "音量",
                     description: "Spotify 埋め込みに設定する音量 %。 10%を超えるとかなりうるさいです"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "「サーバー情報をコピー」サブメニューの項目をサーバーのコンテキストメニューに戻します。"
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "フォルダーに通知設定を追加して一括変更できるようにします",
+            toast: {
+                muted: "{{folder}} の {{count}} 個のサーバーをミュートしました",
+                unmuted: "{{folder}} の {{count}} 個のサーバーのミュートを解除しました",
+                oneFolder: "1 個のフォルダー",
+                notificationsUpdated: "{{folder}} の {{count}} 個のサーバーの通知設定を更新しました",
+                suppressionUpdated: "{{folder}} の {{count}} 個のサーバーの抑制設定を更新しました"
+            },
+            context: {
+                allMessages: "すべてのメッセージ",
+                onlyMentions: "@メンションのみ",
+                nothing: "なし",
+                muteFolder: "フォルダーをミュート",
+                unmuteFolder: "フォルダーのミュートを解除",
+                notificationSettings: "通知設定",
+                mixed: "混在",
+                suppressEveryone: "@everyone と @here を抑制",
+                suppressRoles: "@ロールのメンションを抑制"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "逆シフト応答",
                     description: "Discordのシフト返信動作を反転します（シフト返信にユーザーをメンションできるようにします）"
+                },
+                dmMentionToggle: {
+                    label: "DM でのメンション切り替え",
+                    description: "DM とグループ DM で返信メンションの切り替えを表示する"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "ネイティブアプリで開かれたリンク"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "動画の添付ファイルと埋め込みを mpv で開きます。",
+            option: {
+                openOnClick: {
+                    label: "クリックで開く",
+                    description: "クリックしたときに動画を mpv で開きます。Alt、Shift、Ctrl、Meta を押しながらクリックするとインラインで再生します。"
+                }
+            },
+            text: {
+                openInMpv: "mpv で開く",
+                failed: "mpv を開けませんでした: {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "互換性のある Quest に自動で登録します。",
                     autoEnrollTooltip: "Discord の実行中に検出された、対象となる表示中・未受取・未無視・期限内の Quest に参加登録します。\n\n自動完了のキューに入れずに Quest に参加登録します。既知のレート制限のクールダウンを待機します。不明なエラー、再試行間隔のないレート制限、または参加登録の失敗が繰り返された場合は停止します。",
                     autoCompleteTypes: "次の報酬とタスクの組み合わせの Quest を自動完了:",
-                    autoCompleteTypesTooltip: "「モバイルで動画を視聴」Quest は、デスクトップから参加登録できるモバイル Quest でのみ機能します。モバイルでの参加登録に限定されている Quest は、まずモバイル端末で参加登録してからデスクトップに戻り、Quest を更新してください。\n\n動画関連の Quest は通常、進捗レポートとともにスタックトレースを送信します。つまり Discord はどの関数が呼ばれたかを正確に把握でき、自分たちの関数が進捗を開始したことを検証できます。Questify はこのスタックトレースを消去しますが、それがないこと自体も、あることと同じくらい手がかりになります。\n\n「デスクトップでプレイ」「PlayStation でプレイ」「Xbox でプレイ」「アクティビティをプレイ」「アクティビティでの実績」Quest は、Discord による制限のため公式デスクトップクライアントでのみ利用できます。Web 拡張機能や Plextron などのサードパーティクライアントは、これらの Quest タイプの自動完了に対応していません。\n\nゲーム関連の Quest は通常、ハートビートレポートとともにゲームのフィンガープリントを送信します。つまり Discord は数万人のユーザーのデータを使い、他のユーザーが本物のゲームを使っているか実行ファイルをエミュレートしているかを判断できます。この値を偽装する現実的な方法はないため Questify は空のままにしますが、それがないことは下手に偽装するのと同じくらい手がかりになります。\n\n選択した報酬とタスクの組み合わせは、手動でキューに入れた Quest と自動で開始された Quest の両方に適用されます。自動完了は Quest ページの Quest ボタン、または自動処理から開始されます。上で同時完了が有効でない限り、Quest はキューに入れた順に完了します。\n\nQuest の自動完了は、利用可能な中で最もリスクの高い危険な設定です。自己責任で有効にしてください。",
+                    autoCompleteTypesTooltip: "「モバイルで動画を視聴」Quest は、デスクトップから参加登録できるモバイル Quest でのみ機能します。モバイルでの参加登録に限定されている Quest は、まずモバイル端末で参加登録してからデスクトップに戻り、Quest を更新してください。\n\n動画関連の Quest は通常、進捗レポートとともにスタックトレースを送信します。つまり Discord はどの関数が呼ばれたかを正確に把握でき、自分たちの関数が進捗を開始したことを検証できます。Questify はこのスタックトレースを消去しますが、それがないこと自体も、あることと同じくらい手がかりになります。\n\n「デスクトップでプレイ」「アクティビティをプレイ」「アクティビティでの実績」Quest は、Discord による制限のため公式デスクトップクライアントでのみ利用できます。Web 拡張機能や Plextron などのサードパーティクライアントは、これらの Quest タイプの自動完了に対応していません。「PlayStation でプレイ」「Xbox でプレイ」Quest は、「デスクトップでプレイ」Quest でもある場合を除き、それぞれのプラットフォームでのみ利用できます。\n\nゲーム関連の Quest は通常、ハートビートレポートとともにゲームのフィンガープリントを送信します。つまり Discord は数万人のユーザーのデータを使い、他のユーザーが本物のゲームを使っているか実行ファイルをエミュレートしているかを判断できます。この値を偽装する現実的な方法はないため Questify は空のままにしますが、それがないことは下手に偽装するのと同じくらい手がかりになります。\n\n選択した報酬とタスクの組み合わせは、手動でキューに入れた Quest と自動で開始された Quest の両方に適用されます。自動完了は Quest ページの Quest ボタン、または自動処理から開始されます。上で同時完了が有効でない限り、Quest はキューに入れた順に完了します。\n\nQuest の自動完了は、利用可能な中で最もリスクの高い危険な設定です。自己責任で有効にしてください。",
                     stagger: "順番に自動完了する Quest に 5 秒〜3 分の間隔を入れる:",
                     staggerTooltip: "Quest が終了した後、次のキュー内の Quest を開始する前に 5 秒から 3 分のランダムな遅延を待ちます。\n\nこの設定は順次自動完了にのみ適用され、下で同時完了が有効な場合は効果がありません。",
                     autoCompleteTypesPlaceholder: "報酬とタスクの組み合わせを検索..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "グループ",
                     description: "グループチャットから削除されたときに通知する"
+                },
+                roles: {
+                    label: "ロール",
+                    description: "ロールを剥奪されたときに通知する"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "あなたはもうサーバー {{server}} にはいません。",
                 noLongerFriend: "あなたはもう {{user}} とは友達ではありません。",
                 friendRequestRevoked: "{{user}} からの友達リクエストは取り消されました。",
-                ok: "わかりました"
+                ok: "わかりました",
+                lostRoles: "{{server}} でロール {{roles}} を失いました"
             },
             text: {
                 relationshipNotifier: "関係通知"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "デフォルトの許可されたユーザーとロールのドロップダウン状態",
                     description: "非表示チャネルの許可されたユーザーとロールのドロップダウンをデフォルトで開くかどうか"
+                },
+                channelFilter: {
+                    label: "チャンネルフィルター",
+                    description: "表示する非表示チャンネル。その他の非表示チャンネルは、Discord が隠していなければ名前とトピックのみ表示されますが、ボイスチャンネルでは誰が接続しているかを確認できます。",
+                    all: "すべての非表示チャンネル",
+                    voice: "ボイスとステージチャンネルのみ",
+                    voiceWithUsers: "ユーザーが接続しているボイスとステージチャンネルのみ"
                 }
             },
             channelType: {
@@ -10163,16 +10255,17 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "発表",
                 forum: "フォーラム",
                 voice: "声",
-                stage: "ステージ"
+                stage: "ステージ",
+                media: "メディア"
             },
             sortOrder: {
-                latestActivity: "最新の活動",
+                latestActivity: "最近のアクティビティ",
                 creationDate: "作成日"
             },
             forumLayout: {
                 default: "未設定",
-                list: "リストビュー",
-                grid: "ギャラリービュー"
+                list: "リスト",
+                grid: "ギャラリー"
             },
             videoQuality: {
                 auto: "自動",
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord はこのプラグインの機能の大部分を修正しました({{link}})。非表示のチャンネルは「アクセスなし」と表示されるようになり、名前、トピック、アクセスできる人などを見ることはできなくなりました。",
                 announcement: "公式のお知らせを読む",
                 nothingToDo: "これを修正するために私たちにできることはありません。ただし、チャンネルが存在することや、プライベートボイスチャンネルに誰が接続しているかは引き続き確認できます。"
+            },
+            lockScreen: {
+                off: "オフ",
+                none: "なし",
+                hiddenCategory: "非表示のカテゴリー名",
+                category: "カテゴリー",
+                created: "作成日時",
+                postSlowmode: "投稿の低速モード",
+                slowmode: "低速モード",
+                slowmodeInPosts: "投稿内の低速モード",
+                hidesInactivePosts: "非アクティブな投稿を非表示にするまで",
+                hidesInactiveThreads: "非アクティブなスレッドを非表示にするまで",
+                defaultLayout: "デフォルトのレイアウト",
+                defaultSortOrder: "デフォルトの並び順",
+                bitrate: "ビットレート",
+                users: "{{count}} 人",
+                unlimited: "無制限",
+                userLimit: "ユーザー数制限",
+                videoQuality: "画質",
+                region: "地域",
+                automatic: "自動",
+                ageRestricted: "年齢制限あり",
+                spoiler: "ネタバレ",
+                requireTag: "投稿にはタグが必要",
+                titleHidden: "非表示の {{type}} チャンネル",
+                titleLocked: "ロックされた {{type}} チャンネル",
+                descObfuscated: "アクセス権がないため、Discord が名前と内容を隠しています。",
+                descHidden: "この {{type}} チャンネルへのアクセス権がありません。",
+                descLocked: "この {{type}} チャンネルに接続する権限がありません。",
+                descLockedObfuscated: "このチャンネルに接続する権限がありません。",
+                unknownUser: "不明なユーザー",
+                connected: "接続中",
+                nobodyConnected: "現在接続している人はいません。",
+                details: "詳細",
+                subscriptionTiers: "サブスクリプションのティア"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "ルールを追加",
                 empty: "空のルール",
                 rule: "ルール",
+                notIncludes: "含まない場合のみ"
             },
             text: {
                 optionallyOnlyApplyThis: "任意で、メッセージにこのテキストが含まれる場合のみこのルールを適用します。",
                 emptyRule: "空のルール {{number}}",
-                ruleWithFind: "ルール {{number}} - {{find}}"
+                ruleWithFind: "ルール {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "必要に応じて、メッセージがこのテキストを含まない場合にのみこのルールを適用します。"
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         unitConverter: {
             name: "UnitConverter",
-            description: "メートル単位をインペリアル単位に、またはその逆に変換します",
+            description: "メートル法の単位をヤード・ポンド法に、またはその逆に変換します",
             tooltip: "単位の変換",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "ボイスチャット中"
+                inVoiceChat: "ボイスチャット中",
+                inHiddenStage: "非表示のステージチャンネルにいます",
+                inHiddenVoice: "非表示のボイスチャンネルにいます"
             },
             notification: {
                 cannotJoin: "ユーザーのボイスチャンネルに参加できません。"
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "より良いコーデック",
-                    description: "問題が発生する可能性があります!配信時に AV1 や VP9 などのより良いコーデックを優先します。画質は向上するはずですが、配信が延々と読み込まれるなどの問題が起きることがあります。"
+                    description: "問題が発生する可能性があります！デバイスがハードウェアでエンコードできる場合、H264 より優先される AV1 コーデックを有効にします。画質は向上するはずですが、配信が延々と読み込まれるなどの問題が起きることがあります。"
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "有効にすると、リアクションしたユーザーのアバターをクリックしたときにリアクションを追加せずプロフィールを開きます",
                     label: "クリック可能なアバター"
+                },
+                reactionLimit: {
+                    label: "リアクション数の上限",
+                    description: "リアクションがこの数以下のメッセージにのみ表示する"
+                },
+                reactorLimit: {
+                    label: "リアクションしたユーザー数の上限",
+                    description: "リアクションしたユーザーがこの数以下のリアクションにのみ表示する（0 で常に表示）"
+                },
+                disableReadOnlyChannels: {
+                    label: "読み取り専用チャンネルで無効化",
+                    description: "お知らせチャンネルなど、メッセージを送信できないチャンネルのメッセージには表示しない"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "ステッカーパックファイルを開く",
                 stickers: "ステッカー+",
                 categoryTitle: "カテゴリー、{{title}}",
-                searchStickers: "ステッカーを検索",
+                searchStickers: "ぴったりのスタンプを見つけよう",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext が未定義です",
                 recentlyUsed: "最近使用",
                 addFromUrl: "URLから追加",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "インスタンスの API ベース URL"
                 },
                 apiKey: {
-                    description: "Last.fm API キー。必須ではありませんが、共有キーのレート制限を避けるため強く推奨します",
+                    description: "Last.fm API キー。Last.fm Pro アカウントが必要です",
                     label: "API キー"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "曲名のみを使用",
                 useAlbumNameFalls: "アルバム名を使用（曲にアルバムがなければカスタムステータステキスト）",
                 useGenericPlaceholder: "汎用プレースホルダーを使用",
-                lastFm: "Last.FM",
                 howToCreateAn: "API キーの作成方法",
                 set: "設定:",
                 applicationName: "アプリケーション名",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "カスタムListenBrainzインスタンスを使用するには、まずPlexcordの接続を許可する必要があります。",
                 allowInstance: "インスタンスを許可",
                 listenBrainzCompatible: "ListenBrainz互換（セルフホスト）",
-                and: "と"
+                and: "と",
+                aboutApiKeys: "Last.fm API キーについて",
+                proRequired: "API キーを取得するには Last.fm Pro サブスクリプション（月額 5 ドル）が必要です。Pro をお持ちの場合は API キーを作成し、設定に入力してください。",
+                scrapeFallback: "Pro をお持ちでない場合、Plexcord は Last.fm からデータをスクレイピングしようとします。自分の API キーを使うより信頼性が低い場合があります。",
+                freeKeyTitle: "API キーを無料で入手する方法",
+                freeKeyApps: "Web Scrobbler、OpenScrobbler、fmbot など、他の Last.fm アプリの API キーを使えます。",
+                freeKeyCopy: "いずれかへのログインを始め、開かれた URL を確認してください。次の後ろにある値をコピーします",
+                freeKeyExample: "API キーは次のような形式です:",
+                freeKeyNotReal: "（これは本物ではありません）",
+                freeKeySafe: "これらのアプリは Last.fm から特別扱いされているので、心配する必要はありません。"
             }
         },
         noMiddleClickPaste: {

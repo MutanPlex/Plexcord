@@ -23,7 +23,8 @@ const settings = definePluginSettings({
         label: () => t(plugin.betterYoutubeEmbeds.option.blockAds.label),
         description: () => t(plugin.betterYoutubeEmbeds.option.blockAds.description),
         type: OptionType.BOOLEAN,
-        default: true
+        default: true,
+        restartNeeded: true
     }
 });
 

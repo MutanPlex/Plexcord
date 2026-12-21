@@ -54,14 +54,6 @@
     background-color: var(--pc-spotify-green-80);
 }
 
-.pc-spotify-tooltip-text {
-    overflow: hidden;
-    white-space: nowrap;
-    padding-right: 0.2em;
-    max-width: 100%;
-    margin: unset;
-}
-
 .pc-spotify-repeat-1 {
     font-size: 70%;
     position: absolute;
@@ -190,10 +182,6 @@
 
 #pc-spotify-progress-bar:hover > [class*="slider"] [class*="grabber"] {
     opacity: 1;
-}
-
-#pc-spotify-progress-text {
-    margin: 0;
 }
 
 .pc-spotify-progress-time {

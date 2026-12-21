@@ -715,6 +715,10 @@ export const Devs = /* #__PURE__*/ Object.freeze({
         name: "Nays",
         id: 344871509677965313n
     },
+    BioTomateDE: {
+        name: "BioTomateDE",
+        id: 1383525574508679228n
+    },
     NiNoX: {
         name: "NiNoX",
         id: 123435354958200833n
@@ -1222,6 +1226,22 @@ export const PcDevs = /* #__PURE__*/ Object.freeze({
     ShaunLWM: {
         name: "sprxsheep",
         id: 130964561900732416n
+    },
+    Rockykln: {
+        name: "Rockykln",
+        id: 722068753617125466n
+    },
+    greyxp1: {
+        name: "greyxp1",
+        id: 1233920168196046892n
+    },
+    rusk: {
+        name: "rusk",
+        id: 1143039379317719121n
+    },
+    Miguelki: {
+        name: "Miguelki",
+        id: 523415130751500298n
     },
 } satisfies Record<string, PcDev>);
 

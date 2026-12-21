@@ -31,7 +31,7 @@ export default definePlugin({
                     replace: '$&...Plexcord.Api.SurfaceClasses._useSurfaceProps("channelList"),'
                 },
                 {
-                    match: /ref:\i.{0,70}#{intl::vTl6Lk::raw}\),/,
+                    match: /ref:\i.{0,100}#{intl::vTl6Lk::raw}\),/,
                     replace: "...Plexcord.Api.SurfaceClasses._useSurfaceProps('userArea'),$&"
                 }
             ]

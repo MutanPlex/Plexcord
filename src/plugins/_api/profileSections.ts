@@ -18,16 +18,8 @@ export default definePlugin({
         {
             find: ".SIDEBAR,disableToolbar:",
             replacement: {
-                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id)\}\)\}\))(?=.{0,100}user:\i,widgets:)/,
+                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id)\}\)\}\))(?=.{0,200}user:\i,widgets:)/,
                 replace: "$1,Plexcord.Api.ProfileSections.renderProfileSections({userId:$2,isSideBar:true})",
-            }
-        },
-        // user profile modal
-        {
-            find: ",applicationRoleConnection:",
-            replacement: {
-                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id),.{0,100}}\)}\)),/,
-                replace: "$1,Plexcord.Api.ProfileSections.renderProfileSections({userId:$2,isSideBar:false}),",
             }
         },
         // user profile modal v2

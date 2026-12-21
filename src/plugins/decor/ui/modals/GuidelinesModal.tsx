@@ -6,12 +6,13 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import { ConfirmModal } from "@components/ConfirmModal";
 import { Link } from "@components/Link";
 import { Paragraph } from "@components/Paragraph";
 import { RenderModalProps } from "@plexcord/discord-types";
 import { settings } from "@plugins/decor/settings";
 import { DecorationModalClasses, requireAvatarDecorationModal } from "@plugins/decor/ui";
-import { ConfirmModal, openModal } from "@webpack/common";
+import { openModal } from "@webpack/common";
 
 import { openCreateDecorationModal } from "./CreateDecorationModal";
 

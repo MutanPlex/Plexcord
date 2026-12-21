@@ -10,9 +10,9 @@ import { useSettings } from "@api/Settings";
 import { Divider } from "@components/Divider";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
+import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
 import { IS_MAC } from "@utils/constants";
-import { Margins } from "@utils/margins";
 import { identity } from "@utils/misc";
 import { Select } from "@webpack/common";
 

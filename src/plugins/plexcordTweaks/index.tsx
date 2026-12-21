@@ -191,7 +191,7 @@ export default definePlugin({
     patches: [
         // Remove Activity Section above Member List
         {
-            find: ".GLOBAL_FEED});",
+            find: ".getDebugImpressionCappingDisabled();",
             predicate: () => settings.store.removeActivitySection,
             replacement: {
                 match: /null==\i\|\|0.{0,100}VIEW_CHANNEL\)&&/,
@@ -241,10 +241,10 @@ export default definePlugin({
             predicate: () => settings.store.removeChannelSuggestions
         },
         {
-            find: "UserProfileBadgeListRows",
+            find: '"UserProfileBadgeList"',
             replacement: {
-                match: /let (\i)=\i&&!\i(?=,\i=\1\?Math\.max\()/,
-                replace: "let $1=!1"
+                match: /(?<=let \i=)(\i)(\?0:Math\.max\(.{0,40}?return \i=)\1/,
+                replace: "!0$2!0"
             },
             predicate: () => settings.store.showAllBadges
         },

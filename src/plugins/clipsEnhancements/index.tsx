@@ -9,14 +9,22 @@ import { plugin, t } from "@api/i18n";
 import { definePluginSettings, migratePluginSettings } from "@api/Settings";
 import { Button } from "@components/Button";
 import { Activity } from "@plexcord/discord-types";
-import { Devs } from "@utils/constants";
+import { Devs, PcDevs } from "@utils/constants";
 import { getIntlMessage } from "@utils/index";
 import definePlugin, { OptionType } from "@utils/types";
-import { PresenceStore, SettingsRouter, UserStore } from "@webpack/common";
+import { FluxDispatcher, PresenceStore, SettingsRouter, UserStore } from "@webpack/common";
 
 const extraTimeslots = [3, 4, 5, 6, 7, 10, 15, 20, 25, 30];
 const extraResolutions = [240, 360, 2160, 4320];
 const extraFramerates = [45, 90, 120, 144, 165, 240];
+
+function setExperimentOverride(experimentId: string, enabled: boolean) {
+    FluxDispatcher.dispatch({
+        type: "EXPERIMENT_OVERRIDE_BUCKET",
+        experimentId,
+        experimentBucket: enabled ? 1 : 0
+    });
+}
 
 const settings = definePluginSettings({
     richPresenceTagging: {
@@ -28,6 +36,44 @@ const settings = definePluginSettings({
             { label: () => t(plugin.clipsEnhancements.option.richPresenceTagging.only), value: "whenMatched", default: true },
             { label: () => t(plugin.clipsEnhancements.option.richPresenceTagging.never), value: "never" },
         ]
+    },
+    forceAutoClips: {
+        label: () => t(plugin.clipsEnhancements.option.forceAutoClips.label),
+        description: () => t(plugin.clipsEnhancements.option.forceAutoClips.description),
+        type: OptionType.BOOLEAN,
+        default: true,
+        restartNeeded: true,
+        onChange: value => setExperimentOverride("2026-09-autoclips", value)
+    },
+    forceAutoMontage: {
+        label: () => t(plugin.clipsEnhancements.option.forceAutoMontage.label),
+        description: () => t(plugin.clipsEnhancements.option.forceAutoMontage.description),
+        type: OptionType.BOOLEAN,
+        default: false,
+        restartNeeded: true,
+        onChange: value => setExperimentOverride("2026-08-automontage", value)
+    },
+    forceDistributedClips: {
+        label: () => t(plugin.clipsEnhancements.option.forceDistributedClips.label),
+        description: () => t(plugin.clipsEnhancements.option.forceDistributedClips.description),
+        type: OptionType.BOOLEAN,
+        default: false,
+        restartNeeded: true,
+        onChange: value => setExperimentOverride("2026-05-distributed-clips", value)
+    },
+    forceMediaComments: {
+        label: () => t(plugin.clipsEnhancements.option.forceMediaComments.label),
+        description: () => t(plugin.clipsEnhancements.option.forceMediaComments.description),
+        type: OptionType.BOOLEAN,
+        default: false,
+        restartNeeded: true,
+        onChange: value => setExperimentOverride("2026-05-clips-media-comments", value)
+    },
+    removeWatermark: {
+        label: () => t(plugin.clipsEnhancements.option.removeWatermark.label),
+        description: () => t(plugin.clipsEnhancements.option.removeWatermark.description),
+        type: OptionType.BOOLEAN,
+        default: true
     },
     clipsLink: {
         label: () => t(plugin.clipsEnhancements.option.clipsLink.label),
@@ -53,7 +99,7 @@ migratePluginSettings("ClipsEnhancements", "TimelessClips");
 export default definePlugin({
     name: "ClipsEnhancements",
     description: () => t(plugin.clipsEnhancements.description),
-    authors: [Devs.niko],
+    authors: [Devs.niko, PcDevs.Miguelki],
     tags: ["media", "activity"],
 
     settings,
@@ -82,7 +128,29 @@ export default definePlugin({
                 }
             ]
         },
+        {
+            find: "Failed to load the clip share watermark",
+            predicate: () => settings.store.removeWatermark,
+            replacement: {
+                match: /\i&&!\i&&\i\.type===\i\.\i\.CLIP\)(?=.{0,50}"Failed to load the clip share watermark; aborting export")/,
+                replace: "false&&$&"
+            }
+        },
     ],
+
+    start() {
+        setExperimentOverride("2026-09-autoclips", settings.store.forceAutoClips);
+        setExperimentOverride("2026-08-automontage", settings.store.forceAutoMontage);
+        setExperimentOverride("2026-05-distributed-clips", settings.store.forceDistributedClips);
+        setExperimentOverride("2026-05-clips-media-comments", settings.store.forceMediaComments);
+    },
+
+    stop() {
+        setExperimentOverride("2026-09-autoclips", false);
+        setExperimentOverride("2026-08-automontage", false);
+        setExperimentOverride("2026-05-distributed-clips", false);
+        setExperimentOverride("2026-05-clips-media-comments", false);
+    },
 
     patchTimeslots(timeslots: { id: string; value: number; label: string; }[]) {
         const newTimeslots = [...timeslots];

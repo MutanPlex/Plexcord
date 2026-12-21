@@ -8,12 +8,14 @@
 import "./styles.css";
 
 import { plugin, t } from "@api/i18n";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
-import { patchActivityList } from "./patch-helpers/activityList";
-import { showAllActivitiesComponent } from "./patch-helpers/popout";
+import { patchActivityList as ActivityList } from "./patch-helpers/activityList";
+import { showAllActivitiesComponent as AllActivities } from "./patch-helpers/popout";
 import { settings } from "./settings";
+import { ActivityListProps, AllActivitiesProps } from "./types";
 
 export default definePlugin({
     name: "BetterActivities",
@@ -21,10 +23,8 @@ export default definePlugin({
     authors: [Devs.D3SOX, Devs.Arjix, Devs.AutumnVN, Devs.thororen],
     tags: ["activity"],
     settings,
-
-    patchActivityList,
-    showAllActivitiesComponent,
-
+    renderActivityList: (props: ActivityListProps) => <ErrorBoundary noop><ActivityList {...props} /></ErrorBoundary>,
+    renderAllActivities: (props: AllActivitiesProps) => <ErrorBoundary noop><AllActivities {...props} /></ErrorBoundary>,
     patches: [
         {
             // Patch activity icons
@@ -42,7 +42,7 @@ export default definePlugin({
                 },
                 {
                     match: /(?<=hideTooltip:.{0,4}}=(\i).*?{}\))\]/g,
-                    replace: ",$self.patchActivityList($1)]",
+                    replace: ",$self.renderActivityList($1)]",
                     predicate: () => settings.store.memberList,
                 }
             ],
@@ -52,7 +52,7 @@ export default definePlugin({
             find: '"UserProfilePopout");',
             replacement: {
                 match: /((\i)=.{0,10}(\i)\.id\).*?)\(0,\i\.jsxs?.{0,150}onClose:\i\}\)(?=.{0,30}userId:\i\.id)/,
-                replace: "$1$self.showAllActivitiesComponent({ activity: $2, user: $3 })"
+                replace: "$1$self.renderAllActivities({ activity: $2, user: $3 })"
             },
             predicate: () => settings.store.userPopout
         },

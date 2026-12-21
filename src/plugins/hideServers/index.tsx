@@ -13,7 +13,7 @@ import { addServerListElement, removeServerListElement, ServerListRenderPosition
 import { Guild } from "@plexcord/discord-types";
 import { PcDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
-import { Menu, React, SortedGuildStore, useStateFromStores } from "@webpack/common";
+import { Menu, React, SelectedGuildStore, SortedGuildStore, useStateFromStores } from "@webpack/common";
 
 import hiddenServersButton from "./components/HiddenServersButton";
 import { HiddenServersStore } from "./HiddenServersStore";
@@ -114,6 +114,10 @@ export default definePlugin({
                 {
                     match: /let.{0,10}{disableAppDownload:\i=\i\.isPlatformEmbedded/,
                     replace: "$self.useStore();$&",
+                },
+                {
+                    match: /(?<=getNode\((\i)\);if\(\i\?\.parentId==null\)break;\i=this\.nodeRefs\[)(?=\i\.parentId\])/,
+                    replace: "$1="
                 }
             ]
         },
@@ -147,23 +151,31 @@ export default definePlugin({
             undefined,
             (old, newer) => old.size === newer.size
         );
+
+        if (!(hiddenGuilds instanceof Set)) return guilds;
+
+        const selectedGuildId = SelectedGuildStore.getGuildId()?.toString();
+
         return guilds.flatMap(guild => {
-            if (!(hiddenGuilds instanceof Set)) return [guild];
-            if (guild.type === "guild" && hiddenGuilds.has(guild.id.toString())) {
+            if (guild.type === "guild" && hiddenGuilds.has(guild.id.toString()) && guild.id.toString() !== selectedGuildId) {
                 return [];
             }
 
             if (guild.type === "folder" && hiddenGuilds.has("folder-" + guild.id.toString())) {
                 return [];
             }
-            const newGuild = Object.assign({}, guild);
-            newGuild.children = guild.children.filter(
+
+            const newChildren = guild.children.filter(
                 child =>
-                    !hiddenGuilds.has(child.id.toString()) &&
-                    !(child.type === "folder" && hiddenGuilds.has("folder-" + child.id.toString()))
+                    child.id.toString() === selectedGuildId ||
+                    (!hiddenGuilds.has(child.id.toString()) &&
+                        !(child.type === "folder" && hiddenGuilds.has("folder-" + child.id.toString())))
             );
 
-            return [newGuild];
+            // keep the original node when nothing was filtered out, so React can bail out of re-renders
+            if (newChildren.length === guild.children.length) return [guild];
+
+            return [{ ...guild, children: newChildren }];
         });
     },
 
@@ -173,7 +185,7 @@ export default definePlugin({
             if (result?.record?.guild_id && hiddenGuilds.has(result.record.guild_id)) {
                 return false;
             }
-            if (result.type === "GUILD" && hiddenGuilds.has(result.record!.id!)) {
+            if (result.type === "GUILD" && result.record?.id && hiddenGuilds.has(result.record.id)) {
                 return false;
             }
             return true;

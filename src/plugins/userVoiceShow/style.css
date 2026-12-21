@@ -29,17 +29,6 @@
     gap: 6px;
 }
 
-.pc-uvs-name {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.pc-uvs-guild-icon {
-    border-radius: 100%;
-    align-self: center;
-}
-
 .pc-uvs-pc-members {
     display: flex;
     gap: 6px;

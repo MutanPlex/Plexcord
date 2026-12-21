@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "Khởi chạy lại Discord",
             openSettingsFolder: "Mở thư mục cài đặt",
             viewSourceCode: "Xem mã nguồn",
-            openPlayground: "Mở sân thử nghiệm thành phần"
+            openPlayground: "Sân chơi thành phần"
         },
         specialCards: {
             donations: {
@@ -113,7 +113,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             contributions: {
                 title: "Đóng góp",
                 subtitle: "Cảm ơn bạn đã đóng góp!",
-                description: "Vì bạn đã đóng góp cho Plexcord nên giờ đây bạn có một huy hiệu mới thú vị!",
+                description: "Vì bạn đã đóng góp cho Plexcord, giờ bạn có một huy hiệu mới thật ngầu!",
                 buttonTitle: "Xem những gì bạn đã đóng góp"
             }
         },
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "Sửa giao diện người dùng",
                     description: "Trong một số trường hợp, bộ hẹn giờ có thể làm hỏng giao diện người dùng. Kích hoạt tùy chọn này để sửa nó."
+                },
+                showInHoverCard: {
+                    label: "Hiển thị trong thẻ khi di chuột",
+                    description: "Hiển thị thời gian người dùng đã kết nối khi di chuột lên họ trong kênh thoại"
                 }
+            },
+            text: {
+                inVoiceFor: "Trong kênh thoại được"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "Liên kết clip",
                     link: "Thay đổi tùy chọn FPS và thời lượng trong cài đặt Clip!"
+                },
+                forceAutoClips: {
+                    label: "Buộc bật clip tự động",
+                    description: "Buộc bật clip tự động."
+                },
+                forceAutoMontage: {
+                    label: "Buộc bật dựng clip tự động",
+                    description: "Buộc bật tính năng dựng clip tự động."
+                },
+                forceDistributedClips: {
+                    label: "Buộc bật clip phân tán",
+                    description: "Buộc bật liên kết clip POV từ các thành viên khác trong kênh thoại."
+                },
+                forceMediaComments: {
+                    label: "Buộc bật bình luận đa phương tiện",
+                    description: "Buộc bật bình luận có mốc thời gian trên clip."
+                },
+                removeWatermark: {
+                    label: "Xóa hình mờ",
+                    description: "Xóa hình mờ Discord khỏi clip được xuất và chia sẻ."
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "Gỡ trang trí Decor",
                 decoration: "Trang trí Decor",
                 none: "Không có",
-                decorationFile: "Tệp trang trí"
+                decorationFile: "Tệp trang trí",
+                changeDecoration: "Đổi trang trí Decor"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "Tắt kiểm tra quyền nhúng",
                     description: "Có tắt tính năng kiểm tra quyền nhúng khi gửi biểu tượng cảm xúc và nhãn dán giả hay không"
+                },
+                enableClipsBypass: {
+                    label: "Bật vượt giới hạn clip",
+                    description: "Cho phép dùng clip mà không cần Nitro"
                 }
             },
             modal: {
@@ -4925,9 +4957,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 preview: "Xem trước",
                 intro: "Sau khi kích hoạt plugin này, bạn sẽ thấy màu tùy chỉnh trong hồ sơ của những người khác sử dụng plugin tương thích.",
                 setColor: "Để thiết lập màu sắc của riêng bạn:",
-                step1: "• Sử dụng công cụ chọn màu bên dưới để chọn màu của bạn",
-                step2: "• Nhấp vào nút {{copy}}",
-                step3: "• Dán văn bản vô hình vào bất cứ đâu trong tiểu sử của bạn",
+                step1: "• Dùng bộ chọn màu bên dưới để chọn màu của bạn",
+                step2: "• Nhấn nút {{copy}}",
+                step3: "• Dán văn bản vô hình vào bất kỳ đâu trong tiểu sử của bạn",
                 pickers: "Bộ chọn màu",
                 primary: "Sơ đẳng",
                 accent: "Giọng"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "Màu nitơ",
                     fake: "Màu giả"
                 }
+            },
+            text: {
+                copied: "Đã sao chép 3y3 vào bộ nhớ tạm!",
+                sectionHeading: "Chủ đề hồ sơ giả"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Âm lượng",
                     description: "% âm lượng cần đặt cho nội dung nhúng Spotify. Bất cứ điều gì trên 10% đều rất ồn ào"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "Đưa các mục trong menu con Sao chép thông tin máy chủ trở lại menu ngữ cảnh của máy chủ."
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "Thêm cài đặt thông báo cho thư mục để thay đổi hàng loạt",
+            toast: {
+                muted: "Đã tắt tiếng {{count}} máy chủ trong {{folder}}",
+                unmuted: "Đã bật tiếng {{count}} máy chủ trong {{folder}}",
+                oneFolder: "1 thư mục",
+                notificationsUpdated: "Đã cập nhật cài đặt thông báo cho {{count}} máy chủ trong {{folder}}",
+                suppressionUpdated: "Đã cập nhật cài đặt chặn cho {{count}} máy chủ trong {{folder}}"
+            },
+            context: {
+                allMessages: "Tất cả tin nhắn",
+                onlyMentions: "Chỉ @nhắc đến",
+                nothing: "Không có gì",
+                muteFolder: "Tắt tiếng thư mục",
+                unmuteFolder: "Bật tiếng thư mục",
+                notificationSettings: "Cài đặt thông báo",
+                mixed: "Hỗn hợp",
+                suppressEveryone: "Chặn @everyone và @here",
+                suppressRoles: "Chặn nhắc đến @vai trò"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "Trả lời dịch chuyển ngược",
                     description: "Đảo ngược hành vi trả lời theo ca của Discord (cho phép người dùng đề cập đến trả lời theo ca)"
+                },
+                dmMentionToggle: {
+                    label: "Nút nhắc đến trong DM",
+                    description: "Hiển thị nút nhắc đến khi trả lời trong DM và DM nhóm"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "Đã mở liên kết trong ứng dụng gốc"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "Mở tệp đính kèm video và nội dung nhúng trong mpv.",
+            option: {
+                openOnClick: {
+                    label: "Mở khi nhấp",
+                    description: "Mở video trong mpv khi nhấp. Giữ Alt, Shift, Ctrl hoặc Meta để phát ngay trong trò chuyện."
+                }
+            },
+            text: {
+                openInMpv: "Mở trong mpv",
+                failed: "Không thể mở mpv: {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "Tự động đăng ký các Quest tương thích.",
                     autoEnrollTooltip: "Đăng ký các Quest đủ điều kiện, hiển thị, chưa nhận, không bị bỏ qua và chưa hết hạn được phát hiện khi Discord đang chạy.\n\nĐăng ký Quest mà không đưa vào hàng đợi tự động hoàn thành. Chờ hết thời gian giới hạn tốc độ đã biết. Dừng khi gặp lỗi không xác định, giới hạn tốc độ không có thời gian thử lại hoặc đăng ký thất bại nhiều lần.",
                     autoCompleteTypes: "Tự động hoàn thành Quest có các tổ hợp phần thưởng và nhiệm vụ này:",
-                    autoCompleteTypesTooltip: "Quest Xem video trên di động chỉ hoạt động với Quest di động có thể đăng ký từ máy tính. Nếu Quest chỉ cho phép đăng ký trên di động, bạn phải đăng ký trên thiết bị di động trước rồi mới quay lại máy tính và làm mới Quest.\n\nTất cả Quest liên quan đến video thường gửi stack trace cùng báo cáo tiến độ. Điều này có nghĩa Discord biết chính xác hàm nào đã được gọi và có thể xác minh rằng chính hàm của họ đã khởi tạo tiến độ. Questify xóa stack trace này, nhưng việc thiếu nó cũng dễ lộ như việc có nó.\n\nQuest Chơi trên máy tính, Chơi trên PlayStation, Chơi trên Xbox, Chơi hoạt động và Thành tích trong hoạt động chỉ có trên ứng dụng máy tính chính thức do giới hạn của Discord. Ứng dụng bên thứ ba như tiện ích web, Plextron và các ứng dụng khác không hỗ trợ tự động hoàn thành các loại Quest này.\n\nTất cả Quest liên quan đến trò chơi thường gửi dấu vân tay trò chơi cùng báo cáo heartbeat. Điều này có nghĩa Discord có thể dùng dữ liệu từ hàng chục nghìn người dùng để xác định người dùng khác có khả năng đang dùng trò chơi thật hay đang giả lập tệp thực thi. Không có cách hợp lý để giả mạo giá trị này, nên Questify để trống, nhưng việc thiếu nó cũng dễ lộ như giả mạo kém.\n\nCác tổ hợp phần thưởng và nhiệm vụ đã chọn áp dụng cho cả Quest được đưa vào hàng đợi thủ công và Quest được bắt đầu tự động. Tự động hoàn thành bắt đầu từ nút Quest trên trang Quest hoặc xử lý tự động. Quest được hoàn thành theo thứ tự vào hàng đợi, trừ khi hoàn thành đồng thời được bật ở trên.\n\nTự động hoàn thành Quest là cài đặt nguy hiểm rủi ro nhất hiện có. Bật với rủi ro của riêng bạn.",
+                    autoCompleteTypesTooltip: "Quest Xem video trên di động chỉ hoạt động với Quest di động có thể đăng ký từ máy tính. Nếu Quest chỉ cho phép đăng ký trên di động, bạn phải đăng ký trên thiết bị di động trước rồi mới quay lại máy tính và làm mới Quest.\n\nTất cả Quest liên quan đến video thường gửi stack trace cùng báo cáo tiến độ. Điều này có nghĩa Discord biết chính xác hàm nào đã được gọi và có thể xác minh rằng chính hàm của họ đã khởi tạo tiến độ. Questify xóa stack trace này, nhưng việc thiếu nó cũng dễ lộ như việc có nó.\n\nQuest Chơi trên máy tính, Chơi hoạt động và Thành tích trong hoạt động chỉ có trên ứng dụng máy tính chính thức do giới hạn của Discord. Ứng dụng bên thứ ba như tiện ích web, Plextron và các ứng dụng khác không hỗ trợ tự động hoàn thành các loại Quest này. Quest Chơi trên PlayStation và Chơi trên Xbox chỉ có trên nền tảng tương ứng, trừ khi chúng cũng là Quest Chơi trên máy tính.\n\nTất cả Quest liên quan đến trò chơi thường gửi dấu vân tay trò chơi cùng báo cáo heartbeat. Điều này có nghĩa Discord có thể dùng dữ liệu từ hàng chục nghìn người dùng để xác định người dùng khác có khả năng đang dùng trò chơi thật hay đang giả lập tệp thực thi. Không có cách hợp lý để giả mạo giá trị này, nên Questify để trống, nhưng việc thiếu nó cũng dễ lộ như giả mạo kém.\n\nCác tổ hợp phần thưởng và nhiệm vụ đã chọn áp dụng cho cả Quest được đưa vào hàng đợi thủ công và Quest được bắt đầu tự động. Tự động hoàn thành bắt đầu từ nút Quest trên trang Quest hoặc xử lý tự động. Quest được hoàn thành theo thứ tự vào hàng đợi, trừ khi hoàn thành đồng thời được bật ở trên.\n\nTự động hoàn thành Quest là cài đặt nguy hiểm rủi ro nhất hiện có. Bật với rủi ro của riêng bạn.",
                     stagger: "Giãn cách các Quest tự động hoàn thành lần lượt với độ trễ 5 giây-3 phút:",
                     staggerTooltip: "Chờ một khoảng ngẫu nhiên từ 5 giây đến 3 phút sau khi một Quest kết thúc trước khi bắt đầu Quest tiếp theo trong hàng đợi.\n\nCài đặt này chỉ áp dụng cho tự động hoàn thành tuần tự và không có tác dụng khi hoàn thành đồng thời được bật bên dưới.",
                     autoCompleteTypesPlaceholder: "Tìm tổ hợp phần thưởng và nhiệm vụ..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "Nhóm",
                     description: "Thông báo khi bị xóa khỏi cuộc trò chuyện nhóm"
+                },
+                roles: {
+                    label: "Vai trò",
+                    description: "Thông báo khi bạn bị gỡ một vai trò"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "Bạn không còn ở trong máy chủ {{server}}.",
                 noLongerFriend: "Bạn không còn là bạn với {{user}}.",
                 friendRequestRevoked: "Yêu cầu kết bạn từ {{user}} đã bị thu hồi.",
-                ok: "ĐƯỢC RỒI"
+                ok: "ĐƯỢC RỒI",
+                lostRoles: "Bạn đã mất vai trò {{roles}} trong {{server}}"
             },
             text: {
                 relationshipNotifier: "Thông báo quan hệ"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "Trạng thái thả xuống vai trò và người dùng được phép mặc định",
                     description: "Theo mặc định, danh sách thả xuống vai trò và người dùng được phép trên các kênh ẩn có nên được mở hay không"
+                },
+                channelFilter: {
+                    label: "Bộ lọc kênh",
+                    description: "Những kênh ẩn sẽ được hiển thị. Các kênh ẩn khác chỉ hiển thị tên và chủ đề nếu Discord không ẩn chúng, nhưng trong kênh thoại bạn vẫn thấy ai đang kết nối.",
+                    all: "Tất cả kênh ẩn",
+                    voice: "Chỉ kênh thoại và sân khấu",
+                    voiceWithUsers: "Chỉ kênh thoại và sân khấu có người dùng đang kết nối"
                 }
             },
             channelType: {
@@ -10163,16 +10255,17 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "thông báo",
                 forum: "diễn đàn",
                 voice: "tiếng nói",
-                stage: "sân khấu"
+                stage: "sân khấu",
+                media: "đa phương tiện"
             },
             sortOrder: {
-                latestActivity: "Hoạt động mới nhất",
+                latestActivity: "Hoạt động gần đây",
                 creationDate: "Ngày tạo"
             },
             forumLayout: {
                 default: "Chưa đặt",
-                list: "Chế độ xem danh sách",
-                grid: "Chế độ xem thư viện"
+                list: "Danh sách",
+                grid: "Thư viện"
             },
             videoQuality: {
                 auto: "Tự động",
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord đã vá hầu hết chức năng của plugin này ({{link}}). Các kênh ẩn giờ hiển thị là \"Không có quyền truy cập\" và không còn có thể xem tên, chủ đề hay những người có quyền truy cập.",
                 announcement: "đọc thông báo của họ",
                 nothingToDo: "Chúng tôi không thể làm gì để khắc phục điều này. Tuy nhiên, bạn vẫn có thể biết các kênh tồn tại và xem ai đang kết nối với các kênh thoại riêng tư."
+            },
+            lockScreen: {
+                off: "Tắt",
+                none: "Không có",
+                hiddenCategory: "Tên danh mục ẩn",
+                category: "Danh mục",
+                created: "Đã tạo",
+                postSlowmode: "Chế độ chậm cho bài đăng",
+                slowmode: "Chế độ chậm",
+                slowmodeInPosts: "Chế độ chậm trong bài đăng",
+                hidesInactivePosts: "Ẩn bài đăng không hoạt động sau",
+                hidesInactiveThreads: "Ẩn chủ đề không hoạt động sau",
+                defaultLayout: "Bố cục mặc định",
+                defaultSortOrder: "Thứ tự sắp xếp mặc định",
+                bitrate: "Tốc độ bit",
+                users: "{{count}} người dùng",
+                unlimited: "Không giới hạn",
+                userLimit: "Giới hạn người dùng",
+                videoQuality: "Chất lượng video",
+                region: "Khu vực",
+                automatic: "Tự động",
+                ageRestricted: "Giới hạn độ tuổi",
+                spoiler: "Tiết lộ nội dung",
+                requireTag: "Bài đăng cần có thẻ",
+                titleHidden: "Kênh {{type}} ẩn",
+                titleLocked: "Kênh {{type}} bị khóa",
+                descObfuscated: "Bạn không có quyền truy cập nên Discord ẩn tên và nội dung của kênh.",
+                descHidden: "Bạn không có quyền truy cập kênh {{type}} này.",
+                descLocked: "Bạn không có quyền kết nối vào kênh {{type}} này.",
+                descLockedObfuscated: "Bạn không có quyền kết nối vào kênh này.",
+                unknownUser: "Người dùng không xác định",
+                connected: "Đã kết nối",
+                nobodyConnected: "Hiện không có ai kết nối.",
+                details: "Chi tiết",
+                subscriptionTiers: "Các cấp đăng ký"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "Thêm quy tắc",
                 empty: "Quy tắc trống",
                 rule: "Quy tắc",
+                notIncludes: "Chỉ khi không chứa"
             },
             text: {
                 optionallyOnlyApplyThis: "Tùy chọn, chỉ áp dụng quy tắc này nếu tin nhắn chứa văn bản này.",
                 emptyRule: "Quy tắc trống {{number}}",
-                ruleWithFind: "Quy tắc {{number}} - {{find}}"
+                ruleWithFind: "Quy tắc {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "Tùy chọn: chỉ áp dụng quy tắc này nếu tin nhắn không chứa văn bản này."
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         unitConverter: {
             name: "UnitConverter",
-            description: "Chuyển đổi đơn vị mét sang đơn vị Imperial và ngược lại",
+            description: "Chuyển đổi đơn vị mét sang đơn vị Anh và ngược lại",
             tooltip: "Chuyển đổi đơn vị",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "Trong trò chuyện thoại"
+                inVoiceChat: "Trong trò chuyện thoại",
+                inHiddenStage: "Trong một kênh sân khấu ẩn",
+                inHiddenVoice: "Trong một kênh thoại ẩn"
             },
             notification: {
                 cannotJoin: "Bạn không thể tham gia Kênh Thoại của người dùng."
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "Codec tốt hơn",
-                    description: "CÓ THỂ GÂY LỖI! Ưu tiên các codec tốt hơn như AV1 và VP9 khi stream. Có thể cải thiện chất lượng nhưng có thể gây lỗi như stream tải mãi không xong."
+                    description: "CÓ THỂ GÂY LỖI! Bật codec AV1, được ưu tiên hơn H264 khi thiết bị của bạn có thể mã hóa bằng phần cứng. Sẽ cải thiện chất lượng nhưng có thể gây lỗi như luồng phát tải mãi không xong."
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "Khi bật, nhấp vào ảnh đại diện của người đã bày tỏ cảm xúc sẽ mở hồ sơ của họ thay vì thêm cảm xúc",
                     label: "Ảnh đại diện có thể nhấp"
+                },
+                reactionLimit: {
+                    label: "Giới hạn cảm xúc",
+                    description: "Chỉ hiển thị với tin nhắn có tối đa từng này cảm xúc"
+                },
+                reactorLimit: {
+                    label: "Giới hạn người bày tỏ cảm xúc",
+                    description: "Chỉ hiển thị với cảm xúc có tối đa từng này người dùng (0 để luôn hiển thị)"
+                },
+                disableReadOnlyChannels: {
+                    label: "Tắt trong kênh chỉ đọc",
+                    description: "Không hiển thị với tin nhắn trong kênh mà bạn không thể gửi tin nhắn, như kênh thông báo"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "Mở tệp gói nhãn dán",
                 stickers: "Nhãn dán+",
                 categoryTitle: "Danh mục, {{title}}",
-                searchStickers: "Tìm nhãn dán",
+                searchStickers: "Tìm nhãn dán hoàn hảo",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext chưa được định nghĩa",
                 recentlyUsed: "Dùng gần đây",
                 addFromUrl: "Thêm từ URL",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "URL cơ sở API của phiên bản"
                 },
                 apiKey: {
-                    description: "Khóa API Last.fm. Không bắt buộc nhưng rất nên dùng để tránh bị giới hạn tốc độ với khóa dùng chung của chúng tôi",
+                    description: "Khóa API Last.fm. Cần tài khoản Last.fm Pro",
                     label: "Khóa API"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "Chỉ dùng tên bài hát",
                 useAlbumNameFalls: "Dùng tên album (dự phòng là văn bản trạng thái tùy chỉnh nếu bài không có album)",
                 useGenericPlaceholder: "Dùng ảnh giữ chỗ chung",
-                lastFm: "Last.FM",
                 howToCreateAn: "Cách tạo khóa API",
                 set: "Đặt",
                 applicationName: "Tên ứng dụng",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "Để dùng phiên bản ListenBrainz tùy chỉnh, trước tiên bạn phải cho phép Plexcord kết nối với nó.",
                 allowInstance: "Cho phép phiên bản",
                 listenBrainzCompatible: "Tương thích ListenBrainz (tự lưu trữ)",
-                and: "và"
+                and: "và",
+                aboutApiKeys: "Về khóa API Last.fm",
+                proRequired: "Để có khóa API, bạn cần gói Last.fm Pro (5 $/tháng). Nếu có Pro, hãy tạo khóa API và nhập vào phần cài đặt.",
+                scrapeFallback: "Với người không có Pro, Plexcord sẽ thử lấy dữ liệu từ trang Last.fm. Cách này có thể kém ổn định hơn dùng khóa API riêng.",
+                freeKeyTitle: "Cách lấy khóa API miễn phí",
+                freeKeyApps: "Bạn có thể dùng khóa API của các ứng dụng Last.fm khác như Web Scrobbler, OpenScrobbler, fmbot, v.v.",
+                freeKeyCopy: "Bắt đầu đăng nhập vào một trong số đó, rồi xem URL được mở. Sao chép giá trị sau",
+                freeKeyExample: "Khóa API trông giống như sau:",
+                freeKeyNotReal: "(khóa này không có thật)",
+                freeKeySafe: "Các ứng dụng này được Last.fm đối xử đặc biệt nên bạn không cần lo lắng."
             }
         },
         noMiddleClickPaste: {

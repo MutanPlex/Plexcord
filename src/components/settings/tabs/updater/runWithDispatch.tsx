@@ -6,10 +6,11 @@
  */
 
 import { t, updater } from "@api/i18n";
+import { ConfirmModal } from "@components/ConfirmModal";
 import { ErrorCard } from "@components/ErrorCard";
 import { getIntlMessage } from "@utils/discord";
 import { UpdateLogger } from "@utils/updater";
-import { ConfirmModal, openModal, Parser } from "@webpack/common";
+import { openModal, Parser } from "@webpack/common";
 
 function getErrorMessage(e: any) {
     if (!e?.code || !e.cmd)

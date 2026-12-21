@@ -18,6 +18,7 @@ const settings = definePluginSettings({
         type: OptionType.SLIDER,
         default: 0.5,
         markers: [0, 0.1, 0.25, 0.5, 0.6, 0.75, 1],
+        stickToMarkers: false,
     },
     speed: {
         label: () => t(plugin.animalese.option.speed.label),
@@ -25,6 +26,7 @@ const settings = definePluginSettings({
         type: OptionType.SLIDER,
         default: 1,
         markers: [0.5, 0.75, 1, 1.25, 1.5],
+        stickToMarkers: false,
     },
     pitch: {
         label: () => t(plugin.animalese.option.pitch.label),
@@ -32,6 +34,7 @@ const settings = definePluginSettings({
         type: OptionType.SLIDER,
         default: 1,
         markers: [0.75, 0.8, 0.85, 1, 1.15, 1.25, 1.35, 1.5],
+        stickToMarkers: false,
     },
     messageLengthLimit: {
         label: () => t(plugin.animalese.option.messageLengthLimit.label),

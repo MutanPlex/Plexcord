@@ -8,6 +8,7 @@
 import { plugin, t } from "@api/i18n";
 import { definePluginSettings } from "@api/Settings";
 import { BaseText } from "@components/BaseText";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { GuildMember } from "@plexcord/discord-types";
 import { Devs, PcDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
@@ -112,10 +113,12 @@ function isRoleAllBlockedMembers(roleId, guildId) {
     return membersWithRole.every(member => shouldHideUser(member.userId) && !(UserStore.getUser(member.userId).desktop || UserStore.getUser(member.userId).mobile));
 }
 
-function hiddenReplyComponent() {
+function renderHiddenReply() {
     switch (settings.store.blockedReplyDisplay) {
         case "displayText":
-            return <BaseText size="sm" tag="p" style={{ marginTop: "0px", marginBottom: "0px" }}><i>↓ {t(plugin.clientSideBlock.replying)}</i></BaseText>;
+            return <ErrorBoundary noop>
+                <BaseText size="sm" tag="p" style={{ marginTop: "0px", marginBottom: "0px" }}><i>↓ {t(plugin.clientSideBlock.replying)}</i></BaseText>
+            </ErrorBoundary>;
         case "hideReply":
             return null;
     }
@@ -161,7 +164,7 @@ export default definePlugin({
 
     activeNowView,
     shouldHideUser,
-    hiddenReplyComponent,
+    renderHiddenReply,
     isRoleAllBlockedMembers,
 
     patches: [
@@ -212,7 +215,7 @@ export default definePlugin({
             replacement: [
                 {
                     match: /(?=let \i,\{repliedAuthor:)/,
-                    replace: "if(arguments[0]?.referencedMessage?.message && $self.shouldHideUser(arguments[0].referencedMessage.message.author.id, arguments[0].baseMessage.messageReference.channel_id)) { return $self.hiddenReplyComponent(); }"
+                    replace: "if(arguments[0]?.referencedMessage?.message && $self.shouldHideUser(arguments[0].referencedMessage.message.author.id, arguments[0].baseMessage.messageReference.channel_id)) { return $self.renderHiddenReply(); }"
                 }
             ]
         },

@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "Start Discord opnieuw",
             openSettingsFolder: "Open de map Instellingen",
             viewSourceCode: "Broncode bekijken",
-            openPlayground: "Componenten-speeltuin openen"
+            openPlayground: "Componentenspeeltuin"
         },
         specialCards: {
             donations: {
@@ -113,7 +113,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             contributions: {
                 title: "Bijdragen",
                 subtitle: "Bedankt voor uw bijdrage!",
-                description: "Sinds je hebt bijgedragen aan Plexcord heb je nu een coole nieuwe badge!",
+                description: "Omdat je hebt bijgedragen aan Plexcord, heb je nu een coole nieuwe badge!",
                 buttonTitle: "Bekijk waaraan u heeft bijgedragen"
             }
         },
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "UI-fix",
                     description: "In sommige gevallen kan de timer de gebruikersinterface verbreken. Schakel deze optie in om het probleem te verhelpen."
+                },
+                showInHoverCard: {
+                    label: "Tonen in hoverkaart",
+                    description: "Tonen hoe lang een gebruiker verbonden is als je eroverheen beweegt in een spraakkanaal"
                 }
+            },
+            text: {
+                inVoiceFor: "In spraak sinds"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "Clips-link",
                     link: "Wijzig de FPS- en duuropties in de Clips-instellingen!"
+                },
+                forceAutoClips: {
+                    label: "Automatische clips forceren",
+                    description: "Automatische clips geforceerd inschakelen."
+                },
+                forceAutoMontage: {
+                    label: "Automatische montage forceren",
+                    description: "Automatische clipmontages geforceerd inschakelen."
+                },
+                forceDistributedClips: {
+                    label: "Gedeelde clips forceren",
+                    description: "Koppelen van POV-clips van andere spraakkanaalleden geforceerd inschakelen."
+                },
+                forceMediaComments: {
+                    label: "Mediareacties forceren",
+                    description: "Reacties met tijdstempel op clips geforceerd inschakelen."
+                },
+                removeWatermark: {
+                    label: "Watermerk verwijderen",
+                    description: "Het Discord-watermerk verwijderen uit geëxporteerde en gedeelde clips."
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "Decor-decoratie verwijderen",
                 decoration: "Decor-decoratie",
                 none: "Geen",
-                decorationFile: "Decoratiebestand"
+                decorationFile: "Decoratiebestand",
+                changeDecoration: "Decor-decoratie wijzigen"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "Schakel de controle van machtigingen voor insluiten uit",
                     description: "Of de controle op het insluiten van toestemming moet worden uitgeschakeld bij het verzenden van nep-emoji's en stickers"
+                },
+                enableClipsBypass: {
+                    label: "Clips-omzeiling inschakelen",
+                    description: "Clips gebruiken zonder Nitro"
                 }
             },
             modal: {
@@ -4925,9 +4957,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 preview: "Voorbeeld",
                 intro: "Nadat u deze plug-in hebt ingeschakeld, ziet u aangepaste kleuren in de profielen van andere mensen die compatibele plug-ins gebruiken.",
                 setColor: "Om uw eigen kleuren in te stellen:",
-                step1: "• Gebruik de onderstaande kleurkiezers om uw kleuren te kiezen",
+                step1: "• Gebruik de kleurkiezers hieronder om je kleuren te kiezen",
                 step2: "• Klik op de knop {{copy}}",
-                step3: "• Plak de onzichtbare tekst ergens in je biografie",
+                step3: "• Plak de onzichtbare tekst ergens in je bio",
                 pickers: "Kleurkiezers",
                 primary: "Primair",
                 accent: "Accentkleur"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "Nitro-kleuren",
                     fake: "Valse kleuren"
                 }
+            },
+            text: {
+                copied: "3y3 gekopieerd naar klembord!",
+                sectionHeading: "Nep-profielthema"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Volume",
                     description: "Het volumepercentage dat moet worden ingesteld voor Spotify-insluitingen. Alles boven de 10% is heeel luid"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "Verplaatst de items van het submenu Serverinfo kopiëren terug naar het servercontextmenu."
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "Voegt meldingsinstellingen toe aan mappen voor bulkwijzigingen",
+            toast: {
+                muted: "{{count}} servers gedempt in {{folder}}",
+                unmuted: "{{count}} servers ontdempt in {{folder}}",
+                oneFolder: "1 map",
+                notificationsUpdated: "Meldingsinstellingen bijgewerkt voor {{count}} servers in {{folder}}",
+                suppressionUpdated: "Onderdrukkingsinstellingen bijgewerkt voor {{count}} servers in {{folder}}"
+            },
+            context: {
+                allMessages: "Alle berichten",
+                onlyMentions: "Alleen @vermeldingen",
+                nothing: "Niets",
+                muteFolder: "Map dempen",
+                unmuteFolder: "Map ontdempen",
+                notificationSettings: "Meldingsinstellingen",
+                mixed: "Gemengd",
+                suppressEveryone: "@everyone en @here onderdrukken",
+                suppressRoles: "@rolvermeldingen onderdrukken"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "Antwoord omgekeerde verschuiving",
                     description: "Keer het shift-antwoordgedrag van Discord om (schakel in dat shift-antwoord de gebruiker vermeldt)"
+                },
+                dmMentionToggle: {
+                    label: "Vermeldingsschakelaar in DM's",
+                    description: "De schakelaar voor antwoordvermeldingen tonen in DM's en groeps-DM's"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "Geopende link in native app"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "Opent videobijlagen en embeds in mpv.",
+            option: {
+                openOnClick: {
+                    label: "Openen bij klikken",
+                    description: "Video's openen in mpv bij klikken. Houd Alt, Shift, Ctrl of Meta ingedrukt om ze inline af te spelen."
+                }
+            },
+            text: {
+                openInMpv: "Openen in mpv",
+                failed: "Kan mpv niet openen: {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "Automatisch inschrijven voor compatibele Quests.",
                     autoEnrollTooltip: "Schrijf je in voor in aanmerking komende, zichtbare, niet-geclaimde, niet-genegeerde en niet-verlopen Quests die worden gedetecteerd terwijl Discord draait.\n\nSchrijft je in voor Quests zonder ze in de wachtrij voor automatisch voltooien te plaatsen. Wacht bekende rate-limit-afkoeltijden af. Stopt bij onbekende fouten, rate limits zonder wachttijd voor opnieuw proberen of herhaalde inschrijffouten.",
                     autoCompleteTypes: "Quests met deze beloning- en taakcombinaties automatisch voltooien:",
-                    autoCompleteTypesTooltip: "Video bekijken op mobiel-Quests werken alleen bij mobiele Quests waarvoor je je op desktop kunt inschrijven. Als inschrijven voor een Quest beperkt is tot mobiel, moet je je eerst op je mobiele apparaat inschrijven voordat je teruggaat naar desktop en je Quests vernieuwt.\n\nAlle videogerelateerde Quests sturen meestal een stack trace mee met de voortgangsrapporten. Discord weet dus precies welke functies zijn aangeroepen en kan controleren of hun eigen functies de voortgang hebben gestart. Questify wist deze stack trace, maar het ontbreken ervan zegt net zoveel als de aanwezigheid.\n\nSpelen op desktop-, Spelen op PlayStation-, Spelen op Xbox-, Activiteit spelen- en Prestatie in activiteit-Quests zijn door een beperking van Discord alleen beschikbaar in officiële desktopclients. Clients van derden zoals webextensies, Plextron en andere ondersteunen automatisch voltooien van deze Quest-typen niet.\n\nAlle gamegerelateerde Quests sturen meestal een game-fingerprint mee met de heartbeat-rapporten. Discord kan dus gegevens van tienduizenden gebruikers gebruiken om te bepalen of andere gebruikers waarschijnlijk een echte game gebruiken of het uitvoerbare bestand emuleren. Er is geen redelijke manier om deze waarde te vervalsen, dus laat Questify hem leeg, maar het ontbreken ervan zegt net zoveel als een slecht vervalste waarde.\n\nGekozen beloning- en taakcombinaties gelden voor zowel handmatig in de wachtrij geplaatste als automatisch gestarte Quests. Automatisch voltooien start vanuit Quest-knoppen op de Quests-pagina of automatische verwerking. Quests worden voltooid in de volgorde waarin ze in de wachtrij zijn geplaatst, tenzij gelijktijdig voltooien hierboven is ingeschakeld.\n\nQuests automatisch voltooien is de meest riskante gevaarlijke instelling. Schakel het in op eigen risico.",
+                    autoCompleteTypesTooltip: "Video bekijken op mobiel-Quests werken alleen bij mobiele Quests waarvoor je je op desktop kunt inschrijven. Als inschrijven voor een Quest beperkt is tot mobiel, moet je je eerst op je mobiele apparaat inschrijven voordat je teruggaat naar desktop en je Quests vernieuwt.\n\nAlle videogerelateerde Quests sturen meestal een stack trace mee met de voortgangsrapporten. Discord weet dus precies welke functies zijn aangeroepen en kan controleren of hun eigen functies de voortgang hebben gestart. Questify wist deze stack trace, maar het ontbreken ervan zegt net zoveel als de aanwezigheid.\n\nSpelen op desktop-, Activiteit spelen- en Prestatie in activiteit-Quests zijn door een beperking van Discord alleen beschikbaar in officiële desktopclients. Clients van derden zoals webextensies, Plextron en andere ondersteunen automatisch voltooien van deze Quest-typen niet. Spelen op PlayStation- en Spelen op Xbox-Quests zijn alleen beschikbaar op hun eigen platformen, tenzij het ook Spelen op desktop-Quests zijn.\n\nAlle gamegerelateerde Quests sturen meestal een game-fingerprint mee met de heartbeat-rapporten. Discord kan dus gegevens van tienduizenden gebruikers gebruiken om te bepalen of andere gebruikers waarschijnlijk een echte game gebruiken of het uitvoerbare bestand emuleren. Er is geen redelijke manier om deze waarde te vervalsen, dus laat Questify hem leeg, maar het ontbreken ervan zegt net zoveel als een slecht vervalste waarde.\n\nGekozen beloning- en taakcombinaties gelden voor zowel handmatig in de wachtrij geplaatste als automatisch gestarte Quests. Automatisch voltooien start vanuit Quest-knoppen op de Quests-pagina of automatische verwerking. Quests worden voltooid in de volgorde waarin ze in de wachtrij zijn geplaatst, tenzij gelijktijdig voltooien hierboven is ingeschakeld.\n\nQuests automatisch voltooien is de meest riskante gevaarlijke instelling. Schakel het in op eigen risico.",
                     stagger: "Na elkaar automatisch voltooide Quests spreiden met vertragingen van 5s-3m:",
                     staggerTooltip: "Wacht een willekeurige vertraging tussen 5 seconden en 3 minuten nadat een Quest klaar is, voordat de volgende Quest in de wachtrij start.\n\nDeze instelling geldt alleen voor sequentieel automatisch voltooien en heeft geen effect als gelijktijdig voltooien hieronder is ingeschakeld.",
                     autoCompleteTypesPlaceholder: "Beloning- en taakcombinaties zoeken..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "Groepen",
                     description: "Melding wanneer verwijderd uit een groepschat"
+                },
+                roles: {
+                    label: "Rollen",
+                    description: "Melden wanneer een rol bij je wordt verwijderd"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "U bevindt zich niet langer op de server {{server}}.",
                 noLongerFriend: "Je bent niet langer vrienden met {{user}}.",
                 friendRequestRevoked: "Vriendschapsverzoek van {{user}} is ingetrokken.",
-                ok: "OK"
+                ok: "OK",
+                lostRoles: "Je bent de rol(len) {{roles}} kwijtgeraakt in {{server}}"
             },
             text: {
                 relationshipNotifier: "Relatiemelder"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "Standaard vervolgkeuzelijst Toegestane gebruikers en rollen",
                     description: "Of de vervolgkeuzelijst met toegestane gebruikers en rollen op verborgen kanalen standaard geopend moet zijn"
+                },
+                channelFilter: {
+                    label: "Kanaalfilter",
+                    description: "Welke verborgen kanalen getoond worden. Andere verborgen kanalen tonen alleen hun naam en onderwerp als Discord ze niet verborg, maar in spraakkanalen zie je nog steeds wie er verbonden is.",
+                    all: "Alle verborgen kanalen",
+                    voice: "Alleen spraak- en podiumkanalen",
+                    voiceWithUsers: "Alleen spraak- en podiumkanalen met verbonden gebruikers"
                 }
             },
             channelType: {
@@ -10163,7 +10255,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "aankondiging",
                 forum: "forum",
                 voice: "stem",
-                stage: "fase"
+                stage: "fase",
+                media: "media"
             },
             sortOrder: {
                 latestActivity: "Laatste activiteit",
@@ -10171,8 +10264,8 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             forumLayout: {
                 default: "Niet ingesteld",
-                list: "Lijstweergave",
-                grid: "Galerijweergave"
+                list: "Lijst",
+                grid: "Galerij"
             },
             videoQuality: {
                 auto: "Automatisch",
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord heeft de meeste functionaliteit van deze plugin gepatcht ({{link}}). Verborgen kanalen verschijnen nu als \"Geen toegang\" en dingen zoals de naam, het onderwerp of mensen met toegang zijn niet meer te zien.",
                 announcement: "lees hun aankondiging",
                 nothingToDo: "We kunnen niets doen om dit op te lossen. Je kunt echter nog steeds weten dat kanalen bestaan en zien wie er verbonden is met privé-spraakkanalen."
+            },
+            lockScreen: {
+                off: "Uit",
+                none: "Geen",
+                hiddenCategory: "Verborgen categorienaam",
+                category: "Categorie",
+                created: "Aangemaakt",
+                postSlowmode: "Slowmode voor berichten",
+                slowmode: "Slowmode",
+                slowmodeInPosts: "Slowmode in berichten",
+                hidesInactivePosts: "Verbergt inactieve berichten na",
+                hidesInactiveThreads: "Verbergt inactieve threads na",
+                defaultLayout: "Standaardindeling",
+                defaultSortOrder: "Standaardsortering",
+                bitrate: "Bitrate",
+                users: "{{count}} gebruikers",
+                unlimited: "Onbeperkt",
+                userLimit: "Gebruikerslimiet",
+                videoQuality: "Videokwaliteit",
+                region: "Regio",
+                automatic: "Automatisch",
+                ageRestricted: "Leeftijdsbeperking",
+                spoiler: "Spoiler",
+                requireTag: "Berichten vereisen een tag",
+                titleHidden: "Verborgen {{type}}kanaal",
+                titleLocked: "Vergrendeld {{type}}kanaal",
+                descObfuscated: "Je hebt geen toegang, dus Discord verbergt de naam en inhoud.",
+                descHidden: "Je hebt geen toegang tot dit {{type}}kanaal.",
+                descLocked: "Je hebt geen toestemming om verbinding te maken met dit {{type}}kanaal.",
+                descLockedObfuscated: "Je hebt geen toestemming om verbinding te maken met dit kanaal.",
+                unknownUser: "Onbekende gebruiker",
+                connected: "Verbonden",
+                nobodyConnected: "Er is nu niemand verbonden.",
+                details: "Details",
+                subscriptionTiers: "Abonnementsniveaus"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "Regel toevoegen",
                 empty: "Lege regel",
                 rule: "Regel",
+                notIncludes: "Alleen als niet bevat"
             },
             text: {
                 optionallyOnlyApplyThis: "Pas deze regel optioneel alleen toe als het bericht deze tekst bevat.",
                 emptyRule: "Lege regel {{number}}",
-                ruleWithFind: "Regel {{number}} - {{find}}"
+                ruleWithFind: "Regel {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "Pas deze regel optioneel alleen toe als het bericht deze tekst niet bevat."
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         unitConverter: {
             name: "UnitConverter",
-            description: "Converteert metrische eenheden naar imperiale eenheden en omgekeerd",
+            description: "Zet metrische eenheden om naar imperiale eenheden en andersom",
             tooltip: "Eenheden converteren",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "In voicechat"
+                inVoiceChat: "In voicechat",
+                inHiddenStage: "In een verborgen podiumkanaal",
+                inHiddenVoice: "In een verborgen spraakkanaal"
             },
             notification: {
                 cannotJoin: "U kunt niet deelnemen aan het spraakkanaal van de gebruiker."
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "Betere codecs",
-                    description: "KAN PROBLEMEN VEROORZAKEN! Geef de voorkeur aan betere codecs zoals AV1 en VP9 tijdens het streamen. Zou de kwaliteit moeten verbeteren, maar kan leiden tot problemen zoals eindeloos ladende streams."
+                    description: "KAN PROBLEMEN VEROORZAKEN! Schakelt de AV1-codec in, die de voorkeur krijgt boven H264 als je apparaat deze via hardware kan coderen. Zou de kwaliteit moeten verbeteren, maar kan problemen geven zoals streams die eindeloos laden."
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "Als dit is ingeschakeld, opent klikken op de avatar van een reagerende gebruiker diens profiel in plaats van de reactie toe te voegen",
                     label: "Klikbare avatars"
+                },
+                reactionLimit: {
+                    label: "Reactielimiet",
+                    description: "Alleen tonen bij berichten met maximaal zoveel reacties"
+                },
+                reactorLimit: {
+                    label: "Reageerderslimiet",
+                    description: "Alleen tonen bij reacties met maximaal zoveel gebruikers die reageerden (0 om altijd te tonen)"
+                },
+                disableReadOnlyChannels: {
+                    label: "Uitschakelen in alleen-lezen kanalen",
+                    description: "Niet tonen bij berichten in kanalen waar je geen berichten kunt sturen, zoals aankondigingskanalen"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "Stickerpakketbestand openen",
                 stickers: "Stickers+",
                 categoryTitle: "Categorie, {{title}}",
-                searchStickers: "Stickers zoeken",
+                searchStickers: "Vind de perfecte sticker",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext is niet gedefinieerd",
                 recentlyUsed: "Recent gebruikt",
                 addFromUrl: "Toevoegen via URL",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "API-basis-URL van instantie"
                 },
                 apiKey: {
-                    description: "Last.fm API-sleutel. Niet verplicht, maar sterk aanbevolen om snelheidslimieten met onze gedeelde sleutel te voorkomen",
+                    description: "Last.fm-API-sleutel. Een Last.fm Pro-account is vereist",
                     label: "API-sleutel"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "Alleen nummernaam gebruiken",
                 useAlbumNameFalls: "Albumnaam gebruiken (valt terug op aangepaste statustekst als het nummer geen album heeft)",
                 useGenericPlaceholder: "Algemene tijdelijke afbeelding gebruiken",
-                lastFm: "Last.FM",
                 howToCreateAn: "Een API-sleutel maken",
                 set: "Stel",
                 applicationName: "Naam van de applicatie",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "Om je eigen ListenBrainz-instantie te gebruiken, moet je Plexcord eerst toestaan er verbinding mee te maken.",
                 allowInstance: "Instantie toestaan",
                 listenBrainzCompatible: "ListenBrainz-compatibel (zelf gehost)",
-                and: "en"
+                and: "en",
+                aboutApiKeys: "Over Last.fm-API-sleutels",
+                proRequired: "Om een API-sleutel te krijgen heb je een Last.fm Pro-abonnement nodig ($5/maand). Heb je Pro, maak dan een API-sleutel aan en vul die in bij de instellingen.",
+                scrapeFallback: "Voor mensen zonder Pro probeert Plexcord de gegevens van Last.fm te scrapen. Dit kan minder betrouwbaar zijn dan je eigen API-sleutel gebruiken.",
+                freeKeyTitle: "Zo krijg je gratis een API-sleutel",
+                freeKeyApps: "Je kunt de API-sleutel van andere Last.fm-apps gebruiken, zoals Web Scrobbler, OpenScrobbler, fmbot, enz.",
+                freeKeyCopy: "Begin met inloggen bij een van deze apps en kijk naar de URL die ze openen. Kopieer de waarde na",
+                freeKeyExample: "De API-sleutel ziet er ongeveer zo uit:",
+                freeKeyNotReal: "(deze is niet echt)",
+                freeKeySafe: "Deze apps krijgen een speciale behandeling van Last.fm, dus je hoeft je geen zorgen te maken."
             }
         },
         noMiddleClickPaste: {

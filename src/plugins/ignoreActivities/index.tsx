@@ -13,10 +13,10 @@ import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
+import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
 import CustomRpcPlugin from "@plugins/customRPC";
 import { Devs } from "@utils/constants";
-import { Margins } from "@utils/margins";
 import definePlugin, { OptionType } from "@utils/types";
 import { FluxDispatcher, Menu, RunningGameStore, showToast, TextArea, Tooltip, useEffect, useState } from "@webpack/common";
 
@@ -140,7 +140,6 @@ function IdsListComponent(props: { setValue: (value: string) => void; }) {
             <Heading tag="h3" className={Margins.bottom8}>{t(plugin.ignoreActivities.modal.filter.title)}</Heading>
             <Paragraph className={Margins.bottom8}>{t(plugin.ignoreActivities.modal.filter.description)}</Paragraph>
             <TextArea
-                type="text"
                 value={idsList}
                 onChange={handleChange}
                 placeholder="235834946571337729, 343383572805058560"
@@ -364,7 +363,7 @@ export default definePlugin({
     ToggleActivityButton(props: { id: string; name: string; }) {
         return (
             <ErrorBoundary noop>
-                {ToggleActivityComponent({ id: props.id, name: props.name, type: ActivitiesTypes.Embedded })}
+                <ToggleActivityComponent id={props.id} name={props.name} type={ActivitiesTypes.Embedded} />
             </ErrorBoundary>
         );
     }

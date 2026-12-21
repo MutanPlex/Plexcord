@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "디스코드 다시 시작하기",
             openSettingsFolder: "설정 폴더 열기",
             viewSourceCode: "소스 코드 보기",
-            openPlayground: "컴포넌트 플레이그라운드 열기"
+            openPlayground: "컴포넌트 플레이그라운드"
         },
         specialCards: {
             donations: {
@@ -113,7 +113,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             contributions: {
                 title: "기여",
                 subtitle: "기여해 주셔서 감사합니다!",
-                description: "Plexcord에 기여했으므로 이제 멋진 새 배지를 갖게 되었습니다!",
+                description: "Plexcord에 기여해 주셔서 멋진 새 배지를 받았습니다!",
                 buttonTitle: "당신이 기여한 내용을 확인하세요"
             }
         },
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "UI 수정",
                     description: "어떤 경우에는 타이머로 인해 사용자 인터페이스가 중단될 수 있습니다. 문제를 해결하려면 이 옵션을 활성화하세요."
+                },
+                showInHoverCard: {
+                    label: "호버 카드에 표시",
+                    description: "음성 채널에서 사용자에게 마우스를 올리면 연결된 시간을 표시"
                 }
+            },
+            text: {
+                inVoiceFor: "음성 연결 시간"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "클립 링크",
                     link: "Clips 설정에서 FPS 및 지속 시간 옵션을 변경하세요!"
+                },
+                forceAutoClips: {
+                    label: "자동 클립 강제",
+                    description: "자동 클립을 강제로 활성화합니다."
+                },
+                forceAutoMontage: {
+                    label: "자동 몽타주 강제",
+                    description: "자동 클립 몽타주를 강제로 활성화합니다."
+                },
+                forceDistributedClips: {
+                    label: "분산 클립 강제",
+                    description: "다른 음성 채널 멤버의 POV 클립 연결을 강제로 활성화합니다."
+                },
+                forceMediaComments: {
+                    label: "미디어 댓글 강제",
+                    description: "클립의 타임스탬프 댓글을 강제로 활성화합니다."
+                },
+                removeWatermark: {
+                    label: "워터마크 제거",
+                    description: "내보내거나 공유한 클립에서 Discord 워터마크를 제거합니다."
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "Decor 꾸미기 제거",
                 decoration: "Decor 꾸미기",
                 none: "없음",
-                decorationFile: "꾸미기 파일"
+                decorationFile: "꾸미기 파일",
+                changeDecoration: "Decor 장식 변경"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "포함 권한 확인 비활성화",
                     description: "가짜 이모티콘, 스티커 전송 시 삽입 권한 확인 비활성화 여부"
+                },
+                enableClipsBypass: {
+                    label: "클립 우회 활성화",
+                    description: "Nitro 없이 클립 사용 허용"
                 }
             },
             modal: {
@@ -4925,9 +4957,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 preview: "시사",
                 intro: "이 플러그인을 활성화하면 호환되는 플러그인을 사용하는 다른 사람들의 프로필에 사용자 정의 색상이 표시됩니다.",
                 setColor: "자신만의 색상을 설정하려면:",
-                step1: "• 아래 색상 선택기를 사용하여 색상을 선택하세요.",
-                step2: "• {{copy}} 버튼을 클릭하세요.",
-                step3: "• 보이지 않는 텍스트를 자기소개의 아무 곳에나 붙여넣으세요.",
+                step1: "• 아래 색상 선택기로 색상을 고르세요",
+                step2: "• {{copy}} 버튼을 클릭하세요",
+                step3: "• 보이지 않는 텍스트를 소개 아무 곳에나 붙여넣으세요",
                 pickers: "색상 선택기",
                 primary: "주요한",
                 accent: "악센트"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "니트로 색상",
                     fake: "가짜 색상"
                 }
+            },
+            text: {
+                copied: "3y3을 클립보드에 복사했습니다!",
+                sectionHeading: "가짜 프로필 테마"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "용량",
                     description: "Spotify 삽입을 위해 설정할 볼륨 %입니다. 10% 이상이면 너무 시끄럽습니다."
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "서버 정보 복사 하위 메뉴 항목을 서버 컨텍스트 메뉴로 다시 옮깁니다."
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "폴더에 알림 설정을 추가해 일괄 변경할 수 있게 합니다",
+            toast: {
+                muted: "{{folder}}의 서버 {{count}}개를 음소거했습니다",
+                unmuted: "{{folder}}의 서버 {{count}}개의 음소거를 해제했습니다",
+                oneFolder: "폴더 1개",
+                notificationsUpdated: "{{folder}}의 서버 {{count}}개의 알림 설정을 업데이트했습니다",
+                suppressionUpdated: "{{folder}}의 서버 {{count}}개의 억제 설정을 업데이트했습니다"
+            },
+            context: {
+                allMessages: "모든 메시지",
+                onlyMentions: "@멘션만",
+                nothing: "없음",
+                muteFolder: "폴더 음소거",
+                unmuteFolder: "폴더 음소거 해제",
+                notificationSettings: "알림 설정",
+                mixed: "혼합",
+                suppressEveryone: "@everyone 및 @here 억제",
+                suppressRoles: "@역할 멘션 억제"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "역 시프트 응답",
                     description: "Discord의 교대 응답 동작 반전(교대 응답 사용자를 언급할 수 있게 함)"
+                },
+                dmMentionToggle: {
+                    label: "DM 멘션 토글",
+                    description: "DM과 그룹 DM에서 답장 멘션 토글 표시"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "기본 앱에서 링크를 열었습니다."
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "동영상 첨부 파일과 임베드를 mpv에서 엽니다.",
+            option: {
+                openOnClick: {
+                    label: "클릭 시 열기",
+                    description: "클릭하면 동영상을 mpv에서 엽니다. Alt, Shift, Ctrl 또는 Meta를 누른 채 클릭하면 인라인으로 재생합니다."
+                }
+            },
+            text: {
+                openInMpv: "mpv에서 열기",
+                failed: "mpv를 열지 못했습니다: {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "호환되는 Quest에 자동으로 등록합니다.",
                     autoEnrollTooltip: "Discord 실행 중 감지된 자격이 있고, 표시되며, 미수령, 미무시, 미만료 상태인 Quest에 참여합니다.\n\n자동 완료 대기열에 넣지 않고 Quest에 참여합니다. 알려진 속도 제한 대기 시간을 기다립니다. 알 수 없는 오류, 재시도 지연 없는 속도 제한 또는 반복된 참여 실패 시 중지합니다.",
                     autoCompleteTypes: "다음 보상 및 작업 조합의 Quest 자동 완료:",
-                    autoCompleteTypesTooltip: "모바일에서 동영상 시청 Quest는 데스크톱에서 참여할 수 있는 모바일 Quest에서만 작동합니다. Quest 참여가 모바일로 제한된 경우, 먼저 모바일 기기에서 참여한 뒤 데스크톱으로 돌아와 Quest를 새로고침해야 합니다.\n\n모든 동영상 관련 Quest는 보통 진행 보고서와 함께 스택 트레이스를 보냅니다. 즉 Discord는 어떤 함수가 호출되었는지 정확히 알 수 있고, 자체 함수가 진행을 시작했는지 확인할 수 있습니다. Questify는 이 스택 트레이스를 지우지만, 없다는 것 자체도 있는 것만큼 드러납니다.\n\n데스크톱에서 플레이, PlayStation에서 플레이, Xbox에서 플레이, 활동 플레이, 활동 내 업적 Quest는 Discord가 부과한 제한으로 인해 공식 데스크톱 클라이언트에서만 사용할 수 있습니다. 웹 확장 프로그램, Plextron 등 서드파티 클라이언트는 이러한 Quest 유형의 자동 완료를 지원하지 않습니다.\n\n모든 게임 관련 Quest는 보통 하트비트 보고서와 함께 게임 지문을 보냅니다. 즉 Discord는 수만 명의 사용자 데이터를 이용해 다른 사용자가 실제 게임을 사용하는지 실행 파일을 에뮬레이트하는지 판단할 수 있습니다. 이 값을 위조할 합리적인 방법이 없어 Questify는 비워 두지만, 없다는 것은 어설프게 위조한 값만큼 드러납니다.\n\n선택한 보상 및 작업 조합은 수동으로 대기열에 넣은 Quest와 자동으로 시작된 Quest 모두에 적용됩니다. 자동 완료는 Quest 페이지의 Quest 버튼이나 자동 처리에서 시작됩니다. 위에서 동시 완료가 활성화되지 않은 한 Quest는 대기열에 넣은 순서대로 완료됩니다.\n\nQuest 자동 완료는 사용 가능한 가장 위험한 설정입니다. 본인 책임하에 활성화하세요.",
+                    autoCompleteTypesTooltip: "모바일에서 동영상 시청 Quest는 데스크톱에서 참여할 수 있는 모바일 Quest에서만 작동합니다. Quest 참여가 모바일로 제한된 경우, 먼저 모바일 기기에서 참여한 뒤 데스크톱으로 돌아와 Quest를 새로고침해야 합니다.\n\n모든 동영상 관련 Quest는 보통 진행 보고서와 함께 스택 트레이스를 보냅니다. 즉 Discord는 어떤 함수가 호출되었는지 정확히 알 수 있고, 자체 함수가 진행을 시작했는지 확인할 수 있습니다. Questify는 이 스택 트레이스를 지우지만, 없다는 것 자체도 있는 것만큼 드러납니다.\n\n데스크톱에서 플레이, 활동 플레이, 활동 내 업적 Quest는 Discord가 부과한 제한으로 인해 공식 데스크톱 클라이언트에서만 사용할 수 있습니다. 웹 확장 프로그램, Plextron 등 서드파티 클라이언트는 이러한 Quest 유형의 자동 완료를 지원하지 않습니다. PlayStation에서 플레이, Xbox에서 플레이 Quest는 데스크톱에서 플레이 Quest이기도 한 경우를 제외하면 해당 플랫폼에서만 사용할 수 있습니다.\n\n모든 게임 관련 Quest는 보통 하트비트 보고서와 함께 게임 지문을 보냅니다. 즉 Discord는 수만 명의 사용자 데이터를 이용해 다른 사용자가 실제 게임을 사용하는지 실행 파일을 에뮬레이트하는지 판단할 수 있습니다. 이 값을 위조할 합리적인 방법이 없어 Questify는 비워 두지만, 없다는 것은 어설프게 위조한 값만큼 드러납니다.\n\n선택한 보상 및 작업 조합은 수동으로 대기열에 넣은 Quest와 자동으로 시작된 Quest 모두에 적용됩니다. 자동 완료는 Quest 페이지의 Quest 버튼이나 자동 처리에서 시작됩니다. 위에서 동시 완료가 활성화되지 않은 한 Quest는 대기열에 넣은 순서대로 완료됩니다.\n\nQuest 자동 완료는 사용 가능한 가장 위험한 설정입니다. 본인 책임하에 활성화하세요.",
                     stagger: "순차적으로 자동 완료되는 Quest 사이에 5초-3분 지연 두기:",
                     staggerTooltip: "Quest가 끝난 후 다음 대기열 Quest를 시작하기 전에 5초에서 3분 사이의 무작위 지연을 기다립니다.\n\n이 설정은 순차 자동 완료에만 적용되며, 아래에서 동시 완료가 활성화되면 효과가 없습니다.",
                     autoCompleteTypesPlaceholder: "보상 및 작업 조합 검색..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "여러 떼",
                     description: "그룹 채팅에서 제거되면 알림"
+                },
+                roles: {
+                    label: "역할",
+                    description: "역할이 제거되면 알림"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "귀하는 더 이상 {{server}} 서버에 없습니다.",
                 noLongerFriend: "귀하는 더 이상 {{user}}님과 친구가 아닙니다.",
                 friendRequestRevoked: "{{user}}님의 친구 요청이 취소되었습니다.",
-                ok: "좋아요"
+                ok: "좋아요",
+                lostRoles: "{{server}}에서 {{roles}} 역할을 잃었습니다"
             },
             text: {
                 relationshipNotifier: "관계 알림"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "기본 허용 사용자 및 역할 드롭다운 상태",
                     description: "숨겨진 채널의 허용된 사용자 및 역할 드롭다운을 기본적으로 열어야 하는지 여부"
+                },
+                channelFilter: {
+                    label: "채널 필터",
+                    description: "표시할 숨겨진 채널입니다. 다른 숨겨진 채널은 Discord가 숨기지 않았다면 이름과 주제만 표시되지만, 음성 채널에서는 여전히 누가 연결되어 있는지 볼 수 있습니다.",
+                    all: "모든 숨겨진 채널",
+                    voice: "음성 및 스테이지 채널만",
+                    voiceWithUsers: "사용자가 연결된 음성 및 스테이지 채널만"
                 }
             },
             channelType: {
@@ -10163,19 +10255,20 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "발표",
                 forum: "법정",
                 voice: "목소리",
-                stage: "단계"
+                stage: "단계",
+                media: "미디어"
             },
             sortOrder: {
-                latestActivity: "최신 활동",
-                creationDate: "생성 날짜"
+                latestActivity: "최근 활동",
+                creationDate: "생성일"
             },
             forumLayout: {
                 default: "설정되지 않음",
-                list: "목록 보기",
-                grid: "갤러리 보기"
+                list: "목록",
+                grid: "갤러리"
             },
             videoQuality: {
-                auto: "오토매틱",
+                auto: "자동",
                 full: "720p"
             },
             modal: {
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord가 이 플러그인 기능의 대부분을 패치했습니다({{link}}). 숨겨진 채널은 이제 \"접근 권한 없음\"으로 표시되며, 이름, 주제, 접근 권한이 있는 사람 등을 더 이상 볼 수 없습니다.",
                 announcement: "공지 읽기",
                 nothingToDo: "저희가 이를 고칠 방법은 없습니다. 하지만 채널이 존재한다는 것은 여전히 알 수 있고, 비공개 음성 채널에 누가 연결되어 있는지 볼 수 있습니다."
+            },
+            lockScreen: {
+                off: "끔",
+                none: "없음",
+                hiddenCategory: "숨겨진 카테고리 이름",
+                category: "카테고리",
+                created: "생성됨",
+                postSlowmode: "게시물 슬로우 모드",
+                slowmode: "슬로우 모드",
+                slowmodeInPosts: "게시물 내 슬로우 모드",
+                hidesInactivePosts: "비활성 게시물 숨김 기간",
+                hidesInactiveThreads: "비활성 스레드 숨김 기간",
+                defaultLayout: "기본 레이아웃",
+                defaultSortOrder: "기본 정렬 순서",
+                bitrate: "비트레이트",
+                users: "{{count}}명",
+                unlimited: "무제한",
+                userLimit: "사용자 제한",
+                videoQuality: "동영상 화질",
+                region: "지역",
+                automatic: "자동",
+                ageRestricted: "연령 제한",
+                spoiler: "스포일러",
+                requireTag: "게시물에 태그 필요",
+                titleHidden: "숨겨진 {{type}} 채널",
+                titleLocked: "잠긴 {{type}} 채널",
+                descObfuscated: "접근 권한이 없어 Discord가 이름과 내용을 숨기고 있습니다.",
+                descHidden: "이 {{type}} 채널에 접근할 수 없습니다.",
+                descLocked: "이 {{type}} 채널에 연결할 권한이 없습니다.",
+                descLockedObfuscated: "이 채널에 연결할 권한이 없습니다.",
+                unknownUser: "알 수 없는 사용자",
+                connected: "연결됨",
+                nobodyConnected: "현재 연결된 사람이 없습니다.",
+                details: "세부 정보",
+                subscriptionTiers: "구독 등급"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "규칙 추가",
                 empty: "빈 규칙",
                 rule: "규칙",
+                notIncludes: "포함하지 않을 때만"
             },
             text: {
                 optionallyOnlyApplyThis: "선택적으로 메시지에 이 텍스트가 포함된 경우에만 이 규칙을 적용합니다.",
                 emptyRule: "빈 규칙 {{number}}",
-                ruleWithFind: "규칙 {{number}} - {{find}}"
+                ruleWithFind: "규칙 {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "선택적으로, 메시지에 이 텍스트가 포함되지 않을 때만 이 규칙을 적용합니다."
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         unitConverter: {
             name: "UnitConverter",
-            description: "미터법 단위를 영국식 단위로 또는 그 반대로 변환합니다.",
+            description: "미터법 단위를 야드파운드법 단위로, 또는 그 반대로 변환합니다",
             tooltip: "단위 변환",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "음성채팅 중"
+                inVoiceChat: "음성채팅 중",
+                inHiddenStage: "숨겨진 스테이지 채널에 있음",
+                inHiddenVoice: "숨겨진 음성 채널에 있음"
             },
             notification: {
                 cannotJoin: "사용자의 음성 채널에 참여할 수 없습니다."
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "더 나은 코덱",
-                    description: "문제가 발생할 수 있습니다! 방송 시 AV1, VP9 같은 더 나은 코덱을 우선 사용합니다. 화질은 향상되지만 방송이 무한히 로딩되는 등의 문제가 생길 수 있습니다."
+                    description: "문제가 발생할 수 있습니다! 기기가 하드웨어로 인코딩할 수 있을 때 H264보다 우선하는 AV1 코덱을 활성화합니다. 화질이 개선되지만 스트림이 끝없이 로딩되는 등의 문제가 생길 수 있습니다."
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "켜면 반응한 사용자의 아바타를 클릭할 때 반응을 추가하지 않고 프로필을 엽니다",
                     label: "클릭 가능한 아바타"
+                },
+                reactionLimit: {
+                    label: "반응 수 제한",
+                    description: "반응이 이 개수 이하인 메시지에만 표시"
+                },
+                reactorLimit: {
+                    label: "반응한 사용자 수 제한",
+                    description: "반응한 사용자가 이 수 이하인 반응에만 표시 (0이면 항상 표시)"
+                },
+                disableReadOnlyChannels: {
+                    label: "읽기 전용 채널에서 비활성화",
+                    description: "공지 채널처럼 메시지를 보낼 수 없는 채널의 메시지에는 표시하지 않음"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "스티커 팩 파일 열기",
                 stickers: "스티커+",
                 categoryTitle: "카테고리, {{title}}",
-                searchStickers: "스티커 검색",
+                searchStickers: "완벽한 스티커를 찾아보세요",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext가 정의되지 않았습니다",
                 recentlyUsed: "최근 사용",
                 addFromUrl: "URL에서 추가",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "인스턴스 API 기본 URL"
                 },
                 apiKey: {
-                    description: "Last.fm API 키입니다. 필수는 아니지만 공유 키의 속도 제한을 피하려면 강력히 권장합니다",
+                    description: "Last.fm API 키. Last.fm Pro 계정이 필요합니다",
                     label: "API 키"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "곡 이름만 사용",
                 useAlbumNameFalls: "앨범 이름 사용 (곡에 앨범이 없으면 사용자 지정 상태 텍스트)",
                 useGenericPlaceholder: "일반 자리 표시자 사용",
-                lastFm: "Last.FM",
                 howToCreateAn: "API 키 만드는 방법",
                 set: "설정:",
                 applicationName: "애플리케이션 이름",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "사용자 지정 ListenBrainz 인스턴스를 사용하려면 먼저 Plexcord의 연결을 허용해야 합니다.",
                 allowInstance: "인스턴스 허용",
                 listenBrainzCompatible: "ListenBrainz 호환 (자체 호스팅)",
-                and: "및"
+                and: "및",
+                aboutApiKeys: "Last.fm API 키 안내",
+                proRequired: "API 키를 받으려면 Last.fm Pro 구독(월 5달러)이 필요합니다. Pro가 있다면 API 키를 만들어 설정에 입력하세요.",
+                scrapeFallback: "Pro가 없는 경우 Plexcord는 Last.fm에서 데이터를 스크래핑하려고 시도합니다. 자신의 API 키를 쓰는 것보다 안정성이 떨어질 수 있습니다.",
+                freeKeyTitle: "무료로 API 키를 얻는 방법",
+                freeKeyApps: "Web Scrobbler, OpenScrobbler, fmbot 등 다른 Last.fm 앱의 API 키를 사용할 수 있습니다.",
+                freeKeyCopy: "그중 하나에 로그인을 시작한 다음 열리는 URL을 확인하세요. 다음 뒤의 값을 복사하세요",
+                freeKeyExample: "API 키는 다음과 같은 형태입니다:",
+                freeKeyNotReal: "(실제 키가 아닙니다)",
+                freeKeySafe: "이 앱들은 Last.fm에서 특별 취급을 받으므로 걱정하지 않아도 됩니다."
             }
         },
         noMiddleClickPaste: {

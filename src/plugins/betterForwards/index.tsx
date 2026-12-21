@@ -129,7 +129,7 @@ export default definePlugin({
                 },
                 {
                     match: /(?<=compact:\i\}\),)\i>0&&\(.{200,250}?\}\)\]\}\)/,
-                    replace: "$self.ForwardPicker()"
+                    replace: "$self.renderForwardPicker()"
                 },
                 {
                     match: /(?<=transitionToDestination:)(1===\i\.length)(?=,|\})/,
@@ -205,7 +205,7 @@ export default definePlugin({
 
     ForwardFooter: ErrorBoundary.wrap(ForwardFooter, { noop: true }),
 
-    ForwardPicker: ErrorBoundary.wrap(ForwardPicker, { noop: true }),
+    renderForwardPicker: ErrorBoundary.wrap(ForwardPicker, { noop: true }),
 
     useProps(props: { message?: Message; forwardOptions?: ForwardOptions; }) {
         // Message is undefined in certain forward contexts (e.g. forwarding an item from the shop)

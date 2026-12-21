@@ -6,6 +6,7 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs, PcDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
@@ -28,6 +29,6 @@ export default definePlugin({
     ],
 
     get FriendCodesPanel() {
-        return <FriendCodesPanel />;
+        return <ErrorBoundary noop><FriendCodesPanel /></ErrorBoundary>;
     }
 });

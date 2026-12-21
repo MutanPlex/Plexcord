@@ -21,6 +21,8 @@ import { plugin, t } from "@api/i18n";
 import { definePluginSettings, migratePluginSetting, migratePluginSettings } from "@api/Settings";
 import { Button, LinkButton } from "@components/Button";
 import { Card } from "@components/Card";
+import { InlineCode } from "@components/CodeBlock";
+import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
 import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
@@ -307,10 +309,28 @@ export default definePlugin({
         if (settings.store.scrobblerBackend === "lastfm")
             return (
                 <Card>
-                    <Heading tag="h2" className={Margins.bottom20}>{t(plugin.musicRichPresence.text.lastFm)}</Heading>
-                    <Heading tag="h5" className={Margins.bottom8}>{t(plugin.musicRichPresence.text.howToCreateAn)}</Heading>
-                    <Paragraph>{t(plugin.musicRichPresence.text.set)} <strong>{t(plugin.musicRichPresence.text.applicationName)}</strong> {t(plugin.musicRichPresence.text.and)} <strong>{t(plugin.musicRichPresence.text.applicationDescription)}</strong> {t(plugin.musicRichPresence.text.toAnythingAndLeave)}</Paragraph>
-                    <LinkButton size="small" href="https://www.last.fm/api/account/create" className={Margins.top8}>{t(plugin.musicRichPresence.text.createApiKey)}</LinkButton>
+                    <Flex flexDirection="column" gap="0.5em">
+                        <Heading tag="h4">{t(plugin.musicRichPresence.text.aboutApiKeys)}</Heading>
+                        <Paragraph>{t(plugin.musicRichPresence.text.proRequired)}</Paragraph>
+                        <Paragraph>{t(plugin.musicRichPresence.text.scrapeFallback)}</Paragraph>
+                    </Flex>
+
+                    <Flex flexDirection="column" gap="0.5em" className={Margins.top20}>
+                        <Heading>{t(plugin.musicRichPresence.text.freeKeyTitle)}</Heading>
+                        <Paragraph>
+                            {t(plugin.musicRichPresence.text.freeKeyApps)}
+                            <br />
+                            {t(plugin.musicRichPresence.text.freeKeyCopy)} <InlineCode>api_key=</InlineCode>
+                        </Paragraph>
+                        <Paragraph>{t(plugin.musicRichPresence.text.freeKeyExample)} <InlineCode>03552f830bf9482684402edae8553301</InlineCode> {t(plugin.musicRichPresence.text.freeKeyNotReal)}</Paragraph>
+                        <Paragraph>{t(plugin.musicRichPresence.text.freeKeySafe)}</Paragraph>
+                    </Flex>
+
+                    <Flex flexDirection="column" gap="0.5em" className={Margins.top20}>
+                        <Heading>{t(plugin.musicRichPresence.text.howToCreateAn)}</Heading>
+                        <Paragraph>{t(plugin.musicRichPresence.text.set)} <strong>{t(plugin.musicRichPresence.text.applicationName)}</strong> {t(plugin.musicRichPresence.text.and)} <strong>{t(plugin.musicRichPresence.text.applicationDescription)}</strong> {t(plugin.musicRichPresence.text.toAnythingAndLeave)}</Paragraph>
+                        <LinkButton size="small" href="https://www.last.fm/api/account/create">{t(plugin.musicRichPresence.text.createApiKey)}</LinkButton>
+                    </Flex>
                 </Card>
             );
 
@@ -347,7 +367,6 @@ export default definePlugin({
     },
 
     async getActivity(): Promise<Activity | null> {
-
         if (settings.store.hideWithActivity) {
             if (PresenceStore.getActivities(AuthenticationStore.getId()).some(a => a.application_id !== DISCORD_APP_ID && a.type !== ActivityType.CUSTOM_STATUS)) {
                 return null;

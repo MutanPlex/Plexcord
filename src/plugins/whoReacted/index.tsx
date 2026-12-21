@@ -27,8 +27,8 @@ import { Devs } from "@utils/constants";
 import { sleep } from "@utils/misc";
 import { Queue } from "@utils/Queue";
 import { useForceUpdater } from "@utils/react";
-import definePlugin, { OptionType } from "@utils/types";
-import { ChannelStore, Constants, FluxDispatcher, React, RestAPI, useEffect, useLayoutEffect, UserStore, UserSummaryItem } from "@webpack/common";
+import definePlugin, { makeRange, OptionType } from "@utils/types";
+import { ChannelStore, Constants, FluxDispatcher, PermissionsBits, PermissionStore, React, RestAPI, useEffect, useLayoutEffect, UserStore, UserSummaryItem } from "@webpack/common";
 
 interface ReactionCacheEntry {
     fetched: boolean;
@@ -87,6 +87,13 @@ function getReactionsWithQueue(msg: Message, e: ReactionEmoji, type: number) {
     return cache.users;
 }
 
+function isChannelReadOnly(channelId: string): boolean {
+    const channel = ChannelStore.getChannel(channelId);
+    if (channel == null || channel.isPrivate()) return false;
+
+    return !PermissionStore.can(PermissionsBits.SEND_MESSAGES, channel);
+}
+
 function handleClickAvatar(event: React.UIEvent<HTMLElement, Event>) {
     event.stopPropagation();
 }
@@ -127,14 +134,33 @@ const settings = definePluginSettings({
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
-    }
+    },
+    reactionLimit: {
+        label: () => t(plugin.whoReacted.option.reactionLimit.label),
+        description: () => t(plugin.whoReacted.option.reactionLimit.description),
+        type: OptionType.SLIDER,
+        markers: makeRange(1, 10),
+        default: 8
+    },
+    reactorLimit: {
+        label: () => t(plugin.whoReacted.option.reactorLimit.label),
+        description: () => t(plugin.whoReacted.option.reactorLimit.description),
+        type: OptionType.NUMBER,
+        default: 0
+    },
+    disableReadOnlyChannels: {
+        label: () => t(plugin.whoReacted.option.disableReadOnlyChannels.label),
+        description: () => t(plugin.whoReacted.option.disableReadOnlyChannels.description),
+        type: OptionType.BOOLEAN,
+        default: false
+    },
 });
 
 export default definePlugin({
     name: "WhoReacted",
     description: () => t(plugin.whoReacted.description),
     tags: ["chat", "reactions", "utility"],
-    authors: [Devs.Ven, Devs.KannaDev, Devs.newwares, Devs.paige],
+    authors: [Devs.Ven, Devs.KannaDev, Devs.newwares, Devs.paige, Devs.BioTomateDE],
     settings,
 
     patches: [
@@ -175,20 +201,25 @@ export default definePlugin({
             return () => FluxDispatcher.unsubscribe("MESSAGE_REACTION_ADD_USERS", cb);
         }, [message.id, forceUpdate]);
 
-        if (message.reactions.length > 10) return null;
+        const { reactionLimit, reactorLimit, disableReadOnlyChannels } = settings.use(["reactionLimit", "reactorLimit", "disableReadOnlyChannels"]);
+
+        if (disableReadOnlyChannels && isChannelReadOnly(message.channel_id)) return null;
+        if (message.reactions.length > reactionLimit) return null;
 
         const reactionMap = getReactionsWithQueue(message, emoji, type);
         let users = Array.from(reactionMap, ([id]) => UserStore.getUser(id)).filter(Boolean);
 
-        if (isPluginEnabled(NoBlockedMessagesPlugin.name))
+        if (isPluginEnabled(NoBlockedMessagesPlugin.name)) {
             users = users.filter(user => {
                 const { blocked, ignored } = NoBlockedMessagesPlugin.getRelationshipStatus(user);
                 return !(blocked || (ignored && NoBlockedMessagesPlugin.settings.store.alsoHideIgnoredUsers));
             });
+        }
 
-        return users.length === 0
-            ? null
-            : <ReactionUsers message={message} users={users} />;
+        if (users.length === 0) return null;
+        if (reactorLimit !== 0 && users.length > reactorLimit) return null;
+
+        return <ReactionUsers message={message} users={users} />;
     }, { noop: true }),
 
     setScrollObj(scroll: any) {

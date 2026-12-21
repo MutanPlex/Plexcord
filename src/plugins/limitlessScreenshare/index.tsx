@@ -117,12 +117,12 @@ export default definePlugin({
         const { maxFPS, maxResolution, roundResolution, resolutions, fpss } = settings.store;
         const step = roundResolution ? 10 : 1;
         const [p1, p2] = params;
-        const getResolution = () => MediaEngineStore.getState().goLiveSource?.quality.resolution || 720;
+        const getResolution = () => MediaEngineStore.getState().goLiveSource?.quality.resolution ?? 720;
         const getFPS = () => MediaEngineStore.getState().goLiveSource?.quality.frameRate || 30;
 
         return [
             CustomRange(isResolution ? {
-                onChange: (value: number) => changeStream(p1, value * step, getFPS(), p2),
+                onChange: (value: number) => changeStream(p1, value, getFPS(), p2),
                 initialValue: getResolution() / step,
                 minMax: [MIN_RESOLUTION, maxResolution],
                 step,

@@ -9,6 +9,7 @@ import "./style.css";
 
 import { plugin, t } from "@api/i18n";
 import { definePluginSettings } from "@api/Settings";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { Channel } from "@plexcord/discord-types";
 import { Devs, PcDevs } from "@utils/constants";
@@ -19,6 +20,19 @@ import { Packs, PickerContent, PickerHeader, PickerSidebar, Wrapper } from "./co
 import { getStickerPack, getStickerPackMetas } from "./stickers";
 import { StickerPack, StickerPackMeta } from "./types";
 import { cl, FFmpegStateContext, loadFFmpeg } from "./utils";
+
+interface PickerTabProps {
+    id?: string;
+    className?: string;
+    "aria-controls"?: string;
+    "aria-selected"?: boolean;
+    isActive?: boolean;
+    autoFocus?: boolean;
+    viewType?: string;
+    activeViewType?: string;
+    numTabsVisible?: number;
+    children?: React.ReactNode;
+}
 
 export const settings = definePluginSettings({
     promptToUpload: {
@@ -69,8 +83,8 @@ export default definePlugin({
             find: "#{intl::EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL}",
             replacement: [
                 {
-                    match: /(?<=(\i)\?(\(.{0,15}\))\((\i),\{.{0,150}(\i)===\i\.\i\.STICKER,.{0,150}children:(.{0,50}\.\i,children:.{0,50})\}\)\}\):null)/,
-                    replace: ',pcStickers=$1?$2($3,{id:"stickers+-picker-tab","aria-controls":"more-stickers-picker-tab-panel","aria-selected":$4==="stickers+",isActive:$4==="stickers+",autoFocus:true,viewType:"stickers+",children:$5+"+"})}):null'
+                    match: /(?<=(\i)=\i\?\(.{0,15}\)\(\i,\{.{0,150}(\i)===\i\.\i\.STICKER,.{0,200}?\}\):null)/g,
+                    replace: ",pcStickers=$self.makeStickersTab($1,$2)"
                 },
                 {
                     match: /children:\[\i,\i(?=.{0,150}\.SOUNDBOARD)/g,
@@ -83,11 +97,32 @@ export default definePlugin({
             ]
         },
     ],
-    stickerButton({
+    makeStickersTab(originalTab: React.ReactElement<PickerTabProps> | null, activeTab: string) {
+        if (!originalTab) return null;
+
+        const { type: Tab, props: { children, ...restProps } } = originalTab;
+
+        return (
+            <Tab
+                {...restProps}
+                id="stickers+-picker-tab"
+                aria-controls="more-stickers-picker-tab-panel"
+                aria-selected={activeTab === "stickers+"}
+                isActive={activeTab === "stickers+"}
+                autoFocus={true}
+                viewType="stickers+"
+            >
+                <span style={{ display: "inline-flex", alignItems: "center", whiteSpace: "nowrap" }}>
+                    {children}+
+                </span>
+            </Tab>
+        );
+    },
+    stickerButton: ErrorBoundary.wrap(({
         innerClassName,
         isActive,
         onClick
-    }) {
+    }) => {
         return (
             <button
                 className={innerClassName}
@@ -108,14 +143,14 @@ export default definePlugin({
                 </svg >
             </button >
         );
-    },
-    moreStickersComponent({
+    }, { noop: true }),
+    moreStickersComponent: ErrorBoundary.wrap(({
         channel,
         closePopout
     }: {
         channel: Channel,
         closePopout: () => void;
-    }) {
+    }) => {
         if (FFmpegStateContext === undefined) {
             return <div>{t(plugin.moreStickers.text.ffmpegstatecontextIsUndefined)}</div>;
         }
@@ -195,5 +230,5 @@ export default definePlugin({
                 ></PickerSidebar>
             </Wrapper>
         );
-    }
+    }, { noop: true })
 });

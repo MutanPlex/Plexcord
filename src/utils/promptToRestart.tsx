@@ -6,8 +6,9 @@
  */
 
 import { plugins, t } from "@api/i18n";
+import { ConfirmModal } from "@components/ConfirmModal";
 import { ConfirmModalProps } from "@plexcord/discord-types";
-import { ConfirmModal, openModal } from "@webpack/common";
+import { openModal } from "@webpack/common";
 
 import { relaunch } from "./native";
 

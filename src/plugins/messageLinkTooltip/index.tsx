@@ -101,21 +101,21 @@ export default definePlugin({
         },
     ],
 
-    MentionTooltip({ Component, pcProps, ...props }) {
+    MentionTooltip: ErrorBoundary.wrap(({ Component, pcProps, ...props }) => {
         return withTooltip(Component, props, pcProps?.messageId, pcProps?.channelId);
-    },
+    }, { noop: true }),
 
-    ReplyTooltip({ Component, pcProps, ...props }) {
+    ReplyTooltip: ErrorBoundary.wrap(({ Component, pcProps, ...props }) => {
         const messageReference = pcProps?.baseMessage?.messageReference;
         if (!messageReference) return <Component {...props} />;
         return withTooltip(Component, props, messageReference?.message_id, messageReference?.channel_id);
-    },
+    }, { noop: true }),
 
-    ForwardTooltip({ Component, pcProps, ...props }) {
+    ForwardTooltip: ErrorBoundary.wrap(({ Component, pcProps, ...props }) => {
         const messageReference = pcProps?.message?.messageReference;
         if (!messageReference) return <Component {...props} />;
         return withTooltip(Component, props, messageReference?.message_id, messageReference?.channel_id);
-    },
+    }, { noop: true }),
 });
 
 function withTooltip(Component, props, messageId, channelId) {

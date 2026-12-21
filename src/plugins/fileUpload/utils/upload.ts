@@ -17,7 +17,6 @@ import { chooseFile } from "@utils/web";
 import { showToast } from "@webpack/common";
 
 import { NativeRequestBody } from "../types";
-import { convertApngToGif } from "./apngToGif";
 import { getExtensionFromBytes, getExtensionFromMime, getMimeFromExtension, getUrlExtension } from "./getMediaUrl";
 import { isS3Configured, uploadToS3 } from "./s3";
 import { parseShareXConfig, resolveShareXTemplate } from "./sharex";
@@ -1371,7 +1370,8 @@ async function normalizeUploadBlob(blob: Blob, sourceUrl?: string): Promise<{ bl
         || extGuessFromSource
         || "bin";
 
-    if (ext === "apng" && settings.store.apngToGif) {
+    if (!IS_EXTENSION && ext === "apng" && settings.store.apngToGif) {
+        const { convertApngToGif } = await import("./apngToGif");
         const gifBlob = await convertApngToGif(blob);
         if (gifBlob) {
             blob = gifBlob;

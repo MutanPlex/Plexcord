@@ -19,10 +19,10 @@
 
 import { plugin, t } from "@api/i18n";
 import { definePluginSettings } from "@api/Settings";
-import type { Message } from "@plexcord/discord-types";
-import { Devs } from "@utils/constants";
+import type { Channel, Message } from "@plexcord/discord-types";
+import { Devs, PcDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
-import { ChannelStore, GuildMemberStore } from "@webpack/common";
+import { ChannelStore, GuildMemberStore, UserStore } from "@webpack/common";
 
 const settings = definePluginSettings({
     userList: {
@@ -60,13 +60,19 @@ const settings = definePluginSettings({
         description: () => t(plugin.noReplyMention.option.inverseShiftReply.description),
         type: OptionType.BOOLEAN,
         default: false,
+    },
+    dmMentionToggle: {
+        label: () => t(plugin.noReplyMention.option.dmMentionToggle.label),
+        description: () => t(plugin.noReplyMention.option.dmMentionToggle.description),
+        type: OptionType.BOOLEAN,
+        default: true,
     }
 });
 
 export default definePlugin({
     name: "NoReplyMention",
     description: () => t(plugin.noReplyMention.description),
-    authors: [Devs.DustyAngel47, Devs.rae, Devs.pylix, Devs.outfoxxed],
+    authors: [Devs.DustyAngel47, Devs.rae, Devs.pylix, Devs.outfoxxed, PcDevs.Rockykln],
     tags: ["chat", "notifications", "utility"],
     settings,
 
@@ -83,12 +89,24 @@ export default definePlugin({
         return settings.store.inverseShiftReply ? isHoldingShift !== isExempt : !isHoldingShift && isExempt;
     },
 
+    showMentionToggle(show: boolean, channel: Channel, message: Message) {
+        if (show || !settings.store.dmMentionToggle || !channel.isPrivate()) return show;
+        return message.author.id !== UserStore.getCurrentUser().id;
+    },
+
     patches: [
         {
             find: 'source:"message-actions"',
             replacement: {
                 match: /:(\i),shouldMention:!(\i)\.shiftKey/,
                 replace: ":$1,shouldMention:$self.shouldMention($1,$2.shiftKey)"
+            }
+        },
+        {
+            find: '"PendingReplyStore"',
+            replacement: {
+                match: /(?<=channel:(\i),message:(\i),shouldMention:\i,showMentionToggle:)\i/,
+                replace: "$self.showMentionToggle($&,$1,$2)"
             }
         }
     ],

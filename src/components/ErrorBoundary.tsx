@@ -18,9 +18,9 @@
 */
 
 import { components, t } from "@api/i18n";
+import { Margins } from "@components/margins";
 import { LazyComponent, LazyComponentWrapper } from "@utils/lazyReact";
 import { Logger } from "@utils/Logger";
-import { Margins } from "@utils/margins";
 import type { React } from "@webpack/common";
 import { ComponentType } from "react";
 

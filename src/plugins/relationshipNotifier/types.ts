@@ -41,6 +41,15 @@ export interface RelationshipRemove {
     };
 }
 
+export interface GuildMemberUpdate {
+    type: "GUILD_MEMBER_UPDATE";
+    guildId: string;
+    user: {
+        id: string;
+    };
+    roles: string[];
+}
+
 export interface SimpleGroupChannel {
     id: string;
     name: string;
@@ -51,4 +60,5 @@ export interface SimpleGuild {
     id: string;
     name: string;
     iconURL?: string;
+    roles?: string[];
 }

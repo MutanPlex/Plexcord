@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "Genstart Discord",
             openSettingsFolder: "Åbn indstillingsmappe",
             viewSourceCode: "Vis kildekode",
-            openPlayground: "Åbn komponent-legeplads"
+            openPlayground: "Komponent-legeplads"
         },
         specialCards: {
             donations: {
@@ -113,7 +113,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             contributions: {
                 title: "Bidrag",
                 subtitle: "Tak for dit bidrag!",
-                description: "Da du har bidraget til Plexcord, har du nu fået et sejt nyt badge!",
+                description: "Da du har bidraget til Plexcord, har du nu et sejt nyt badge!",
                 buttonTitle: "Se hvad du har bidraget til"
             }
         },
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "Brugerflade-fix",
                     description: "I nogle tilfælde kan timeren ødelægge brugerfladen. Aktiver denne indstilling for at rette det."
+                },
+                showInHoverCard: {
+                    label: "Vis i hover-kort",
+                    description: "Vis hvor længe en bruger har været forbundet, når du holder musen over vedkommende i en talekanal"
                 }
+            },
+            text: {
+                inVoiceFor: "I tale i"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "Link til klip",
                     link: "Skift FPS og varighed i Clips-indstillingerne!"
+                },
+                forceAutoClips: {
+                    label: "Gennemtving automatiske klip",
+                    description: "Gennemtving aktivering af automatiske klip."
+                },
+                forceAutoMontage: {
+                    label: "Gennemtving automatisk montage",
+                    description: "Gennemtving aktivering af automatiske klipmontager."
+                },
+                forceDistributedClips: {
+                    label: "Gennemtving distribuerede klip",
+                    description: "Gennemtving sammenkædning af POV-klip fra andre medlemmer af talekanalen."
+                },
+                forceMediaComments: {
+                    label: "Gennemtving mediekommentarer",
+                    description: "Gennemtving aktivering af tidsstemplede kommentarer på klip."
+                },
+                removeWatermark: {
+                    label: "Fjern vandmærke",
+                    description: "Fjern Discord-vandmærket fra eksporterede og delte klip."
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "Fjern Decor-dekoration",
                 decoration: "Decor-dekoration",
                 none: "Ingen",
-                decorationFile: "Dekorationsfil"
+                decorationFile: "Dekorationsfil",
+                changeDecoration: "Skift Decor-dekoration"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "Deaktiver tjek af embed-tilladelse",
                     description: "Om tjek af tilladelse til at indlejre links skal deaktiveres ved afsendelse"
+                },
+                enableClipsBypass: {
+                    label: "Aktivér klip-omgåelse",
+                    description: "Tillad brug af klip uden Nitro"
                 }
             },
             modal: {
@@ -4925,9 +4957,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 preview: "Forhåndsvisning",
                 intro: "Når du har aktiveret dette plugin, vil du se brugerdefinerede farver i profilerne hos andre, der bruger kompatible plugins.",
                 setColor: "For at indstille dine egne farver:",
-                step1: "• Brug farvevælgerne herunder til at vælge dine farver",
-                step2: "• Klik på {{copy}} knappen",
-                step3: "• Indsæt den usynlige tekst hvor som helst i din bio",
+                step1: "• Brug farvevælgerne nedenfor til at vælge dine farver",
+                step2: "• Klik på knappen {{copy}}",
+                step3: "• Indsæt den usynlige tekst et sted i din bio",
                 pickers: "Farvevælgere",
                 primary: "Primær",
                 accent: "Accentfarve"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "Nitro-farver",
                     fake: "Falske farver"
                 }
+            },
+            text: {
+                copied: "3y3 kopieret til udklipsholder!",
+                sectionHeading: "Falsk profiltema"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Lydstyrke",
                     description: "Lydstyrken i % for Spotify-embeds. Alt over 10% er meeeeget højt"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "Flytter undermenupunkterne under Kopiér serverinfo tilbage i serverens kontekstmenu."
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "Tilføjer notifikationsindstillinger til mapper til masseændringer",
+            toast: {
+                muted: "Slog lyden fra på {{count}} servere i {{folder}}",
+                unmuted: "Slog lyden til på {{count}} servere i {{folder}}",
+                oneFolder: "1 mappe",
+                notificationsUpdated: "Opdaterede notifikationsindstillinger for {{count}} servere i {{folder}}",
+                suppressionUpdated: "Opdaterede undertrykkelsesindstillinger for {{count}} servere i {{folder}}"
+            },
+            context: {
+                allMessages: "Alle beskeder",
+                onlyMentions: "Kun @omtaler",
+                nothing: "Intet",
+                muteFolder: "Slå lyden fra for mappe",
+                unmuteFolder: "Slå lyden til for mappe",
+                notificationSettings: "Notifikationsindstillinger",
+                mixed: "Blandet",
+                suppressEveryone: "Undertryk @everyone og @here",
+                suppressRoles: "Undertryk @rolle-omtaler"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "Inverter Shift-svar",
                     description: "Inverter Discords Shift-svar adfærd (aktiver for at lade Shift+svar nævne brugeren)"
+                },
+                dmMentionToggle: {
+                    label: "Omtale-kontakt i DM'er",
+                    description: "Vis kontakten for svar-omtale i DM'er og gruppe-DM'er"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "Åbnede link i den oprindelige app"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "Åbner videovedhæftninger og indlejringer i mpv.",
+            option: {
+                openOnClick: {
+                    label: "Åbn ved klik",
+                    description: "Åbn videoer i mpv, når der klikkes. Hold Alt, Shift, Ctrl eller Meta nede for at afspille dem direkte."
+                }
+            },
+            text: {
+                openInMpv: "Åbn i mpv",
+                failed: "Kunne ikke åbne mpv: {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "Tilmeld automatisk kompatible Quests.",
                     autoEnrollTooltip: "Tilmeld kvalificerede, synlige, ikke-indløste, ikke-ignorerede og ikke-udløbne Quests, der registreres, mens Discord kører.\n\nTilmelder Quests uden at sætte dem i kø til automatisk fuldførelse. Venter på kendte rate-limit-nedkølinger. Stopper ved ukendte fejl, rate limits uden genforsøgsforsinkelse eller gentagne tilmeldingsfejl.",
                     autoCompleteTypes: "Fuldfør automatisk Quests med disse belønnings- og opgavekombinationer:",
-                    autoCompleteTypesTooltip: "Se video på mobil-Quests virker kun på mobil-Quests, der kan tilmeldes på desktop. Hvis en Quest er låst til tilmelding på mobil, skal du først tilmelde den på din mobilenhed, før du vender tilbage til desktop og opdaterer dine Quests.\n\nAlle videorelaterede Quests sender normalt et stack trace med fremskridtsrapporterne. Det betyder, at Discord ved præcis, hvilke funktioner der blev kaldt, og derfor kan bekræfte, at deres egne funktioner startede fremskridtet. Questify fjerner dette stack trace, men fraværet af det er lige så afslørende som tilstedeværelsen.\n\nSpil på desktop-, Spil på PlayStation-, Spil på Xbox-, Spil aktivitet- og Præstation i aktivitet-Quests er kun tilgængelige på officielle desktopklienter på grund af en begrænsning fra Discord. Tredjepartsklienter som webudvidelser, Plextron og andre understøtter ikke automatisk fuldførelse af disse Quest-typer.\n\nAlle spilrelaterede Quests sender normalt et spilfingeraftryk med heartbeat-rapporterne. Det betyder, at Discord kan bruge data fra titusindvis af brugere til at afgøre, om andre brugere sandsynligvis bruger et rigtigt spil eller emulerer den eksekverbare fil. Der findes ingen rimelig metode til at forfalske denne værdi, så Questify lader den være tom, men fraværet af den er lige så afslørende som en dårligt forfalsket værdi.\n\nValgte belønnings- og opgavekombinationer gælder både for manuelt køede og automatisk startede Quests. Automatisk fuldførelse starter fra Quest-knapper på Quests-siden eller automatisk behandling. Quests fuldføres i den rækkefølge, de blev sat i kø, medmindre samtidig fuldførelse er aktiveret ovenfor.\n\nAutomatisk fuldførelse af Quests er den mest risikable farlige indstilling. Aktivér den på eget ansvar.",
+                    autoCompleteTypesTooltip: "Se video på mobil-Quests virker kun på mobil-Quests, der kan tilmeldes på desktop. Hvis en Quest er låst til tilmelding på mobil, skal du først tilmelde den på din mobilenhed, før du vender tilbage til desktop og opdaterer dine Quests.\n\nAlle videorelaterede Quests sender normalt et stack trace med fremskridtsrapporterne. Det betyder, at Discord ved præcis, hvilke funktioner der blev kaldt, og derfor kan bekræfte, at deres egne funktioner startede fremskridtet. Questify fjerner dette stack trace, men fraværet af det er lige så afslørende som tilstedeværelsen.\n\nSpil på desktop-, Spil aktivitet- og Præstation i aktivitet-Quests er kun tilgængelige på officielle desktopklienter på grund af en begrænsning fra Discord. Tredjepartsklienter som webudvidelser, Plextron og andre understøtter ikke automatisk fuldførelse af disse Quest-typer. Spil på PlayStation- og Spil på Xbox-Quests er kun tilgængelige på deres respektive platforme, medmindre de også er Spil på desktop-Quests.\n\nAlle spilrelaterede Quests sender normalt et spilfingeraftryk med heartbeat-rapporterne. Det betyder, at Discord kan bruge data fra titusindvis af brugere til at afgøre, om andre brugere sandsynligvis bruger et rigtigt spil eller emulerer den eksekverbare fil. Der findes ingen rimelig metode til at forfalske denne værdi, så Questify lader den være tom, men fraværet af den er lige så afslørende som en dårligt forfalsket værdi.\n\nValgte belønnings- og opgavekombinationer gælder både for manuelt køede og automatisk startede Quests. Automatisk fuldførelse starter fra Quest-knapper på Quests-siden eller automatisk behandling. Quests fuldføres i den rækkefølge, de blev sat i kø, medmindre samtidig fuldførelse er aktiveret ovenfor.\n\nAutomatisk fuldførelse af Quests er den mest risikable farlige indstilling. Aktivér den på eget ansvar.",
                     stagger: "Spred Quests, der fuldføres automatisk efter hinanden, med forsinkelser på 5s-3m:",
                     staggerTooltip: "Venter en tilfældig forsinkelse mellem 5 sekunder og 3 minutter, efter en Quest er færdig, før den næste Quest i køen startes.\n\nDenne indstilling gælder kun for sekventiel automatisk fuldførelse og har ingen effekt, når samtidig fuldførelse er aktiveret nedenfor.",
                     autoCompleteTypesPlaceholder: "Søg i belønnings- og opgavekombinationer..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "Grupper",
                     description: "Giv besked når du fjernes fra en gruppechat"
+                },
+                roles: {
+                    label: "Roller",
+                    description: "Giv besked, når en rolle fjernes fra dig"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "Du er ikke længere på serveren {{server}}.",
                 noLongerFriend: "Du er ikke længere venner med {{user}}.",
                 friendRequestRevoked: "Venneanmodning fra {{user}} er blevet trukket tilbage.",
-                ok: "OK"
+                ok: "OK",
+                lostRoles: "Du mistede rollen/rollerne {{roles}} i {{server}}"
             },
             text: {
                 relationshipNotifier: "Relationsnotifikator"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "Standardstatus for 'Tilladte brugere'-liste",
                     description: "Om listen over roller med adgang skal være åben som standard"
+                },
+                channelFilter: {
+                    label: "Kanalfilter",
+                    description: "Hvilke skjulte kanaler der vises. Andre skjulte kanaler viser kun navn og emne, hvis Discord ikke skjulte dem, men i talekanaler kan du stadig se, hvem der er forbundet.",
+                    all: "Alle skjulte kanaler",
+                    voice: "Kun tale- og scenekanaler",
+                    voiceWithUsers: "Kun tale- og scenekanaler med forbundne brugere"
                 }
             },
             channelType: {
@@ -10163,7 +10255,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "bekendtgørelse",
                 forum: "forum",
                 voice: "stemme",
-                stage: "scene"
+                stage: "scene",
+                media: "medie"
             },
             sortOrder: {
                 latestActivity: "Seneste aktivitet",
@@ -10171,11 +10264,11 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             forumLayout: {
                 default: "Ikke sat",
-                list: "Listevisning",
-                grid: "Gallerivisning"
+                list: "Liste",
+                grid: "Galleri"
             },
             videoQuality: {
-                auto: "Automatisk",
+                auto: "Auto",
                 full: "720p"
             },
             modal: {
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord har patchet det meste af dette plugins funktionalitet ({{link}}). Skjulte kanaler vises nu som \"Ingen adgang\" i stedet, og det er ikke længere muligt at se ting som navn, emne eller personer med adgang.",
                 announcement: "læs deres meddelelse",
                 nothingToDo: "Der er intet, vi kan gøre for at rette dette. Du kan dog stadig vide, at kanalerne findes, og se hvem der er forbundet til private talekanaler."
+            },
+            lockScreen: {
+                off: "Fra",
+                none: "Ingen",
+                hiddenCategory: "Skjult kategorinavn",
+                category: "Kategori",
+                created: "Oprettet",
+                postSlowmode: "Langsom tilstand for opslag",
+                slowmode: "Langsom tilstand",
+                slowmodeInPosts: "Langsom tilstand i opslag",
+                hidesInactivePosts: "Skjuler inaktive opslag efter",
+                hidesInactiveThreads: "Skjuler inaktive tråde efter",
+                defaultLayout: "Standardlayout",
+                defaultSortOrder: "Standardsortering",
+                bitrate: "Bithastighed",
+                users: "{{count}} brugere",
+                unlimited: "Ubegrænset",
+                userLimit: "Brugergrænse",
+                videoQuality: "Videokvalitet",
+                region: "Region",
+                automatic: "Automatisk",
+                ageRestricted: "Aldersbegrænset",
+                spoiler: "Spoiler",
+                requireTag: "Opslag kræver et tag",
+                titleHidden: "Skjult {{type}}-kanal",
+                titleLocked: "Låst {{type}}-kanal",
+                descObfuscated: "Du har ikke adgang, så Discord skjuler navn og indhold.",
+                descHidden: "Du har ikke adgang til denne {{type}}-kanal.",
+                descLocked: "Du har ikke tilladelse til at forbinde til denne {{type}}-kanal.",
+                descLockedObfuscated: "Du har ikke tilladelse til at forbinde til denne kanal.",
+                unknownUser: "Ukendt bruger",
+                connected: "Forbundet",
+                nobodyConnected: "Ingen er forbundet lige nu.",
+                details: "Detaljer",
+                subscriptionTiers: "Abonnementsniveauer"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "Tilføj regel",
                 empty: "Tom regel",
                 rule: "Regel",
+                notIncludes: "Kun hvis ikke indeholder"
             },
             text: {
                 optionallyOnlyApplyThis: "Anvend eventuelt kun denne regel, hvis beskeden indeholder denne tekst.",
                 emptyRule: "Tom regel {{number}}",
-                ruleWithFind: "Regel {{number}} - {{find}}"
+                ruleWithFind: "Regel {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "Anvend eventuelt kun denne regel, hvis beskeden ikke indeholder denne tekst."
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         unitConverter: {
             name: "UnitConverter",
-            description: "Konverterer metriske enheder til britiske/amerikanske (Imperial) og omvendt",
+            description: "Konverterer metriske enheder til imperiale enheder og omvendt",
             tooltip: "Konverter enheder",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "I stemmekanal"
+                inVoiceChat: "I stemmekanal",
+                inHiddenStage: "I en skjult scenekanal",
+                inHiddenVoice: "I en skjult talekanal"
             },
             notification: {
                 cannotJoin: "Du kan ikke deltage i denne stemmekanal."
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "Bedre codecs",
-                    description: "KAN FORÅRSAGE PROBLEMER! Foretræk bedre codecs som AV1 og VP9 ved streaming. Bør forbedre kvaliteten, men kan føre til problemer som streams, der indlæser uendeligt."
+                    description: "KAN SKABE PROBLEMER! Aktiverer AV1-codec'et, som foretrækkes frem for H264, når din enhed kan kode det i hardware. Bør forbedre kvaliteten, men kan give problemer som streams, der indlæser i det uendelige."
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "Når dette er aktiveret, åbner et klik på en reagerende brugers avatar deres profil i stedet for at tilføje reaktionen",
                     label: "Klikbare avatarer"
+                },
+                reactionLimit: {
+                    label: "Reaktionsgrænse",
+                    description: "Vis kun for beskeder med højst så mange reaktioner"
+                },
+                reactorLimit: {
+                    label: "Reagerende-grænse",
+                    description: "Vis kun for reaktioner med højst så mange brugere, der reagerede (0 for altid at vise)"
+                },
+                disableReadOnlyChannels: {
+                    label: "Deaktivér i skrivebeskyttede kanaler",
+                    description: "Vis ikke for beskeder sendt i kanaler, hvor du ikke kan sende beskeder, f.eks. meddelelseskanaler"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "Åbn klistermærkepakkefil",
                 stickers: "Klistermærker+",
                 categoryTitle: "Kategori, {{title}}",
-                searchStickers: "Søg i klistermærker",
+                searchStickers: "Find det perfekte klistermærke",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext er ikke defineret",
                 recentlyUsed: "Senest brugt",
                 addFromUrl: "Tilføj fra URL",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Instansens API-basis-URL"
                 },
                 apiKey: {
-                    description: "Last.fm API-nøgle. Ikke påkrævet, men stærkt anbefalet for at undgå hastighedsbegrænsning med vores delte nøgle",
+                    description: "Last.fm API-nøgle. En Last.fm Pro-konto er påkrævet",
                     label: "API-nøgle"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "Brug kun sangnavn",
                 useAlbumNameFalls: "Brug albumnavn (falder tilbage til brugerdefineret statustekst, hvis sangen ikke har et album)",
                 useGenericPlaceholder: "Brug generisk pladsholder",
-                lastFm: "Last.FM",
                 howToCreateAn: "Sådan opretter du en API-nøgle",
                 set: "Sæt",
                 applicationName: "Applikationsnavn",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "For at bruge din egen ListenBrainz-instans skal du først tillade Plexcord at oprette forbindelse til den.",
                 allowInstance: "Tillad instans",
                 listenBrainzCompatible: "ListenBrainz-kompatibel (selvhostet)",
-                and: "og"
+                and: "og",
+                aboutApiKeys: "Om Last.fm API-nøgler",
+                proRequired: "For at få en API-nøgle skal du have et Last.fm Pro-abonnement (5 $/måned). Hvis du har Pro, så opret en API-nøgle og indtast den i indstillingerne.",
+                scrapeFallback: "For folk uden Pro forsøger Plexcord at hente dataene fra Last.fm. Det kan være mindre pålideligt end at bruge din egen API-nøgle.",
+                freeKeyTitle: "Sådan får du en API-nøgle gratis",
+                freeKeyApps: "Du kan bruge API-nøglen fra andre Last.fm-apps som Web Scrobbler, OpenScrobbler, fmbot osv.",
+                freeKeyCopy: "Begynd at logge ind på dem, og se så på den URL, de åbner. Kopiér værdien efter",
+                freeKeyExample: "API-nøglen ser nogenlunde sådan ud:",
+                freeKeyNotReal: "(denne er ikke ægte)",
+                freeKeySafe: "Disse apps får særbehandling af Last.fm, så du behøver ikke bekymre dig."
             }
         },
         noMiddleClickPaste: {

@@ -12,18 +12,6 @@
     font-size: 100%;
 }
 
-.pc-st-modal-header {
-    place-content: center space-between;
-}
-
-.pc-st-modal-title {
-    margin: 0;
-}
-
-.pc-st-modal-close-button {
-    padding: 0;
-}
-
 .pc-st-format-heading {
     margin-bottom: 0.5em;
 }

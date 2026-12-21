@@ -36,7 +36,7 @@
 
 .pc-gp-tab-bar {
     border-bottom: 1px solid var(--border-subtle);
-    margin: 20px 12px 0;
+    margin-inline: 12px;
     display: flex;
     align-items: stretch;
     flex-direction: row;
@@ -84,8 +84,11 @@
     cursor: pointer;
 }
 
-.pc-gp-scroller {
-    max-height: 500px;
+.pc-gp-tab-content .pc-gp-user-row {
+    min-height: 48px;
+    margin: 1px 0;
+    padding: 4px 8px;
+    align-items: center;
 }
 
 .pc-gp-member-row {
@@ -156,14 +159,6 @@
     font-weight: 600;
 }
 
-.pc-gp-scroller [class*="listRow"] {
-    margin: 1px 0;
-}
-
-.pc-gp-scroller [class*="listRow"]:hover {
-    background-color: var(--background-mod-subtle);
-}
-
-.pc-gp-scroller [class*="row"] {
-    margin: 1px 0;
+.pc-gp-user-info {
+    align-items: center;
 }

@@ -38,20 +38,12 @@
     }
 }
 
-.pc-plugins-settings-button:hover {
-    color: var(--interactive-icon-hover);
-}
-
 .pc-plugins-filter-controls {
     display: grid;
     height: 40px;
     gap: 10px;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-}
-
-.pc-plugins-filter-control {
-    height: 40px;
 }
 
 .pc-addon-badge {

@@ -186,14 +186,15 @@
 .pc-special-card-dark .pc-invite-button,
 .pc-special-card-dark button {
     overflow: visible !important;
-    color: black !important;
-    background-color: color-mix(in srgb, #575757 50%, rgb(255 255 255)) !important;
+    color: white !important;
+    background-color: rgb(60 62 68 / 80%) !important;
+    backdrop-filter: blur(8px);
 }
 
 .pc-special-card-dark .pc-donate-button:hover,
 .pc-special-card-dark .pc-invite-button:hover,
 .pc-special-card-dark button:hover {
     overflow: visible !important;
-    color: black !important;
-    background-color: color-mix(in srgb, #575757 50%, rgb(201 201 201)) !important;
+    color: white !important;
+    background-color: rgb(80 82 90 / 80%) !important;
 }

@@ -5,7 +5,7 @@
 // @author          MutanPlex (https://github.com/MutanPlex)
 // @namespace       https://github.com/MutanPlex/Plexcord
 // @supportURL      https://github.com/MutanPlex/Plexcord
-// @icon            https://raw.githubusercontent.com/MutanPlex/Plexcord/refs/heads/main/browser/icon.png
+// @icon            https://raw.githubusercontent.com/MutanPlex/Plexcord/refs/heads/main/browser/icons/icon-256.png
 // @license         GPL-3.0
 // @match           *://*.discord.com/*
 // @grant           GM_xmlhttpRequest

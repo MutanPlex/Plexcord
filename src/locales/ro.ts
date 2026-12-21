@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "Repornește Discord",
             openSettingsFolder: "Deschide Dosarul de Setări",
             viewSourceCode: "Vezi Codul Sursă",
-            openPlayground: "Deschide zona de test a componentelor"
+            openPlayground: "Loc de joacă pentru componente"
         },
         specialCards: {
             donations: {
@@ -113,7 +113,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             contributions: {
                 title: "Contribuții",
                 subtitle: "Îți mulțumim pentru contribuție!",
-                description: "Deoarece ai contribuit la Plexcord, acum ai o insignă nouă și cool!",
+                description: "Deoarece ai contribuit la Plexcord, acum ai o insignă nouă și tare!",
                 buttonTitle: "Vezi la ce ai contribuit"
             }
         },
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "Reparare UI",
                     description: "În unele cazuri, cronometrul poate strica interfața. Activează această opțiune pentru a o repara."
+                },
+                showInHoverCard: {
+                    label: "Afișează în cardul la trecerea cursorului",
+                    description: "Afișează de cât timp este conectat un utilizator când treci cu cursorul peste el într-un canal vocal"
                 }
+            },
+            text: {
+                inVoiceFor: "În vocal de"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "Link Clipuri",
                     link: "Schimbă opțiunile de FPS și durată în setările Clipuri!"
+                },
+                forceAutoClips: {
+                    label: "Forțează clipuri automate",
+                    description: "Forțează activarea clipurilor automate."
+                },
+                forceAutoMontage: {
+                    label: "Forțează montaj automat",
+                    description: "Forțează activarea montajelor automate de clipuri."
+                },
+                forceDistributedClips: {
+                    label: "Forțează clipuri distribuite",
+                    description: "Forțează legarea clipurilor POV de la alți membri ai canalului vocal."
+                },
+                forceMediaComments: {
+                    label: "Forțează comentarii media",
+                    description: "Forțează activarea comentariilor cu marcaj temporal pe clipuri."
+                },
+                removeWatermark: {
+                    label: "Elimină filigranul",
+                    description: "Elimină filigranul Discord din clipurile exportate și partajate."
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "Elimină decorațiunea Decor",
                 decoration: "Decorațiune Decor",
                 none: "Niciuna",
-                decorationFile: "Fișier de decorațiune"
+                decorationFile: "Fișier de decorațiune",
+                changeDecoration: "Schimbă decorația Decor"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "Dezactivare verificare permisiuni embed",
                     description: "Dacă să dezactiveze verificarea permisiunii de embed la trimiterea emoji-urilor și stickerelor false"
+                },
+                enableClipsBypass: {
+                    label: "Activează ocolirea clipurilor",
+                    description: "Permite folosirea clipurilor fără Nitro"
                 }
             },
             modal: {
@@ -4925,9 +4957,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 preview: "Previzualizare",
                 intro: "După activarea acestui plugin, vei vedea culori personalizate în profilurile altor persoane care folosesc pluginuri compatibile.",
                 setColor: "Pentru a-ți seta propriile culori:",
-                step1: "• Folosește selectoarele de culoare de mai jos pentru a alege culorile",
-                step2: "• Click pe butonul {{copy}}",
-                step3: "• Lipsește (Paste) textul invizibil oriunde în biografia ta",
+                step1: "• Folosește selectoarele de culoare de mai jos pentru a-ți alege culorile",
+                step2: "• Apasă butonul {{copy}}",
+                step3: "• Lipește textul invizibil oriunde în bio",
                 pickers: "Selectoare de culoare",
                 primary: "Primar",
                 accent: "Culoare de accent"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "Culori Nitro",
                     fake: "Culori false"
                 }
+            },
+            text: {
+                copied: "3y3 copiat în clipboard!",
+                sectionHeading: "Temă de profil falsă"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Volum",
                     description: "Procentul de volum pentru embed-urile Spotify. Orice peste 10% este foaaaarte tare"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "Mută elementele submeniului Copiază informațiile serverului înapoi în meniul contextual al serverului."
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "Adaugă setări de notificare pentru foldere, pentru modificări în bloc",
+            toast: {
+                muted: "Au fost dezactivate notificările sonore pentru {{count}} servere în {{folder}}",
+                unmuted: "Au fost reactivate notificările sonore pentru {{count}} servere în {{folder}}",
+                oneFolder: "1 folder",
+                notificationsUpdated: "Setările de notificare au fost actualizate pentru {{count}} servere în {{folder}}",
+                suppressionUpdated: "Setările de suprimare au fost actualizate pentru {{count}} servere în {{folder}}"
+            },
+            context: {
+                allMessages: "Toate mesajele",
+                onlyMentions: "Doar @mențiuni",
+                nothing: "Nimic",
+                muteFolder: "Dezactivează sunetul folderului",
+                unmuteFolder: "Reactivează sunetul folderului",
+                notificationSettings: "Setări de notificare",
+                mixed: "Mixt",
+                suppressEveryone: "Suprimă @everyone și @here",
+                suppressRoles: "Suprimă mențiunile @rol"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "Inversare Shift + Răspuns",
                     description: "Inversează comportamentul tastei Shift la răspuns (activează pentru ca Shift + Răspuns să menționeze utilizatorul)"
+                },
+                dmMentionToggle: {
+                    label: "Comutator de mențiune în DM",
+                    description: "Afișează comutatorul de mențiune la răspuns în DM-uri și DM-uri de grup"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "Link deschis în aplicația nativă"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "Deschide atașamentele video și încorporările în mpv.",
+            option: {
+                openOnClick: {
+                    label: "Deschide la clic",
+                    description: "Deschide videoclipurile în mpv la clic. Ține apăsat Alt, Shift, Ctrl sau Meta pentru a le reda în linie."
+                }
+            },
+            text: {
+                openInMpv: "Deschide în mpv",
+                failed: "Nu s-a putut deschide mpv: {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "Înscrie-te automat în Quest-urile compatibile.",
                     autoEnrollTooltip: "Se înscrie în Quest-urile eligibile, vizibile, nerevendicate, neignorate și neexpirate detectate cât timp Discord rulează.\n\nSe înscrie în Quest-uri fără a le pune în coadă pentru finalizare automată. Așteaptă perioadele cunoscute de limitare a ratei. Se oprește la erori necunoscute, limitări fără întârziere de reîncercare sau eșecuri repetate de înscriere.",
                     autoCompleteTypes: "Finalizează automat Quest-urile cu aceste combinații de recompensă și sarcină:",
-                    autoCompleteTypesTooltip: "Quest-urile Urmărește video pe mobil funcționează doar pentru Quest-urile mobile în care te poți înscrie de pe desktop. Dacă înscrierea într-un Quest este limitată la mobil, trebuie mai întâi să te înscrii de pe dispozitivul mobil înainte de a reveni pe desktop și a reîmprospăta Quest-urile.\n\nToate Quest-urile video trimit de obicei un stack trace împreună cu rapoartele de progres. Asta înseamnă că Discord ar ști exact ce funcții au fost apelate și poate verifica dacă propriile funcții au inițiat progresul. Questify șterge acest stack trace, dar absența lui este la fel de revelatoare ca prezența.\n\nQuest-urile Joacă pe desktop, Joacă pe PlayStation, Joacă pe Xbox, Joacă activitate și Realizare în activitate sunt disponibile doar în clienții desktop oficiali din cauza unei limitări impuse de Discord. Clienții terți, precum extensiile web, Plextron și alții, nu acceptă finalizarea automată a acestor tipuri de Quest.\n\nToate Quest-urile de jocuri trimit de obicei o amprentă a jocului împreună cu rapoartele heartbeat. Asta înseamnă că Discord poate folosi date de la zeci de mii de utilizatori pentru a determina dacă alți utilizatori folosesc probabil un joc real sau emulează executabilul. Nu există o metodă rezonabilă de a falsifica această valoare, așa că Questify o lasă goală, dar absența ei este la fel de revelatoare ca o valoare falsificată prost.\n\nCombinațiile de recompensă și sarcină selectate se aplică atât Quest-urilor puse manual în coadă, cât și celor pornite automat. Finalizarea automată pornește de la butoanele Quest de pe pagina Quest-urilor sau de la procesarea automată. Quest-urile sunt finalizate în ordinea în care au fost puse în coadă, cu excepția cazului în care finalizarea simultană este activată mai sus.\n\nFinalizarea automată a Quest-urilor este cea mai riscantă setare periculoasă disponibilă. Activeaz-o pe propriul risc.",
+                    autoCompleteTypesTooltip: "Quest-urile Urmărește video pe mobil funcționează doar pentru Quest-urile mobile în care te poți înscrie de pe desktop. Dacă înscrierea într-un Quest este limitată la mobil, trebuie mai întâi să te înscrii de pe dispozitivul mobil înainte de a reveni pe desktop și a reîmprospăta Quest-urile.\n\nToate Quest-urile video trimit de obicei un stack trace împreună cu rapoartele de progres. Asta înseamnă că Discord ar ști exact ce funcții au fost apelate și poate verifica dacă propriile funcții au inițiat progresul. Questify șterge acest stack trace, dar absența lui este la fel de revelatoare ca prezența.\n\nQuest-urile Joacă pe desktop, Joacă activitate și Realizare în activitate sunt disponibile doar în clienții desktop oficiali din cauza unei limitări impuse de Discord. Clienții terți, precum extensiile web, Plextron și alții, nu acceptă finalizarea automată a acestor tipuri de Quest. Quest-urile Joacă pe PlayStation și Joacă pe Xbox sunt disponibile doar pe platformele lor, cu excepția cazului în care sunt și Quest-uri Joacă pe desktop.\n\nToate Quest-urile de jocuri trimit de obicei o amprentă a jocului împreună cu rapoartele heartbeat. Asta înseamnă că Discord poate folosi date de la zeci de mii de utilizatori pentru a determina dacă alți utilizatori folosesc probabil un joc real sau emulează executabilul. Nu există o metodă rezonabilă de a falsifica această valoare, așa că Questify o lasă goală, dar absența ei este la fel de revelatoare ca o valoare falsificată prost.\n\nCombinațiile de recompensă și sarcină selectate se aplică atât Quest-urilor puse manual în coadă, cât și celor pornite automat. Finalizarea automată pornește de la butoanele Quest de pe pagina Quest-urilor sau de la procesarea automată. Quest-urile sunt finalizate în ordinea în care au fost puse în coadă, cu excepția cazului în care finalizarea simultană este activată mai sus.\n\nFinalizarea automată a Quest-urilor este cea mai riscantă setare periculoasă disponibilă. Activeaz-o pe propriul risc.",
                     stagger: "Eșalonează Quest-urile finalizate automat pe rând cu întârzieri de 5s-3m:",
                     staggerTooltip: "Așteaptă o întârziere aleatorie între 5 secunde și 3 minute după terminarea unui Quest înainte de a porni următorul Quest din coadă.\n\nAceastă setare se aplică doar finalizării automate secvențiale și nu are efect când finalizarea simultană este activată mai jos.",
                     autoCompleteTypesPlaceholder: "Caută combinații de recompensă și sarcină..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "Grupuri",
                     description: "Notifică la eliminarea dintr-un grup"
+                },
+                roles: {
+                    label: "Roluri",
+                    description: "Notifică atunci când îți este eliminat un rol"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "Nu mai ești pe serverul {{server}}.",
                 noLongerFriend: "Nu mai ești prieten cu {{user}}.",
                 friendRequestRevoked: "Cererea de prietenie de la {{user}} a fost retrasă.",
-                ok: "OK"
+                ok: "OK",
+                lostRoles: "Ai pierdut rolul/rolurile {{roles}} în {{server}}"
             },
             text: {
                 relationshipNotifier: "Notificator de relații"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "Stare implicită listă utilizatori/roluri",
                     description: "Dacă lista de utilizatori și roluri permise pe canalele ascunse ar trebui să fie deschisă implicit"
+                },
+                channelFilter: {
+                    label: "Filtru de canale",
+                    description: "Ce canale ascunse să fie afișate. Celelalte canale ascunse își afișează doar numele și subiectul dacă Discord nu le-a ascuns, dar în canalele vocale poți vedea în continuare cine este conectat.",
+                    all: "Toate canalele ascunse",
+                    voice: "Doar canale vocale și de scenă",
+                    voiceWithUsers: "Doar canale vocale și de scenă cu utilizatori conectați"
                 }
             },
             channelType: {
@@ -10163,19 +10255,20 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "anunțuri",
                 forum: "forum",
                 voice: "voce",
-                stage: "scenă"
+                stage: "scenă",
+                media: "media"
             },
             sortOrder: {
-                latestActivity: "Ultima activitate",
+                latestActivity: "Activitate recentă",
                 creationDate: "Data creării"
             },
             forumLayout: {
                 default: "Nesetat",
-                list: "Vizualizare listă",
-                grid: "Vizualizare galerie"
+                list: "Listă",
+                grid: "Galerie"
             },
             videoQuality: {
-                auto: "Automată",
+                auto: "Automat",
                 full: "720p"
             },
             modal: {
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord a corectat majoritatea funcționalității acestui plugin ({{link}}). Canalele ascunse apar acum ca \"Fără acces\", iar vizualizarea unor lucruri precum numele, subiectul sau persoanele cu acces nu mai este posibilă.",
                 announcement: "citește anunțul lor",
                 nothingToDo: "Nu putem face nimic pentru a repara asta. Totuși, poți afla în continuare că există canale și vedea cine este conectat la canalele vocale private."
+            },
+            lockScreen: {
+                off: "Dezactivat",
+                none: "Niciuna",
+                hiddenCategory: "Nume de categorie ascuns",
+                category: "Categorie",
+                created: "Creat",
+                postSlowmode: "Mod lent pentru postări",
+                slowmode: "Mod lent",
+                slowmodeInPosts: "Mod lent în postări",
+                hidesInactivePosts: "Ascunde postările inactive după",
+                hidesInactiveThreads: "Ascunde firele inactive după",
+                defaultLayout: "Aspect implicit",
+                defaultSortOrder: "Ordine de sortare implicită",
+                bitrate: "Rată de biți",
+                users: "{{count}} utilizatori",
+                unlimited: "Nelimitat",
+                userLimit: "Limită de utilizatori",
+                videoQuality: "Calitate video",
+                region: "Regiune",
+                automatic: "Automată",
+                ageRestricted: "Restricționat de vârstă",
+                spoiler: "Spoiler",
+                requireTag: "Postările necesită o etichetă",
+                titleHidden: "Canal {{type}} ascuns",
+                titleLocked: "Canal {{type}} blocat",
+                descObfuscated: "Nu ai acces, așa că Discord îi ascunde numele și conținutul.",
+                descHidden: "Nu ai acces la acest canal {{type}}.",
+                descLocked: "Nu ai permisiunea de a te conecta la acest canal {{type}}.",
+                descLockedObfuscated: "Nu ai permisiunea de a te conecta la acest canal.",
+                unknownUser: "Utilizator necunoscut",
+                connected: "Conectați",
+                nobodyConnected: "Nimeni nu este conectat acum.",
+                details: "Detalii",
+                subscriptionTiers: "Niveluri de abonament"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "Adaugă regula",
                 empty: "Regulă goală",
                 rule: "Regulă",
+                notIncludes: "Doar dacă nu include"
             },
             text: {
                 optionallyOnlyApplyThis: "Opțional, aplică această regulă doar dacă mesajul conține acest text.",
                 emptyRule: "Regulă goală {{number}}",
-                ruleWithFind: "Regula {{number}} - {{find}}"
+                ruleWithFind: "Regula {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "Opțional, aplică această regulă doar dacă mesajul nu include acest text."
             }
         },
         themeAttributes: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "În apel vocal"
+                inVoiceChat: "În apel vocal",
+                inHiddenStage: "Într-un canal de scenă ascuns",
+                inHiddenVoice: "Într-un canal vocal ascuns"
             },
             notification: {
                 cannotJoin: "Nu poți intra pe canalul vocal al utilizatorului."
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "Codecuri mai bune",
-                    description: "POATE CAUZA PROBLEME! Preferă codecuri mai bune precum AV1 și VP9 la streaming. Ar trebui să îmbunătățească calitatea, dar poate duce la probleme precum streamuri care se încarcă la nesfârșit."
+                    description: "POATE CAUZA PROBLEME! Activează codecul AV1, preferat în locul H264 când dispozitivul tău îl poate coda hardware. Ar trebui să îmbunătățească calitatea, dar poate duce la probleme precum stream-uri care se încarcă la nesfârșit."
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "Când este activat, clicul pe avatarul unui utilizator care a reacționat îi deschide profilul în loc să adauge reacția",
                     label: "Avatare clicabile"
+                },
+                reactionLimit: {
+                    label: "Limită de reacții",
+                    description: "Afișează doar pentru mesaje cu cel mult acest număr de reacții"
+                },
+                reactorLimit: {
+                    label: "Limită de utilizatori care reacționează",
+                    description: "Afișează doar pentru reacții cu cel mult acest număr de utilizatori (0 pentru a afișa mereu)"
+                },
+                disableReadOnlyChannels: {
+                    label: "Dezactivează în canalele doar-citire",
+                    description: "Nu afișa pentru mesajele trimise în canale în care nu poți trimite mesaje, cum ar fi canalele de anunțuri"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "Deschide fișierul pachetului de stickere",
                 stickers: "Stickere+",
                 categoryTitle: "Categorie, {{title}}",
-                searchStickers: "Caută stickere",
+                searchStickers: "Găsește stickerul perfect",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext nu este definit",
                 recentlyUsed: "Folosite recent",
                 addFromUrl: "Adaugă din URL",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "URL de bază API al instanței"
                 },
                 apiKey: {
-                    description: "Cheie API Last.fm. Nu este obligatorie, dar este foarte recomandată pentru a evita limitarea ratei cu cheia noastră comună",
+                    description: "Cheie API Last.fm. Este necesar un cont Last.fm Pro",
                     label: "Cheie API"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "Folosește doar numele piesei",
                 useAlbumNameFalls: "Folosește numele albumului (revine la textul de stare personalizat dacă piesa nu are album)",
                 useGenericPlaceholder: "Folosește un substituent generic",
-                lastFm: "Last.FM",
                 howToCreateAn: "Cum creezi o cheie API",
                 set: "Setează",
                 applicationName: "Numele aplicației",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "Pentru a folosi instanța ta ListenBrainz personalizată, trebuie mai întâi să permiți Plexcord să se conecteze la ea.",
                 allowInstance: "Permite instanța",
                 listenBrainzCompatible: "Compatibil ListenBrainz (găzduit propriu)",
-                and: "și"
+                and: "și",
+                aboutApiKeys: "Despre cheile API Last.fm",
+                proRequired: "Pentru a obține o cheie API ai nevoie de un abonament Last.fm Pro (5 $/lună). Dacă ai Pro, creează o cheie API și introdu-o în setări.",
+                scrapeFallback: "Pentru cei fără Pro, Plexcord încearcă să extragă datele de pe Last.fm. Poate fi mai puțin fiabil decât folosirea propriei chei API.",
+                freeKeyTitle: "Cum obții gratuit o cheie API",
+                freeKeyApps: "Poți folosi cheia API a altor aplicații Last.fm, precum Web Scrobbler, OpenScrobbler, fmbot etc.",
+                freeKeyCopy: "Începe să te conectezi la ele, apoi uită-te la URL-ul pe care îl deschid. Copiază valoarea de după",
+                freeKeyExample: "Cheia API arată cam așa:",
+                freeKeyNotReal: "(aceasta nu este reală)",
+                freeKeySafe: "Aceste aplicații primesc un tratament special de la Last.fm, așa că nu trebuie să-ți faci griji."
             }
         },
         noMiddleClickPaste: {

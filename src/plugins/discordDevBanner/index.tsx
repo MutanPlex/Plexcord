@@ -8,6 +8,7 @@
 import "./styles.css";
 
 import { plugin, t } from "@api/i18n";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs, PcDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
@@ -29,10 +30,10 @@ export default definePlugin({
                 },
                 {
                     match: /children:\[.{0,60}(?:#{intl::BUILD_OVERRIDE}|#{intl::uyrfYF::raw}).{0,40}\{\}\)\]/g,
-                    replace: "children:$self.makeDevBanner()"
+                    replace: "children:$self.renderDevBanner()"
                 }
             ]
         }
     ],
-    makeDevBanner,
+    renderDevBanner: ErrorBoundary.wrap(() => makeDevBanner(), { noop: true }),
 });

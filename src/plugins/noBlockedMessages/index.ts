@@ -100,8 +100,8 @@ export default definePlugin({
             find: '"MessageStore"',
             replacement: [
                 {
-                    match: /(?<=MESSAGE_CREATE:function\((\i)\){)/,
-                    replace: (_, props) => `if($self.disableNotification(${props}.message))return;`
+                    match: /MESSAGE_CREATE:function\((\i)\){/,
+                    replace: (m, props) => `${m}if($self.disableNotification(${props}.message))return;`
                 }
             ]
         },
@@ -109,8 +109,8 @@ export default definePlugin({
             find: '"ReadStateStore"',
             replacement: [
                 {
-                    match: /(?<=MESSAGE_CREATE:function\((\i)\){)/,
-                    replace: (_, props) => `if($self.disableNotification(${props}.message))return;`
+                    match: /MESSAGE_CREATE:function\((\i)\){/,
+                    replace: (m, props) => `${m}if($self.disableNotification(${props}.message))return;`
                 }
             ]
         },

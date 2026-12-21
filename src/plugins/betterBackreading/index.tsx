@@ -16,7 +16,7 @@ import { openPluginModal } from "@components/settings";
 import { ChannelMessages } from "@plexcord/discord-types";
 import { PcDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
-import { findStoreLazy } from "@webpack";
+import { findByPropsLazy, findStoreLazy } from "@webpack";
 import { ChannelStore, ContextMenuApi, Menu, MessageStore, ReadStateStore, SnowflakeUtils, UserStore, useStateFromStores } from "@webpack/common";
 
 import { historyStorage, SavedPosition } from "./history";
@@ -42,7 +42,7 @@ interface ScrollManager {
     isJumping(): boolean;
     isLoading(): boolean;
     isScrolledToBottom(): boolean;
-    setScrollToBottom(): void;
+    setScrollToBottom(animate?: boolean): void;
     getScrollerState(): { scrollTop: number; scrollHeight: number; offsetHeight: number; };
     getAnchorData(id: string, scrollTop: number): ScrollAnchor | null;
 }
@@ -61,6 +61,7 @@ interface ChannelOpenOptions {
 
 const scrollManagers = new Set<ScrollManager>();
 const DimensionStore = findStoreLazy("DimensionStore");
+const MessageManager = findByPropsLazy("fetchMessages", "loadSelectedChannelIfNecessary");
 const openingPositions = new Map<string, OpeningPosition>();
 const pausedChannels = new Set<string>();
 const progressChannels = new Set<string>();
@@ -448,7 +449,7 @@ export default definePlugin({
 
     deleteChannelHistory,
 
-    deferChannelOpen(options: ChannelOpenOptions, fetch: (options: ChannelOpenOptions) => void) {
+    deferChannelOpen(options: ChannelOpenOptions) {
         this.ensureHistory();
 
         if (replayedOpens.delete(options) || !accountId || !options.channelId || options.isPreload || historyStorage.isReady(accountId)) {
@@ -467,7 +468,7 @@ export default definePlugin({
 
             deferredOpens.delete(channelId);
             replayedOpens.add(options);
-            fetch(options);
+            MessageManager.fetchMessages(options);
         });
 
         return true;
@@ -655,6 +656,10 @@ export default definePlugin({
         };
     },
 
+    getOpeningJumpCallback(channelId: string, onJumpComplete?: () => void) {
+        return openingPositions.get(channelId)?.onJumpComplete === onJumpComplete ? onJumpComplete : undefined;
+    },
+
     cancelOpeningJump(channelId: string, onJumpComplete?: () => void) {
         const position = openingPositions.get(channelId);
 
@@ -783,7 +788,13 @@ export default definePlugin({
         const { showJumpToPresentSooner } = settings.use(["showJumpToPresentSooner"]);
         const show = useStateFromStores([DimensionStore], () => this.shouldShowJumpToPresent(manager), [manager, showJumpToPresentSooner]);
 
-        return { show, jump: () => manager.setScrollToBottom() };
+        return {
+            show,
+            jump: () => {
+                this.cancelOpeningJump(manager.props.messages.channelId);
+                manager.setScrollToBottom(true);
+            }
+        };
     },
 
     getAutomaticAnchorScrollTop(manager: ScrollManager, anchor: ScrollAnchor, fallback: number) {
@@ -938,13 +949,19 @@ export default definePlugin({
                     replace: "$1if($self.getChannelOpenScrollMode(this)!==\"default\")$2=null;"
                 },
                 {
-                    match: /this\.props\.hasUnreads(?=&&this\.props\.channel\.type)/,
+                    match: /this\.props\.hasUnreads(?=&&!\(this\.restoreSavedScroll&&)/,
                     replace: "$self.getChannelOpenScrollMode(this)===\"default\"&&$&"
                 },
                 {
                     // Restore the saved message's viewport offset during the native jump.
                     match: /this\.getOffsetOrientationFromNode\(\i,"middle",(?:this\.props\.hasUnreads|\i)\?this\.newMessageBarBuffer\(\):16\)/g,
                     replace: "$self.getOpeningScrollTop(this,$&)"
+                },
+                {
+                    // Pass the callback that clears the pending jump after scrolling to the thread starter.
+                    // Otherwise, Jump To Present can restore the starter again.
+                    match: /(\i)===this\.props\.channel\.id\)return void this\.scrollTo\(0(?=\))/,
+                    replace: "$&,!1,$self.getOpeningJumpCallback($1,arguments[0].onJumpComplete)"
                 },
                 {
                     match: /updateStoreDimensions\(\i\)\{/,
@@ -1016,8 +1033,8 @@ export default definePlugin({
                 },
                 {
                     // Select an opening message before Discord chooses its cached or network fetch path.
-                    match: /function (\i)\((\i)\)\{(?=let\{guildId:\i,channelId:\i,messageId:\i,forceFetch:)/,
-                    replace: "$&if($self.deferChannelOpen($2,$1)||!($2=$self.prepareChannelOpen($2)))return;"
+                    match: /function \i\((\i)\)\{(?=let\{guildId:\i,channelId:\i,messageId:\i,forceFetch:)/,
+                    replace: "$&if($self.deferChannelOpen($1)||!($1=$self.prepareChannelOpen($1)))return;"
                 },
                 {
                     match: /(?<=jumpToMessage\(\{channelId:(\i),messageId:(\i),)flash:!0/,

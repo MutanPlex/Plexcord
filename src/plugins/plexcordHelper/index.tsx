@@ -42,6 +42,7 @@ export default definePlugin({
         },
         {
             find: ".USE_OSX_NATIVE_TRAFFIC_LIGHTS",
+            noWarn: true,
             replacement: {
                 match: /case \i\.\i\.WINDOWS:/,
                 replace: 'case "WEB":'
@@ -50,6 +51,7 @@ export default definePlugin({
         },
         {
             find: '"refresh-title-bar-small"',
+            noWarn: true,
             replacement: [
                 {
                     match: /\i===\i\.\i\.WINDOWS/g,
@@ -65,10 +67,22 @@ export default definePlugin({
         // gif-picker context menu doesnt get full context so give it
         {
             find: "renderEmptyFavorite",
-            replacement: {
-                match: /(?<=handleContextMenu.{0,350})(?=link:(\i)\.url)/,
-                replace: "...$1,"
-            }
+            replacement: [
+                {
+                    match: /(?<=handleContextMenu.{0,400})gif:(\i)\}/,
+                    replace: "gif:$1, ...$1}"
+                }
+            ]
+        },
+        // then use the passed full context in the context menu
+        {
+            find: '"gif-picker"',
+            replacement: [
+                {
+                    match: /link:\i\.url\}\)/g,
+                    replace: "...arguments[0].gif,$&"
+                },
+            ]
         },
         {
             find: 'id:"quiet-mode"',

@@ -92,7 +92,7 @@ const translations = {
             relaunchDiscord: "Relaunch Discord",
             openSettingsFolder: "Open Settings Folder",
             viewSourceCode: "View Source Code",
-            openPlayground: "Open Component Playground"
+            openPlayground: "Component Playground"
         },
         specialCards: {
             donations: {
@@ -110,7 +110,7 @@ const translations = {
             contributions: {
                 title: "Contributions",
                 subtitle: "Thank you for contributing!",
-                description: "Since you've contributed to Plexcord you now have a cool new badge!",
+                description: "Since you've contributed to Plexcord, you now have a cool new badge!",
                 buttonTitle: "See what you've contributed to"
             }
         },
@@ -2017,7 +2017,14 @@ const translations = {
                 fixUI: {
                     label: "UI Fix",
                     description: "In some cases the timer may break the user interface. Enable this option to fix it."
+                },
+                showInHoverCard: {
+                    label: "Show In Hover Card",
+                    description: "Show how long a user has been connected when hovering over them in a voice channel"
                 }
+            },
+            text: {
+                inVoiceFor: "In voice for"
             }
         },
         channelBadges: {
@@ -2733,6 +2740,26 @@ const translations = {
                 clipsLink: {
                     label: "Clips Link",
                     link: "Change FPS and duration options in Clips settings!"
+                },
+                forceAutoClips: {
+                    label: "Force Auto Clips",
+                    description: "Force enable automatic clips."
+                },
+                forceAutoMontage: {
+                    label: "Force Auto Montage",
+                    description: "Force enable automatic clip montages."
+                },
+                forceDistributedClips: {
+                    label: "Force Distributed Clips",
+                    description: "Force enable linking POV clips from other voice channel members."
+                },
+                forceMediaComments: {
+                    label: "Force Media Comments",
+                    description: "Force enable timestamped comments on clips."
+                },
+                removeWatermark: {
+                    label: "Remove Watermark",
+                    description: "Remove the Discord watermark from exported and shared clips."
                 }
             }
         },
@@ -4225,7 +4252,8 @@ const translations = {
                 removeDecoration: "Remove Decor decoration",
                 decoration: "Decor decoration",
                 none: "None",
-                decorationFile: "Decoration file"
+                decorationFile: "Decoration file",
+                changeDecoration: "Change Decor decoration"
             }
         },
         demonstration: {
@@ -4891,6 +4919,10 @@ const translations = {
                 disableEmbedPermissionCheck: {
                     label: "Disable Embed Permission Check",
                     description: "Whether to disable the embed permission check when sending fake emojis and stickers"
+                },
+                enableClipsBypass: {
+                    label: "Enable Clips Bypass",
+                    description: "Allow using Clips without Nitro"
                 }
             },
             modal: {
@@ -4923,9 +4955,9 @@ const translations = {
                 preview: "Preview",
                 intro: "After enabling this plugin, you will see custom colors in the profiles of other people using compatible plugins.",
                 setColor: "To set your own colors:",
-                step1: "• use the color pickers below to choose your colors",
-                step2: "• click the {{copy}} button",
-                step3: "• paste the invisible text anywhere in your bio",
+                step1: "• Use the color pickers below to choose your colors",
+                step2: "• Click the {{copy}} button",
+                step3: "• Paste the invisible text anywhere in your bio",
                 pickers: "Color Pickers",
                 primary: "Primary",
                 accent: "Accent"
@@ -4937,6 +4969,10 @@ const translations = {
                     nitro: "Nitro colors",
                     fake: "Fake colors"
                 }
+            },
+            text: {
+                copied: "Copied 3y3 to clipboard!",
+                sectionHeading: "Fake Profile Theme"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5137,6 +5173,32 @@ const translations = {
                     label: "Volume",
                     description: "The volume % to set for spotify embeds. Anything above 10% is veeeery loud"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "Moves the Copy Server Info submenu items back into the server context menu."
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "Adds notification settings to folders for bulk changes",
+            toast: {
+                muted: "Muted {{count}} servers in {{folder}}",
+                unmuted: "Unmuted {{count}} servers in {{folder}}",
+                oneFolder: "1 folder",
+                notificationsUpdated: "Updated notification settings for {{count}} servers in {{folder}}",
+                suppressionUpdated: "Updated suppression settings for {{count}} servers in {{folder}}"
+            },
+            context: {
+                allMessages: "All Messages",
+                onlyMentions: "Only @mentions",
+                nothing: "Nothing",
+                muteFolder: "Mute Folder",
+                unmuteFolder: "Unmute Folder",
+                notificationSettings: "Notification Settings",
+                mixed: "Mixed",
+                suppressEveryone: "Suppress @everyone and @here",
+                suppressRoles: "Suppress @role mentions"
             }
         },
         followUser: {
@@ -8011,6 +8073,10 @@ const translations = {
                 inverseShiftReply: {
                     label: "Inverse Shift Reply",
                     description: "Invert Discord's shift replying behaviour (enable to make shift reply mention user)"
+                },
+                dmMentionToggle: {
+                    label: "DM Mention Toggle",
+                    description: "Show the reply mention toggle in DMs and group DMs"
                 }
             }
         },
@@ -8132,6 +8198,20 @@ const translations = {
             },
             notification: {
                 open: "Opened link in native app"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "Opens video attachments and embeds in mpv.",
+            option: {
+                openOnClick: {
+                    label: "Open On Click",
+                    description: "Open videos in mpv when clicked. Hold Alt, Shift, Ctrl or Meta to play them inline."
+                }
+            },
+            text: {
+                openInMpv: "Open in mpv",
+                failed: "Failed to open mpv: {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8662,7 +8742,7 @@ const translations = {
                     autoEnroll: "Automatically enroll in compatible Quests.",
                     autoEnrollTooltip: "Enroll in eligible, visible, unclaimed, unignored, and unexpired Quests that are detected while Discord is running.\\n\\nEnrolls in Quests without queuing them for auto-completion. Waits for known rate-limit cooldowns. Stops on unknown errors, rate limits without a retry delay, or repeated enrollment failures.",
                     autoCompleteTypes: "Automatically complete Quests with these reward and task combinations:",
-                    autoCompleteTypesTooltip: "Watch Video on Mobile Quests will only work on mobile Quests which are enrollable on desktop. If a Quest is locked to enrollment on mobile, you must first enroll in it on your mobile device before returning to desktop and refreshing your Quests.\\n\\nAll video related Quests usually send a stack trace with the progress reports. This means Discord would know exactly which functions were called, and can therefore verify that their own functions initiated the progress. Questify erases this stack trace, but the absence of it will be just as telling as its presence.\\n\\nPlay on Desktop, Play on PlayStation, Play on Xbox, Play Activity, and Achievement in Activity Quests are only available on official desktop clients due to a limitation imposed by Discord. 3rd party clients such as web extensions, Plextron, and others, do not support auto-completing these Quest types.\\n\\nAll game related Quests usually send a game fingerprint with the heartbeat reports. This means Discord can use data from tens of thousands of users to determine whether other users are likely using a real game or are emulating the executable. There is no reasonable method to spoof this value, so Questify leaves it blank, but the absence of it will be just as telling as poorly spoofing the value.\\n\\nSelected reward and task combinations apply to both manually queued and automatically started Quests. Auto-completion starts from Quest buttons on the Quests page or automatic processing. Quests are completed in the order they were queued, unless simultaneous completion is enabled above.\\n\\nAuto-completing Quests is the riskiest dangerous setting available. Enable it at your own risk.",
+                    autoCompleteTypesTooltip: "Watch Video on Mobile Quests will only work on mobile Quests which are enrollable on desktop. If a Quest is locked to enrollment on mobile, you must first enroll in it on your mobile device before returning to desktop and refreshing your Quests.\n\nAll video related Quests usually send a stack trace with the progress reports. This means Discord would know exactly which functions were called, and can therefore verify that their own functions initiated the progress. Questify erases this stack trace, but the absence of it will be just as telling as its presence.\n\nPlay on Desktop, Play Activity, and Achievement in Activity Quests are only available on official desktop clients due to a limitation imposed by Discord. 3rd party clients such as web extensions, Plextron, and others, do not support auto-completing these Quest types. Play on PlayStation and Play on Xbox Quests are only available on their respective platforms unless they are also Play on Desktop.\n\nAll game related Quests usually send a game fingerprint with the heartbeat reports. This means Discord can use data from tens of thousands of users to determine whether other users are likely using a real game or are emulating the executable. There is no reasonable method to spoof this value, so Questify leaves it blank, but the absence of it will be just as telling as poorly spoofing the value.\n\nSelected reward and task combinations apply to both manually queued and automatically started Quests. Auto-completion starts from Quest buttons on the Quests page or automatic processing. Quests are completed in the order they were queued, unless simultaneous completion is enabled above.\n\nAuto-completing Quests is the riskiest dangerous setting available. Enable it at your own risk.",
                     stagger: "Stagger sequentially auto-completing Quests with 5s-3m delays:",
                     staggerTooltip: "Waits a random delay between 5 seconds and 3 minutes after a Quest finishes before starting the next queued Quest.\\n\\nThis setting applies only to sequential auto-completion and has no effect when simultaneous completion is enabled below.",
                     autoCompleteTypesPlaceholder: "Search reward and task combinations..."
@@ -9444,6 +9524,10 @@ const translations = {
                 groups: {
                     label: "Groups",
                     description: "Notify when removed from a group chat"
+                },
+                roles: {
+                    label: "Roles",
+                    description: "Notify when a role is removed from you"
                 }
             },
             notification: {
@@ -9455,7 +9539,8 @@ const translations = {
                 noLongerServer: "You are no longer in the server {{server}}.",
                 noLongerFriend: "You are no longer friends with {{user}}.",
                 friendRequestRevoked: "Friend request from {{user}} has been revoked.",
-                ok: "OK"
+                ok: "OK",
+                lostRoles: "You lost the role(s) {{roles}} in {{server}}"
             },
             text: {
                 relationshipNotifier: "Relationship Notifier"
@@ -10155,6 +10240,13 @@ const translations = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "Default Allowed Users And Roles Dropdown State",
                     description: "Whether the allowed users and roles dropdown on hidden channels should be open by default"
+                },
+                channelFilter: {
+                    label: "Channel Filter",
+                    description: "Which hidden channels to show. Other hidden channels only show their name and topic if Discord didn't hide them, but in voice channels you can still see who's connected.",
+                    all: "All hidden channels",
+                    voice: "Only voice and stage channels",
+                    voiceWithUsers: "Only voice and stage channels with users connected"
                 }
             },
             channelType: {
@@ -10162,19 +10254,20 @@ const translations = {
                 announcement: "announcement",
                 forum: "forum",
                 voice: "voice",
-                stage: "stage"
+                stage: "stage",
+                media: "media"
             },
             sortOrder: {
-                latestActivity: "Latest Activity",
-                creationDate: "Creation Date"
+                latestActivity: "Latest activity",
+                creationDate: "Creation date"
             },
             forumLayout: {
                 default: "Not set",
-                list: "List view",
-                grid: "Gallery view"
+                list: "List",
+                grid: "Gallery"
             },
             videoQuality: {
-                auto: "Automatic",
+                auto: "Auto",
                 full: "720p"
             },
             modal: {
@@ -10213,6 +10306,41 @@ const translations = {
                 patched: "Discord patched most of this plugin's functionality ({{link}}). Hidden channels now show up as \"No Access\" instead, and seeing things like the name, topic, or people with access is no longer possible.",
                 announcement: "read their announcement",
                 nothingToDo: "There is nothing we can do to fix this. However, you can still know that channels exist and see who's connected to private voice channels."
+            },
+            lockScreen: {
+                off: "Off",
+                none: "None",
+                hiddenCategory: "Hidden Category Name",
+                category: "Category",
+                created: "Created",
+                postSlowmode: "Post slowmode",
+                slowmode: "Slowmode",
+                slowmodeInPosts: "Slowmode in posts",
+                hidesInactivePosts: "Hides inactive posts after",
+                hidesInactiveThreads: "Hides inactive threads after",
+                defaultLayout: "Default layout",
+                defaultSortOrder: "Default sort order",
+                bitrate: "Bitrate",
+                users: "{{count}} users",
+                unlimited: "Unlimited",
+                userLimit: "User limit",
+                videoQuality: "Video quality",
+                region: "Region",
+                automatic: "Automatic",
+                ageRestricted: "Age-restricted",
+                spoiler: "Spoiler",
+                requireTag: "Posts require a tag",
+                titleHidden: "Hidden {{type}} channel",
+                titleLocked: "Locked {{type}} channel",
+                descObfuscated: "You don't have access, so Discord hides its name and contents.",
+                descHidden: "You don't have access to this {{type}} channel.",
+                descLocked: "You don't have permission to connect to this {{type}} channel.",
+                descLockedObfuscated: "You don't have permission to connect to this channel.",
+                unknownUser: "Unknown user",
+                connected: "Connected",
+                nobodyConnected: "Nobody is connected right now.",
+                details: "Details",
+                subscriptionTiers: "Subscription tiers"
             }
         },
         showHiddenThings: {
@@ -11098,12 +11226,14 @@ const translations = {
                 delete: "Delete Rule",
                 add: "Add Rule",
                 empty: "Empty Rule",
-                rule: "Rule"
+                rule: "Rule",
+                notIncludes: "Only if not includes"
             },
             text: {
                 optionallyOnlyApplyThis: "Optionally, only apply this rule if the message includes this text.",
                 emptyRule: "Empty Rule {{number}}",
-                ruleWithFind: "Rule {{number}} - {{find}}"
+                ruleWithFind: "Rule {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "Optionally, only apply this rule if the message does not include this text."
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations = {
         },
         unitConverter: {
             name: "UnitConverter",
-            description: "Converts metric units to Imperal units and vice versa",
+            description: "Converts metric units to Imperial units and vice versa",
             tooltip: "Convert Units",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations = {
                 }
             },
             modal: {
-                inVoiceChat: "In Voice Chat"
+                inVoiceChat: "In Voice Chat",
+                inHiddenStage: "In a hidden stage channel",
+                inHiddenVoice: "In a hidden voice channel"
             },
             notification: {
                 cannotJoin: "You cannot join the user's Voice Channel."
@@ -12006,7 +12138,7 @@ const translations = {
                 },
                 betterCodecs: {
                     label: "Better Codecs",
-                    description: "MAY CAUSE ISSUES! Prefer better codecs like AV1 and VP9 when streaming. Should improve quality but may lead to issues like infinitely loading streams."
+                    description: "MAY CAUSE ISSUES! Enable the AV1 codec, preferred over H264 when your device can encode it in hardware. Should improve quality but may lead to issues like infinitely loading streams."
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations = {
                 clickableAvatars: {
                     description: "While this is enabled, clicking a reacting user's avatar will open their profile instead of adding the reaction",
                     label: "Clickable Avatars"
+                },
+                reactionLimit: {
+                    label: "Reaction Limit",
+                    description: "Only show for messages with at most this many reactions"
+                },
+                reactorLimit: {
+                    label: "Reactor Limit",
+                    description: "Only show for reactions with at most this many users who reacted (0 to always show)"
+                },
+                disableReadOnlyChannels: {
+                    label: "Disable In Read-Only Channels",
+                    description: "Disable showing for messages sent in channels that you cannot send messages, such as announcement channels"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations = {
                 openStickerPackFile: "Open Sticker Pack File",
                 stickers: "Stickers+",
                 categoryTitle: "Category, {{title}}",
-                searchStickers: "Search stickers",
+                searchStickers: "Find the perfect sticker",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext is undefined",
                 recentlyUsed: "Recently Used",
                 addFromUrl: "Add from URL",
@@ -13232,7 +13376,7 @@ const translations = {
                     label: "Instance Apibase Url"
                 },
                 apiKey: {
-                    description: "Last.fm API key. Not required but highly recommended to avoid rate limiting with our shared key",
+                    description: "Last.fm API key. A Last.fm Pro account is required",
                     label: "API Key"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations = {
                 useSongNameOnly: "Use song name only",
                 useAlbumNameFalls: "Use album name (falls back to custom status text if song has no album)",
                 useGenericPlaceholder: "Use generic placeholder",
-                lastFm: "Last.FM",
                 howToCreateAn: "How to create an API key",
                 set: "Set",
                 applicationName: "Application name",
@@ -13312,7 +13455,16 @@ const translations = {
                 allowConnectBody: "To use your custom ListenBrainz instance, you must first allow Plexcord to connect to it.",
                 allowInstance: "Allow Instance",
                 listenBrainzCompatible: "ListenBrainz Compatible (self-hosted)",
-                and: "and"
+                and: "and",
+                aboutApiKeys: "About Last.fm API keys",
+                proRequired: "To get an API key, you need a Last.fm Pro subscription ($5/month). If you have Pro, make an API key and enter it into the settings.",
+                scrapeFallback: "For people without Pro, Plexcord tries to scrape the data from Last.fm. This may be less reliable than using your own API key.",
+                freeKeyTitle: "How to get an API key for free",
+                freeKeyApps: "You can use the API key of other Last.fm apps, like Web Scrobbler, OpenScrobbler, fmbot, etc.",
+                freeKeyCopy: "Start logging into them, then look at the URL they open. And copy the value after",
+                freeKeyExample: "The API key looks something like this:",
+                freeKeyNotReal: "(this one isn't real)",
+                freeKeySafe: "These apps get special treatment by Last.fm, so you don't have to worry."
             }
         },
         noMiddleClickPaste: {

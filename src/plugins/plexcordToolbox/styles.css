@@ -6,11 +6,3 @@
 .pc-toolbox-icon {
     color: var(--interactive-icon-default);
 }
-
-.pc-toolbox-btn[class*="selected"] .pc-toolbox-icon {
-    color: var(--interactive-icon-active);
-}
-
-.pc-toolbox-btn:hover .pc-toolbox-icon {
-    color: var(--interactive-icon-hover);
-}

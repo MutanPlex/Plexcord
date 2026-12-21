@@ -57,5 +57,11 @@ export default definePluginSettings({
         description: () => t(plugin.relationshipNotifier.option.groups.description),
         type: OptionType.BOOLEAN,
         default: true
+    },
+    roles: {
+        label: () => t(plugin.relationshipNotifier.option.roles.label),
+        description: () => t(plugin.relationshipNotifier.option.roles.description),
+        type: OptionType.BOOLEAN,
+        default: true
     }
 });

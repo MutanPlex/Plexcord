@@ -41,6 +41,7 @@ export const CspPolicies: PolicyMap = {
     "codeberg.org": ImageAndCssSrc, // Codeberg raw, used by some themes
     "*.githack.com": ImageAndCssSrc, // githack (namely raw.githack.com), used by some themes
     "jsdelivr.net": ImageAndCssSrc, // jsDelivr, used by very few themes
+    "cdnjs.cloudflare.com": ImageAndCssSrc,
 
     "fonts.google.com": ConnectAndCssSrc, // Google Fonts, used by many themes
     "fonts.googleapis.com": ConnectAndCssSrc, // Google Fonts, used by many themes
@@ -54,9 +55,7 @@ export const CspPolicies: PolicyMap = {
     "cdn.discordapp.com": ImageMediaAndCssSrc, // Discord CDN, used by Plexcord and some themes to load media
     "media.discordapp.net": ImageSrc, // Discord media CDN, possible alternative to Discord CDN
 
-    // CDNs used for some things by Plexcord.
-    // FIXME: we really should not be using CDNs anymore
-    "cdnjs.cloudflare.com": ImageScriptsAndCssSrc,
+    // FIXME: Bundle the Shiki assets and QuickCSS editor currently loaded from jsDelivr.
     "cdn.jsdelivr.net": ImageScriptsAndCssSrc,
 
     // Function Specific
@@ -115,6 +114,8 @@ export const CspPolicies: PolicyMap = {
     "placeholder.nin0.dev": ImageSrc,
     "twemoji.maxcdn.com": ImageSrc,
     "shiggy.thororen.com": ImageSrc,
+    "*.line-scdn.net": ImageSrc,
+    "discord.com": ImageSrc,
 };
 
 const findHeader = (headers: PolicyMap, headerName: Lowercase<string>) => {

@@ -5,16 +5,20 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import "./styles.css";
+
 import { plugin, t } from "@api/i18n";
 import { definePluginSettings, migratePluginToSettings, migrateSettingsFromPlugin } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { PassiveUpdateState, VoiceState } from "@plexcord/discord-types";
+import { Paragraph } from "@components/Paragraph";
+import type { Channel, PassiveUpdateState, User, VoiceState } from "@plexcord/discord-types";
 import roleColorEverywhere from "@plugins/roleColorEverywhere";
 import { Devs, PcDevs } from "@utils/constants";
-import { useFixedTimer } from "@utils/react";
-import { formatDurationMs } from "@utils/text";
+import { classNameFactory } from "@utils/css";
+import { useFixedTimer, useTimer } from "@utils/react";
+import { formatDuration, formatDurationMs } from "@utils/text";
 import definePlugin, { OptionType } from "@utils/types";
-import { FluxDispatcher, GuildStore, Tooltip, UserStore } from "@webpack/common";
+import { FluxDispatcher, GuildStore, React, Tooltip, UserStore, useStateFromStores, VoiceStateStore } from "@webpack/common";
 
 import alignedChatInputFix from "./alignedChatInputFix.css?managed";
 
@@ -27,6 +31,8 @@ const fixCss = `
         padding: 0px var(--space-xs);
     }
 `;
+
+const cl = classNameFactory("pc-callTimer-");
 
 export const settings = definePluginSettings({
     format: {
@@ -93,6 +99,13 @@ export const settings = definePluginSettings({
         type: OptionType.BOOLEAN,
         restartNeeded: true,
         default: false
+    },
+    showInHoverCard: {
+        label: () => t(plugin.callTimer.option.showInHoverCard.label),
+        description: () => t(plugin.callTimer.option.showInHoverCard.description),
+        type: OptionType.BOOLEAN,
+        default: true,
+        restartNeeded: true
     }
 });
 
@@ -150,6 +163,21 @@ function removeCss() {
     }
 }
 
+function useConnectedAt(channelId: string, userId?: string) {
+    const connectedAt = useStateFromStores(
+        [VoiceStateStore],
+        () => VoiceStateStore.getVoiceStateForChannel(channelId, userId)?.connectedAt,
+        [channelId, userId]
+    );
+    return connectedAt ? connectedAt * 1000 : null;
+}
+
+function ElapsedTime({ channelId, connectedAt }: { channelId: string; connectedAt: number | null; }) {
+    const time = useTimer({ deps: [channelId] });
+    const elapsed = connectedAt === null ? time : Math.max(0, Date.now() - connectedAt);
+    return formatDuration(elapsed, settings.store.format === "human");
+}
+
 export default definePlugin({
     name: "CallTimer",
     description: () => t(plugin.callTimer.description),
@@ -178,12 +206,30 @@ export default definePlugin({
             ]
         },
         {
-            find: '"RTCConnectionMenu"',
+            find: '"voice_panel"',
             replacement: {
                 match: /("RTCConnectionMenu".{0,300}?lineClamp:1,children:)(\i)(?=,|}\))/,
                 replace: "$1[$2,$self.renderConnectionTimer({ channelId: this?.props?.channel?.id })]"
             }
         },
+        // Show timer in VC member hover card
+        {
+            find: '"VoiceUserActivities"',
+            predicate: () => settings.store.showInHoverCard,
+            replacement: [
+                {
+                    // Show the hover card even when the user has no activities.
+                    // if (useEffect(...), !hasHoverActions) return null; return React.createElement(HoverCard)
+                    match: /!\i(?=\)return null;.{0,200}?stream:\i,streamActivity:)/,
+                    replace: "false"
+                },
+                // Insert the hover timer into the children array of the hover card.
+                {
+                    match: /children:\[(?=.{0,50}?{stream:\i,streamActivity:)/,
+                    replace: "$&$self.renderHoverTimer(arguments[0]),"
+                }
+            ]
+        }
     ],
 
     flux: {
@@ -330,6 +376,19 @@ export default definePlugin({
             <p style={{ margin: 0, fontFamily: "var(--font-primary)" }}>
                 {formatDurationMs(time, settings.store.format === "human")}
             </p>
+        );
+    }, { noop: true }),
+
+    renderHoverTimer: ErrorBoundary.wrap(({ channel, user }: { channel: Channel; user: User; }) => {
+        const connectedAt = useConnectedAt(channel.id, user.id);
+        if (connectedAt === null) {
+            return null;
+        }
+
+        return (
+            <Paragraph className={cl("timer")}>
+                {t(plugin.callTimer.text.inVoiceFor)} <ElapsedTime channelId={channel.id} connectedAt={connectedAt} />
+            </Paragraph>
         );
     }, { noop: true }),
 });

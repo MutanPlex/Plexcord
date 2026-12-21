@@ -14,7 +14,8 @@ import { Button } from "@components/Button";
 import { Divider } from "@components/Divider";
 import { FormSwitch } from "@components/FormSwitch";
 import { Heading } from "@components/Heading";
-import { FolderIcon, GithubIcon, LogIcon, PaintbrushIcon, RestartIcon } from "@components/Icons";
+import { AppsIcon, FolderIcon, GithubIcon, LogIcon, PaintbrushIcon, RestartIcon } from "@components/Icons";
+import { Margins } from "@components/margins";
 import { Notice } from "@components/Notice";
 import { Paragraph } from "@components/Paragraph";
 import { QuickAction, QuickActionCard } from "@components/settings/QuickAction";
@@ -26,7 +27,6 @@ import NoTrack from "@plugins/_core/noTrack";
 import settingsPlugin from "@plugins/_core/settings";
 import { gitRemote } from "@shared/plexcordUserAgent";
 import { DONOR_ROLE_ID, IS_WINDOWS, PLEXCORD_GUILD_ID } from "@utils/constants";
-import { Margins } from "@utils/margins";
 import { classes, isPcPluginDev, isPluginDev } from "@utils/misc";
 import { relaunch } from "@utils/native";
 import { promptToRestart } from "@utils/promptToRestart";
@@ -297,7 +297,7 @@ function PlexcordSettings() {
                     action={() => PlexcordNative.native.openExternal("https://github.com/" + gitRemote)}
                 />
                 {IS_DEV && <QuickAction
-                    Icon={PaintbrushIcon}
+                    Icon={AppsIcon}
                     text={t(settings.quickActions.openPlayground)}
                     action={() => openPlayground()}
                 />}

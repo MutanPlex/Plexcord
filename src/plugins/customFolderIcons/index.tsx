@@ -6,6 +6,7 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
@@ -25,7 +26,7 @@ export default definePlugin({
             find: "#{intl::GUILD_FOLDER_TOOLTIP_A11Y_LABEL}",
             replacement: {
                 match: /(\(0,\i\.jsx\)\(\i,\{folderNode:(\i),hovered:\i,sorting:\i\}\))/,
-                replace: "($self.shouldReplace({folderNode:$2})?$self.replace({folderNode:$2}):$1)"
+                replace: "($self.shouldReplace({folderNode:$2})?$self.renderFolderIcon({folderNode:$2}):$1)"
             }
         },
     ],
@@ -38,7 +39,7 @@ export default definePlugin({
     shouldReplace(props: any): boolean {
         return !!((settings.store.folderIcons as folderIconsData)?.[props.folderNode.id]?.url);
     },
-    replace(props: any) {
+    renderFolderIcon: ErrorBoundary.wrap((props: any) => {
         const folderSettings = (settings.store.folderIcons as folderIconsData);
         if (folderSettings && folderSettings[props.folderNode.id]) {
             const data = folderSettings[props.folderNode.id];
@@ -58,5 +59,5 @@ export default definePlugin({
                 </div>
             );
         }
-    }
+    }, { noop: true })
 });

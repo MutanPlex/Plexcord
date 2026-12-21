@@ -90,33 +90,12 @@ export default definePlugin({
     tags: ["friends", "utility"],
 
     patches: [
-        // Legacy User Profile Modal
-        {
-            find: ".BOT_DATA_ACCESS?(",
-            replacement: [
-                {
-                    match: /(?<=initialSection:\i=\i\.\i\.USER_INFO,onClose:\i\}=)(\i)/,
-                    replace: "$self.getProps($1)"
-                },
-                {
-                    match: /\(0,\i\.jsx\)\(\i,\{items:\i,section:(\i)/,
-                    replace: "$1==='MUTUAL_GDMS'?$self.renderMutualGDMs({...arguments[0],isLegacy:true}):$&"
-                },
-                // Discord adds spacing between each item which pushes our tab off screen.
-                // set the gap to zero to ensure ours stays on screen
-                {
-                    match: /className:\i\.\i(?=,type:"top")/,
-                    replace: '$& + " pc-mutual-gdms-modal-tab-bar"'
-                }
-            ]
-        },
-        // User Profile Modal v2
         {
             find: ".WIDGETS?",
             replacement: [
                 {
-                    match: /(?<=items:\i,initialSection:\i,onClose:\i\}=)(\i)/,
-                    replace: "$self.getProps($1)"
+                    match: /(items:\i,initialSection:\i,onClose:\i\}=)(\i)/,
+                    replace: "$1$self.getProps($2)"
                 },
                 {
                     match: /children:(?=.{0,100}?component:.+?section:(\i))/,
@@ -145,13 +124,13 @@ export default definePlugin({
         return props;
     },
 
-    renderMutualGDMs: ErrorBoundary.wrap(({ user, onClose, isLegacy }: { user: User, onClose: () => void; isLegacy: boolean; }) => {
+    renderMutualGDMs: ErrorBoundary.wrap(({ user, onClose }: { user: User, onClose: () => void; }) => {
         const mutualGDms = useMemo(() => getMutualGroupDms(user.id), [user.id]);
         const entries = renderClickableGDMs(mutualGDms, onClose);
 
         return (
             <ScrollerThin
-                className={classes(TabBarClasses.tabPanelScroller, !isLegacy && "pc-mutual-gdms-scroller")}
+                className={classes(TabBarClasses.tabPanelScroller, "pc-mutual-gdms-scroller")}
                 fade={true}
                 onClose={onClose}
             >

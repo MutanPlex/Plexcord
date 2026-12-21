@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "Relancer Discord",
             openSettingsFolder: "Ouvrir le dossier des paramètres",
             viewSourceCode: "Voir le code source",
-            openPlayground: "Ouvrir le terrain de jeu des composants"
+            openPlayground: "Bac à sable des composants"
         },
         specialCards: {
             donations: {
@@ -113,7 +113,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             contributions: {
                 title: "Contributions",
                 subtitle: "Merci pour votre contribution !",
-                description: "Puisque vous avez contribué à Plexcord, vous avez maintenant un nouveau badge super cool !",
+                description: "Comme tu as contribué à Plexcord, tu as maintenant un super nouveau badge !",
                 buttonTitle: "Voir vos contributions"
             }
         },
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "Correction d'interface (UI)",
                     description: "Dans certains cas, le minuteur peut casser l'interface utilisateur. Activez cette option pour corriger le problème."
+                },
+                showInHoverCard: {
+                    label: "Afficher dans la carte au survol",
+                    description: "Afficher depuis combien de temps un utilisateur est connecté en le survolant dans un salon vocal"
                 }
+            },
+            text: {
+                inVoiceFor: "En vocal depuis"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "Lien Clips",
                     link: "Modifiez les options FPS et durée dans les paramètres de Clips !"
+                },
+                forceAutoClips: {
+                    label: "Forcer les clips automatiques",
+                    description: "Forcer l'activation des clips automatiques."
+                },
+                forceAutoMontage: {
+                    label: "Forcer le montage automatique",
+                    description: "Forcer l'activation des montages de clips automatiques."
+                },
+                forceDistributedClips: {
+                    label: "Forcer les clips distribués",
+                    description: "Forcer l'activation de la liaison des clips POV des autres membres du salon vocal."
+                },
+                forceMediaComments: {
+                    label: "Forcer les commentaires média",
+                    description: "Forcer l'activation des commentaires horodatés sur les clips."
+                },
+                removeWatermark: {
+                    label: "Supprimer le filigrane",
+                    description: "Supprimer le filigrane Discord des clips exportés et partagés."
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "Retirer la décoration Decor",
                 decoration: "Décoration Decor",
                 none: "Aucune",
-                decorationFile: "Fichier de décoration"
+                decorationFile: "Fichier de décoration",
+                changeDecoration: "Changer la décoration Decor"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "Désactiver la vérification de permission d'intégration",
                     description: "Indique s'il faut désactiver la vérification de la permission d'intégrer des liens lors de l'envoi de faux emojis et autocollants"
+                },
+                enableClipsBypass: {
+                    label: "Activer le contournement des clips",
+                    description: "Permettre d'utiliser les clips sans Nitro"
                 }
             },
             modal: {
@@ -4925,9 +4957,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 preview: "Aperçu",
                 intro: "Après avoir activé ce plugin, vous verrez des couleurs personnalisées sur les profils des autres utilisateurs utilisant des plugins compatibles.",
                 setColor: "Pour définir vos propres couleurs :",
-                step1: "• Utilisez les sélecteurs de couleurs ci-dessous pour choisir vos couleurs",
-                step2: "• Cliquez sur le bouton {{copy}}",
-                step3: "• Collez le texte invisible n'importe où dans votre bio",
+                step1: "• Utilise les sélecteurs de couleur ci-dessous pour choisir tes couleurs",
+                step2: "• Clique sur le bouton {{copy}}",
+                step3: "• Colle le texte invisible n'importe où dans ta bio",
                 pickers: "Sélecteurs de couleurs",
                 primary: "Primaire",
                 accent: "Accentuation"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "Couleurs Nitro",
                     fake: "Couleurs Fake"
                 }
+            },
+            text: {
+                copied: "3y3 copié dans le presse-papiers !",
+                sectionHeading: "Faux thème de profil"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Volume",
                     description: "Le % de volume pour les intégrations Spotify. Tout ce qui dépasse 10% est trèèès fort"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "Replace les éléments du sous-menu Copier les infos du serveur dans le menu contextuel du serveur."
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "Ajoute des paramètres de notification aux dossiers pour des modifications groupées",
+            toast: {
+                muted: "{{count}} serveurs mis en sourdine dans {{folder}}",
+                unmuted: "{{count}} serveurs réactivés dans {{folder}}",
+                oneFolder: "1 dossier",
+                notificationsUpdated: "Paramètres de notification mis à jour pour {{count}} serveurs dans {{folder}}",
+                suppressionUpdated: "Paramètres de suppression mis à jour pour {{count}} serveurs dans {{folder}}"
+            },
+            context: {
+                allMessages: "Tous les messages",
+                onlyMentions: "Uniquement les @mentions",
+                nothing: "Rien",
+                muteFolder: "Mettre le dossier en sourdine",
+                unmuteFolder: "Réactiver le dossier",
+                notificationSettings: "Paramètres de notification",
+                mixed: "Mixte",
+                suppressEveryone: "Supprimer @everyone et @here",
+                suppressRoles: "Supprimer les mentions de @rôle"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "Inverser Maj + Réponse",
                     description: "Inverse le comportement de la touche Maj lors d'une réponse (activer pour que Maj + clic mentionne l'utilisateur)"
+                },
+                dmMentionToggle: {
+                    label: "Bascule de mention en MP",
+                    description: "Afficher la bascule de mention de réponse dans les MP et les MP de groupe"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "Lien ouvert dans l'application native"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "Ouvre les vidéos jointes et intégrées dans mpv.",
+            option: {
+                openOnClick: {
+                    label: "Ouvrir au clic",
+                    description: "Ouvrir les vidéos dans mpv lors d'un clic. Maintiens Alt, Maj, Ctrl ou Méta pour les lire directement."
+                }
+            },
+            text: {
+                openInMpv: "Ouvrir dans mpv",
+                failed: "Impossible d'ouvrir mpv : {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "S'inscrire automatiquement aux quêtes compatibles.",
                     autoEnrollTooltip: "S'inscrit aux quêtes éligibles, visibles, non réclamées, non ignorées et non expirées détectées pendant que Discord est ouvert.\n\nS'inscrit aux quêtes sans les mettre en file pour l'auto-complétion. Attend les délais de limitation connus. S'arrête en cas d'erreurs inconnues, de limitations sans délai de nouvelle tentative ou d'échecs d'inscription répétés.",
                     autoCompleteTypes: "Terminer automatiquement les quêtes ayant ces combinaisons de récompense et de tâche :",
-                    autoCompleteTypesTooltip: "Les quêtes Regarder une vidéo sur mobile ne fonctionnent que pour les quêtes mobiles auxquelles on peut s'inscrire sur ordinateur. Si l'inscription à une quête est limitée au mobile, tu dois d'abord t'y inscrire sur ton appareil mobile avant de revenir sur ordinateur et d'actualiser tes quêtes.\n\nToutes les quêtes liées aux vidéos envoient normalement une trace de pile avec les rapports de progression. Discord sait donc exactement quelles fonctions ont été appelées et peut vérifier que ses propres fonctions ont déclenché la progression. Questify efface cette trace de pile, mais son absence est tout aussi révélatrice que sa présence.\n\nLes quêtes Jouer sur ordinateur, Jouer sur PlayStation, Jouer sur Xbox, Jouer à une activité et Succès dans une activité ne sont disponibles que sur les clients de bureau officiels en raison d'une limitation imposée par Discord. Les clients tiers comme les extensions web, Plextron et d'autres ne permettent pas l'auto-complétion de ces types de quêtes.\n\nToutes les quêtes liées aux jeux envoient normalement une empreinte du jeu avec les rapports de heartbeat. Discord peut donc utiliser les données de dizaines de milliers d'utilisateurs pour déterminer si d'autres utilisateurs utilisent probablement un vrai jeu ou émulent l'exécutable. Il n'existe aucune méthode raisonnable pour falsifier cette valeur, donc Questify la laisse vide, mais son absence est tout aussi révélatrice qu'une valeur mal falsifiée.\n\nLes combinaisons de récompense et de tâche sélectionnées s'appliquent aux quêtes mises en file manuellement comme à celles démarrées automatiquement. L'auto-complétion démarre depuis les boutons de quête de la page des quêtes ou via le traitement automatique. Les quêtes sont terminées dans l'ordre de mise en file, sauf si la complétion simultanée est activée ci-dessus.\n\nL'auto-complétion des quêtes est le paramètre dangereux le plus risqué. Active-le à tes risques et périls.",
+                    autoCompleteTypesTooltip: "Les quêtes Regarder une vidéo sur mobile ne fonctionnent que pour les quêtes mobiles auxquelles on peut s'inscrire sur ordinateur. Si l'inscription à une quête est limitée au mobile, tu dois d'abord t'y inscrire sur ton appareil mobile avant de revenir sur ordinateur et d'actualiser tes quêtes.\n\nToutes les quêtes liées aux vidéos envoient normalement une trace de pile avec les rapports de progression. Discord sait donc exactement quelles fonctions ont été appelées et peut vérifier que ses propres fonctions ont déclenché la progression. Questify efface cette trace de pile, mais son absence est tout aussi révélatrice que sa présence.\n\nLes quêtes Jouer sur ordinateur, Jouer à une activité et Succès dans une activité ne sont disponibles que sur les clients de bureau officiels en raison d'une limitation imposée par Discord. Les clients tiers comme les extensions web, Plextron et d'autres ne permettent pas l'auto-complétion de ces types de quêtes. Les quêtes Jouer sur PlayStation et Jouer sur Xbox ne sont disponibles que sur leurs plateformes respectives, sauf si ce sont aussi des quêtes Jouer sur ordinateur.\n\nToutes les quêtes liées aux jeux envoient normalement une empreinte du jeu avec les rapports de heartbeat. Discord peut donc utiliser les données de dizaines de milliers d'utilisateurs pour déterminer si d'autres utilisateurs utilisent probablement un vrai jeu ou émulent l'exécutable. Il n'existe aucune méthode raisonnable pour falsifier cette valeur, donc Questify la laisse vide, mais son absence est tout aussi révélatrice qu'une valeur mal falsifiée.\n\nLes combinaisons de récompense et de tâche sélectionnées s'appliquent aux quêtes mises en file manuellement comme à celles démarrées automatiquement. L'auto-complétion démarre depuis les boutons de quête de la page des quêtes ou via le traitement automatique. Les quêtes sont terminées dans l'ordre de mise en file, sauf si la complétion simultanée est activée ci-dessus.\n\nL'auto-complétion des quêtes est le paramètre dangereux le plus risqué. Active-le à tes risques et périls.",
                     stagger: "Échelonner les quêtes auto-complétées successivement avec des délais de 5s à 3m :",
                     staggerTooltip: "Attend un délai aléatoire de 5 secondes à 3 minutes après la fin d'une quête avant de démarrer la quête suivante de la file.\n\nCe paramètre ne s'applique qu'à l'auto-complétion successive et n'a aucun effet lorsque la complétion simultanée est activée ci-dessous.",
                     autoCompleteTypesPlaceholder: "Rechercher des combinaisons de récompense et de tâche..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "Groupes",
                     description: "Notifier quand vous êtes retiré d'un groupe"
+                },
+                roles: {
+                    label: "Rôles",
+                    description: "Notifier lorsqu'un rôle t'est retiré"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "Vous n'êtes plus dans le serveur {{server}}.",
                 noLongerFriend: "Vous n'êtes plus ami avec {{user}}.",
                 friendRequestRevoked: "La demande d'ami de {{user}} a été révoquée.",
-                ok: "OK"
+                ok: "OK",
+                lostRoles: "Tu as perdu le(s) rôle(s) {{roles}} sur {{server}}"
             },
             text: {
                 relationshipNotifier: "Notificateur de relations"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "État par défaut du menu Utilisateurs et Rôles autorisés",
                     description: "Définit si la liste déroulante des utilisateurs et rôles autorisés doit être ouverte par défaut sur les salons masqués."
+                },
+                channelFilter: {
+                    label: "Filtre de salons",
+                    description: "Quels salons masqués afficher. Les autres salons masqués n'affichent que leur nom et leur sujet si Discord ne les a pas cachés, mais dans les salons vocaux tu peux toujours voir qui est connecté.",
+                    all: "Tous les salons masqués",
+                    voice: "Uniquement les salons vocaux et de conférence",
+                    voiceWithUsers: "Uniquement les salons vocaux et de conférence avec des utilisateurs connectés"
                 }
             },
             channelType: {
@@ -10163,19 +10255,20 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "annonces",
                 forum: "forum",
                 voice: "vocal",
-                stage: "conférence"
+                stage: "conférence",
+                media: "médias"
             },
             sortOrder: {
-                latestActivity: "Dernière activité",
+                latestActivity: "Activité récente",
                 creationDate: "Date de création"
             },
             forumLayout: {
                 default: "Non défini",
-                list: "Vue en liste",
-                grid: "Vue en galerie"
+                list: "Liste",
+                grid: "Galerie"
             },
             videoQuality: {
-                auto: "Automatique",
+                auto: "Auto",
                 full: "720p"
             },
             modal: {
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord a corrigé la plupart des fonctionnalités de ce plugin ({{link}}). Les salons cachés apparaissent désormais comme « Aucun accès », et voir des éléments comme le nom, le sujet ou les personnes y ayant accès n'est plus possible.",
                 announcement: "lire leur annonce",
                 nothingToDo: "Nous ne pouvons rien faire pour corriger cela. Cependant, tu peux toujours savoir que des salons existent et voir qui est connecté aux salons vocaux privés."
+            },
+            lockScreen: {
+                off: "Désactivé",
+                none: "Aucune",
+                hiddenCategory: "Nom de catégorie masqué",
+                category: "Catégorie",
+                created: "Créé",
+                postSlowmode: "Mode lent des publications",
+                slowmode: "Mode lent",
+                slowmodeInPosts: "Mode lent dans les publications",
+                hidesInactivePosts: "Masque les publications inactives après",
+                hidesInactiveThreads: "Masque les fils inactifs après",
+                defaultLayout: "Disposition par défaut",
+                defaultSortOrder: "Ordre de tri par défaut",
+                bitrate: "Débit binaire",
+                users: "{{count}} utilisateurs",
+                unlimited: "Illimité",
+                userLimit: "Limite d'utilisateurs",
+                videoQuality: "Qualité vidéo",
+                region: "Région",
+                automatic: "Automatique",
+                ageRestricted: "Soumis à une limite d'âge",
+                spoiler: "Spoiler",
+                requireTag: "Les publications nécessitent une étiquette",
+                titleHidden: "Salon de {{type}} masqué",
+                titleLocked: "Salon de {{type}} verrouillé",
+                descObfuscated: "Tu n'y as pas accès, donc Discord masque son nom et son contenu.",
+                descHidden: "Tu n'as pas accès à ce salon de {{type}}.",
+                descLocked: "Tu n'as pas la permission de te connecter à ce salon de {{type}}.",
+                descLockedObfuscated: "Tu n'as pas la permission de te connecter à ce salon.",
+                unknownUser: "Utilisateur inconnu",
+                connected: "Connectés",
+                nobodyConnected: "Personne n'est connecté pour le moment.",
+                details: "Détails",
+                subscriptionTiers: "Niveaux d'abonnement"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "Ajouter une règle",
                 empty: "Règle vide",
                 rule: "Règle",
+                notIncludes: "Seulement si ne contient pas"
             },
             text: {
                 optionallyOnlyApplyThis: "Facultativement, n'appliquer cette règle que si le message contient ce texte.",
                 emptyRule: "Règle vide {{number}}",
-                ruleWithFind: "Règle {{number}} - {{find}}"
+                ruleWithFind: "Règle {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "Facultativement, n'appliquer cette règle que si le message ne contient pas ce texte."
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         unitConverter: {
             name: "Convertisseur d'unités",
-            description: "Convertit les unités métriques en unités impériales et vice versa.",
+            description: "Convertit les unités métriques en unités impériales et inversement",
             tooltip: "Convertir les unités",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "En salon vocal"
+                inVoiceChat: "En salon vocal",
+                inHiddenStage: "Dans un salon de conférence masqué",
+                inHiddenVoice: "Dans un salon vocal masqué"
             },
             notification: {
                 cannotJoin: "Vous ne pouvez pas rejoindre le salon vocal de cet utilisateur."
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "Meilleurs codecs",
-                    description: "PEUT CAUSER DES PROBLÈMES ! Préférer de meilleurs codecs comme AV1 et VP9 lors du stream. Devrait améliorer la qualité mais peut entraîner des problèmes comme des streams qui chargent indéfiniment."
+                    description: "PEUT CAUSER DES PROBLÈMES ! Active le codec AV1, préféré à H264 lorsque ton appareil peut l'encoder matériellement. Devrait améliorer la qualité mais peut entraîner des problèmes comme des streams qui chargent indéfiniment."
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "Lorsque c'est activé, cliquer sur l'avatar d'un utilisateur ayant réagi ouvre son profil au lieu d'ajouter la réaction",
                     label: "Avatars cliquables"
+                },
+                reactionLimit: {
+                    label: "Limite de réactions",
+                    description: "N'afficher que pour les messages ayant au plus ce nombre de réactions"
+                },
+                reactorLimit: {
+                    label: "Limite de réacteurs",
+                    description: "N'afficher que pour les réactions ayant au plus ce nombre d'utilisateurs (0 pour toujours afficher)"
+                },
+                disableReadOnlyChannels: {
+                    label: "Désactiver dans les salons en lecture seule",
+                    description: "Ne pas afficher pour les messages envoyés dans des salons où tu ne peux pas envoyer de messages, comme les salons d'annonces"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "Ouvrir un fichier de pack d'autocollants",
                 stickers: "Autocollants+",
                 categoryTitle: "Catégorie, {{title}}",
-                searchStickers: "Rechercher des autocollants",
+                searchStickers: "Trouve l'autocollant parfait",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext n'est pas défini",
                 recentlyUsed: "Utilisés récemment",
                 addFromUrl: "Ajouter depuis une URL",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "URL de base de l'API de l'instance"
                 },
                 apiKey: {
-                    description: "Clé API Last.fm. Facultative, mais vivement recommandée pour éviter les limites de débit avec notre clé partagée",
+                    description: "Clé API Last.fm. Un compte Last.fm Pro est requis",
                     label: "Clé API"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "Utiliser uniquement le nom du titre",
                 useAlbumNameFalls: "Utiliser le nom de l'album (sinon texte de statut personnalisé si le titre n'a pas d'album)",
                 useGenericPlaceholder: "Utiliser un espace réservé générique",
-                lastFm: "Last.FM",
                 howToCreateAn: "Comment créer une clé API",
                 set: "Définis",
                 applicationName: "Nom de l'application",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "Pour utiliser votre instance ListenBrainz personnalisée, vous devez d'abord autoriser Plexcord à s'y connecter.",
                 allowInstance: "Autoriser l'instance",
                 listenBrainzCompatible: "Compatible ListenBrainz (auto-hébergé)",
-                and: "et"
+                and: "et",
+                aboutApiKeys: "À propos des clés API Last.fm",
+                proRequired: "Pour obtenir une clé API, il te faut un abonnement Last.fm Pro (5 $/mois). Si tu as Pro, crée une clé API et saisis-la dans les paramètres.",
+                scrapeFallback: "Pour les personnes sans Pro, Plexcord essaie d'extraire les données de Last.fm. Cela peut être moins fiable qu'utiliser ta propre clé API.",
+                freeKeyTitle: "Comment obtenir une clé API gratuitement",
+                freeKeyApps: "Tu peux utiliser la clé API d'autres applications Last.fm, comme Web Scrobbler, OpenScrobbler, fmbot, etc.",
+                freeKeyCopy: "Commence à te connecter à l'une d'elles, puis regarde l'URL qu'elle ouvre. Copie la valeur après",
+                freeKeyExample: "La clé API ressemble à ceci :",
+                freeKeyNotReal: "(celle-ci n'est pas réelle)",
+                freeKeySafe: "Ces applications bénéficient d'un traitement spécial de la part de Last.fm, donc pas d'inquiétude."
             }
         },
         noMiddleClickPaste: {

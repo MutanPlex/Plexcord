@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "Discord'u Yeniden Başlat",
             openSettingsFolder: "Ayarlar Klasörünü Aç",
             viewSourceCode: "Kaynak Kodunu Görüntüle",
-            openPlayground: "Bileşen Test Alanını Aç"
+            openPlayground: "Bileşen Oyun Alanı"
         },
         specialCards: {
             donations: {
@@ -113,7 +113,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             contributions: {
                 title: "Katkılar",
                 subtitle: "Katkınız için teşekkürler!",
-                description: "Plexcord'a katkıda bulunduğunuz için artık havalı bir rozetiniz var!",
+                description: "Plexcord'a katkıda bulunduğun için artık havalı yeni bir rozetin var!",
                 buttonTitle: "Katkıda bulunduklarınızı görün"
             }
         },
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "Kullanıcı Arayüzü Düzeltmesi",
                     description: "Bazı durumlarda zamanlayıcı kullanıcı arayüzünü bozabilir. Bu seçeneği etkinleştirerek bunu düzeltebilirsiniz."
+                },
+                showInHoverCard: {
+                    label: "Üzerine Gelince Kartta Göster",
+                    description: "Bir ses kanalında kullanıcının üzerine gelindiğinde ne kadar süredir bağlı olduğunu göster"
                 }
+            },
+            text: {
+                inVoiceFor: "Seste geçen süre:"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "Klipler Bağlantısı",
                     link: "Klipler ayarlarında FPS ve süre seçeneklerini değiştirin!"
+                },
+                forceAutoClips: {
+                    label: "Otomatik Klipleri Zorla",
+                    description: "Otomatik klipleri zorla etkinleştir."
+                },
+                forceAutoMontage: {
+                    label: "Otomatik Montajı Zorla",
+                    description: "Otomatik klip montajlarını zorla etkinleştir."
+                },
+                forceDistributedClips: {
+                    label: "Dağıtılmış Klipleri Zorla",
+                    description: "Diğer ses kanalı üyelerinin POV kliplerini bağlamayı zorla etkinleştir."
+                },
+                forceMediaComments: {
+                    label: "Medya Yorumlarını Zorla",
+                    description: "Kliplerde zaman damgalı yorumları zorla etkinleştir."
+                },
+                removeWatermark: {
+                    label: "Filigranı Kaldır",
+                    description: "Dışa aktarılan ve paylaşılan kliplerden Discord filigranını kaldır."
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "Decor süslemesini kaldır",
                 decoration: "Decor süslemesi",
                 none: "Yok",
-                decorationFile: "Süsleme dosyası"
+                decorationFile: "Süsleme dosyası",
+                changeDecoration: "Decor dekorasyonunu değiştir"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "Gömme İzin Kontrolünü Devre Dışı Bırak",
                     description: "Sahte emoji ve sticker gönderirken gömme izni kontrolünün devre dışı bırakılıp bırakılmayacağını belirler"
+                },
+                enableClipsBypass: {
+                    label: "Klip Atlatmayı Etkinleştir",
+                    description: "Klipleri Nitro olmadan kullanmaya izin ver"
                 }
             },
             modal: {
@@ -4925,9 +4957,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 preview: "Önizleme",
                 intro: "Bu eklentiyi etkinleştirdikten sonra, uyumlu eklentileri kullanan diğer kişilerin profillerinde özel renkler göreceksin.",
                 setColor: "Kendi renklerini ayarlamak için:",
-                step1: "• aşağıdaki renk seçicileri kullanarak renklerini seç",
-                step2: "• {{copy}} butonuna tıkla",
-                step3: "• görünmez yazıyı hakkında kısmında herhangi bir yere yapıştır",
+                step1: "• Renklerini seçmek için aşağıdaki renk seçicileri kullan",
+                step2: "• {{copy}} düğmesine tıkla",
+                step3: "• Görünmez metni biyografinde herhangi bir yere yapıştır",
                 pickers: "Renk Seçiciler",
                 primary: "Birincil",
                 accent: "Vurgu"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "Nitro renkleri",
                     fake: "Sahte renkler"
                 }
+            },
+            text: {
+                copied: "3y3 panoya kopyalandı!",
+                sectionHeading: "Sahte Profil Teması"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Ses Seviyesi",
                     description: "Spotify embed'leri için ayarlanacak ses yüzdesi. %10'un üzeri çok yüksek olur"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "Sunucu Bilgisini Kopyala alt menü öğelerini sunucu bağlam menüsüne geri taşır."
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "Toplu değişiklikler için klasörlere bildirim ayarları ekler",
+            toast: {
+                muted: "{{folder}} içindeki {{count}} sunucu susturuldu",
+                unmuted: "{{folder}} içindeki {{count}} sunucunun sesi açıldı",
+                oneFolder: "1 klasör",
+                notificationsUpdated: "{{folder}} içindeki {{count}} sunucunun bildirim ayarları güncellendi",
+                suppressionUpdated: "{{folder}} içindeki {{count}} sunucunun bastırma ayarları güncellendi"
+            },
+            context: {
+                allMessages: "Tüm Mesajlar",
+                onlyMentions: "Yalnızca @bahsetmeler",
+                nothing: "Hiçbir Şey",
+                muteFolder: "Klasörü Sustur",
+                unmuteFolder: "Klasörün Sesini Aç",
+                notificationSettings: "Bildirim Ayarları",
+                mixed: "Karışık",
+                suppressEveryone: "@everyone ve @here bastır",
+                suppressRoles: "@rol bahsetmelerini bastır"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "Shift Yanıt Davranışını Ters Çevir",
                     description: "Discord’un shift ile yanıt verme davranışını tersine çevirir (etkinleştirildiğinde shift ile yanıt verirken kullanıcıyı mention'lar)"
+                },
+                dmMentionToggle: {
+                    label: "DM Bahsetme Anahtarı",
+                    description: "Yanıt bahsetme anahtarını DM'lerde ve grup DM'lerinde göster"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "Bağlantı yerel uygulamada açıldı"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "Video eklerini ve gömülerini mpv'de açar.",
+            option: {
+                openOnClick: {
+                    label: "Tıklayınca Aç",
+                    description: "Tıklandığında videoları mpv'de aç. Satır içinde oynatmak için Alt, Shift, Ctrl veya Meta tuşunu basılı tut."
+                }
+            },
+            text: {
+                openInMpv: "mpv'de aç",
+                failed: "mpv açılamadı: {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "Uyumlu Görevlere otomatik olarak kaydol.",
                     autoEnrollTooltip: "Discord çalışırken algılanan uygun, görünür, alınmamış, yok sayılmamış ve süresi dolmamış görevlere kaydolur.\n\nGörevlere otomatik tamamlama sırasına almadan kaydolur. Bilinen hız sınırı bekleme sürelerini bekler. Bilinmeyen hatalarda, yeniden deneme süresi olmayan hız sınırlarında veya tekrarlanan kayıt hatalarında durur.",
                     autoCompleteTypes: "Bu ödül ve görev türü kombinasyonlarına sahip görevleri otomatik tamamla:",
-                    autoCompleteTypesTooltip: "Mobilde Video İzle görevleri yalnızca masaüstünden kaydolunabilen mobil görevlerde çalışır. Bir göreve kayıt mobille sınırlıysa, masaüstüne dönüp görevlerini yenilemeden önce mobil cihazından o göreve kaydolman gerekir.\n\nVideo ile ilgili tüm görevler genellikle ilerleme raporlarıyla birlikte bir stack trace gönderir. Bu, Discord'un hangi fonksiyonların çağrıldığını tam olarak bileceği ve ilerlemeyi kendi fonksiyonlarının başlattığını doğrulayabileceği anlamına gelir. Questify bu stack trace'i siler, ancak yokluğu da varlığı kadar ele vericidir.\n\nMasaüstünde Oyna, PlayStation'da Oyna, Xbox'ta Oyna, Etkinlik Oyna ve Etkinlikte Başarım görevleri Discord'un getirdiği bir kısıtlama nedeniyle yalnızca resmi masaüstü istemcilerinde kullanılabilir. Web eklentileri, Plextron ve benzeri üçüncü taraf istemciler bu görev türlerinin otomatik tamamlanmasını desteklemez.\n\nOyunla ilgili tüm görevler genellikle heartbeat raporlarıyla birlikte bir oyun parmak izi gönderir. Bu, Discord'un on binlerce kullanıcının verilerini kullanarak diğer kullanıcıların muhtemelen gerçek bir oyun mu kullandığını yoksa çalıştırılabilir dosyayı mı taklit ettiğini belirleyebileceği anlamına gelir. Bu değeri taklit etmenin makul bir yolu yoktur, bu yüzden Questify onu boş bırakır, ancak yokluğu da kötü taklit edilmiş bir değer kadar ele vericidir.\n\nSeçilen ödül ve görev türü kombinasyonları hem elle sıraya alınan hem de otomatik başlatılan görevlere uygulanır. Otomatik tamamlama, Görevler sayfasındaki görev butonlarından veya otomatik işlemden başlar. Yukarıda eşzamanlı tamamlama etkin değilse görevler sıraya alındıkları sırayla tamamlanır.\n\nGörevleri otomatik tamamlamak mevcut en riskli tehlikeli ayardır. Riski sana ait olmak üzere etkinleştir.",
+                    autoCompleteTypesTooltip: "Mobilde Video İzle görevleri yalnızca masaüstünden kaydolunabilen mobil görevlerde çalışır. Bir göreve kayıt mobille sınırlıysa, masaüstüne dönüp görevlerini yenilemeden önce mobil cihazından o göreve kaydolman gerekir.\n\nVideo ile ilgili tüm görevler genellikle ilerleme raporlarıyla birlikte bir stack trace gönderir. Bu, Discord'un hangi fonksiyonların çağrıldığını tam olarak bileceği ve ilerlemeyi kendi fonksiyonlarının başlattığını doğrulayabileceği anlamına gelir. Questify bu stack trace'i siler, ancak yokluğu da varlığı kadar ele vericidir.\n\nMasaüstünde Oyna, Etkinlik Oyna ve Etkinlikte Başarım görevleri Discord'un getirdiği bir kısıtlama nedeniyle yalnızca resmi masaüstü istemcilerinde kullanılabilir. Web eklentileri, Plextron ve benzeri üçüncü taraf istemciler bu görev türlerinin otomatik tamamlanmasını desteklemez. PlayStation'da Oyna ve Xbox'ta Oyna görevleri, aynı zamanda Masaüstünde Oyna görevi değillerse yalnızca kendi platformlarında kullanılabilir.\n\nOyunla ilgili tüm görevler genellikle heartbeat raporlarıyla birlikte bir oyun parmak izi gönderir. Bu, Discord'un on binlerce kullanıcının verilerini kullanarak diğer kullanıcıların muhtemelen gerçek bir oyun mu kullandığını yoksa çalıştırılabilir dosyayı mı taklit ettiğini belirleyebileceği anlamına gelir. Bu değeri taklit etmenin makul bir yolu yoktur, bu yüzden Questify onu boş bırakır, ancak yokluğu da kötü taklit edilmiş bir değer kadar ele vericidir.\n\nSeçilen ödül ve görev türü kombinasyonları hem elle sıraya alınan hem de otomatik başlatılan görevlere uygulanır. Otomatik tamamlama, Görevler sayfasındaki görev butonlarından veya otomatik işlemden başlar. Yukarıda eşzamanlı tamamlama etkin değilse görevler sıraya alındıkları sırayla tamamlanır.\n\nGörevleri otomatik tamamlamak mevcut en riskli tehlikeli ayardır. Riski sana ait olmak üzere etkinleştir.",
                     stagger: "Sırayla otomatik tamamlanan görevleri 5sn-3dk gecikmelerle aralıklandır:",
                     staggerTooltip: "Bir görev bittikten sonra sıradaki görevi başlatmadan önce 5 saniye ile 3 dakika arasında rastgele bir süre bekler.\n\nBu ayar yalnızca sıralı otomatik tamamlamaya uygulanır ve aşağıda eşzamanlı tamamlama etkinse hiçbir etkisi olmaz.",
                     autoCompleteTypesPlaceholder: "Ödül ve görev türü kombinasyonlarında ara..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "Gruplar",
                     description: "Bir grup sohbetinden kaldırıldığında bildir"
+                },
+                roles: {
+                    label: "Roller",
+                    description: "Senden bir rol kaldırıldığında bildir"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "{{server}} sunucusunda artık değilsin.",
                 noLongerFriend: "{{user}} ile artık arkadaş değilsiniz.",
                 friendRequestRevoked: "{{user}} tarafından gönderilen arkadaşlık isteği geri çekildi.",
-                ok: "Tamam"
+                ok: "Tamam",
+                lostRoles: "{{server}} sunucusunda {{roles}} rol(ler)ini kaybettin"
             },
             text: {
                 relationshipNotifier: "İlişki Bildirici"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "Varsayılan İzinli Kullanıcılar ve Roller Açılır Durumu",
                     description: "Gizli kanallarda izinli kullanıcılar ve roller menüsünün varsayılan olarak açık olup olmayacağı"
+                },
+                channelFilter: {
+                    label: "Kanal Filtresi",
+                    description: "Hangi gizli kanalların gösterileceği. Diğer gizli kanallar, Discord gizlemediyse yalnızca adlarını ve konularını gösterir, ancak ses kanallarında kimlerin bağlı olduğunu yine de görebilirsin.",
+                    all: "Tüm gizli kanallar",
+                    voice: "Yalnızca ses ve sahne kanalları",
+                    voiceWithUsers: "Yalnızca kullanıcıların bağlı olduğu ses ve sahne kanalları"
                 }
             },
             channelType: {
@@ -10163,16 +10255,17 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "duyuru",
                 forum: "forum",
                 voice: "ses",
-                stage: "sahne"
+                stage: "sahne",
+                media: "medya"
             },
             sortOrder: {
-                latestActivity: "Son Etkinlik",
-                creationDate: "Oluşturulma Tarihi"
+                latestActivity: "Son etkinlik",
+                creationDate: "Oluşturulma tarihi"
             },
             forumLayout: {
                 default: "Ayarlanmadı",
-                list: "Liste görünümü",
-                grid: "Galeri görünümü"
+                list: "Liste",
+                grid: "Galeri"
             },
             videoQuality: {
                 auto: "Otomatik",
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord bu eklentinin işlevlerinin çoğunu yamaladı ({{link}}). Gizli kanallar artık \"Erişim Yok\" olarak görünüyor ve ad, konu veya erişimi olan kişiler gibi şeyleri görmek artık mümkün değil.",
                 announcement: "duyurularını okuyun",
                 nothingToDo: "Bunu düzeltmek için yapabileceğimiz bir şey yok. Ancak kanalların var olduğunu hâlâ bilebilir ve özel ses kanallarına kimlerin bağlı olduğunu görebilirsiniz."
+            },
+            lockScreen: {
+                off: "Kapalı",
+                none: "Yok",
+                hiddenCategory: "Gizli Kategori Adı",
+                category: "Kategori",
+                created: "Oluşturulma",
+                postSlowmode: "Gönderi yavaş modu",
+                slowmode: "Yavaş mod",
+                slowmodeInPosts: "Gönderilerde yavaş mod",
+                hidesInactivePosts: "Etkin olmayan gönderileri şu süreden sonra gizler",
+                hidesInactiveThreads: "Etkin olmayan alt başlıkları şu süreden sonra gizler",
+                defaultLayout: "Varsayılan düzen",
+                defaultSortOrder: "Varsayılan sıralama",
+                bitrate: "Bit hızı",
+                users: "{{count}} kullanıcı",
+                unlimited: "Sınırsız",
+                userLimit: "Kullanıcı sınırı",
+                videoQuality: "Video kalitesi",
+                region: "Bölge",
+                automatic: "Otomatik",
+                ageRestricted: "Yaş kısıtlamalı",
+                spoiler: "Spoiler",
+                requireTag: "Gönderiler etiket gerektirir",
+                titleHidden: "Gizli {{type}} kanalı",
+                titleLocked: "Kilitli {{type}} kanalı",
+                descObfuscated: "Erişimin yok, bu yüzden Discord adını ve içeriğini gizliyor.",
+                descHidden: "Bu {{type}} kanalına erişimin yok.",
+                descLocked: "Bu {{type}} kanalına bağlanma iznin yok.",
+                descLockedObfuscated: "Bu kanala bağlanma iznin yok.",
+                unknownUser: "Bilinmeyen kullanıcı",
+                connected: "Bağlı",
+                nobodyConnected: "Şu anda kimse bağlı değil.",
+                details: "Ayrıntılar",
+                subscriptionTiers: "Abonelik kademeleri"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "Kural Ekle",
                 empty: "Boş Kural",
                 rule: "Kural",
+                notIncludes: "Yalnızca içermiyorsa"
             },
             text: {
                 optionallyOnlyApplyThis: "İsteğe bağlı olarak bu kuralı yalnızca mesaj bu metni içeriyorsa uygula.",
                 emptyRule: "Boş Kural {{number}}",
-                ruleWithFind: "Kural {{number}} - {{find}}"
+                ruleWithFind: "Kural {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "İsteğe bağlı olarak, bu kuralı yalnızca mesaj bu metni içermiyorsa uygula."
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         unitConverter: {
             name: "UnitConverter",
-            description: "Metrik birimleri İmparatorluk birimlerine ve tam tersine dönüştürür",
+            description: "Metrik birimleri İngiliz birimlerine ve tersine dönüştürür",
             tooltip: "Birimleri Dönüştür",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "Sesli Sohbette"
+                inVoiceChat: "Sesli Sohbette",
+                inHiddenStage: "Gizli bir sahne kanalında",
+                inHiddenVoice: "Gizli bir ses kanalında"
             },
             notification: {
                 cannotJoin: "Kullanıcının ses kanalına katılamazsınız."
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "Daha İyi Kodekler",
-                    description: "SORUNLARA NEDEN OLABİLİR! Yayın yaparken AV1 ve VP9 gibi daha iyi kodekleri tercih et. Kaliteyi artırmalı ancak sonsuza kadar yüklenen yayınlar gibi sorunlara yol açabilir."
+                    description: "SORUNLARA YOL AÇABİLİR! Cihazın donanımsal olarak kodlayabiliyorsa H264 yerine tercih edilen AV1 codec'ini etkinleştirir. Kaliteyi artırması beklenir ancak sonsuza kadar yüklenen yayınlar gibi sorunlara yol açabilir."
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "Etkinken tepki veren kullanıcının avatarına tıklamak tepki eklemek yerine profilini açar",
                     label: "Tıklanabilir Avatarlar"
+                },
+                reactionLimit: {
+                    label: "Tepki Sınırı",
+                    description: "Yalnızca en fazla bu kadar tepkiye sahip mesajlarda göster"
+                },
+                reactorLimit: {
+                    label: "Tepki Veren Sınırı",
+                    description: "Yalnızca en fazla bu kadar kullanıcının tepki verdiği tepkilerde göster (her zaman göstermek için 0)"
+                },
+                disableReadOnlyChannels: {
+                    label: "Salt Okunur Kanallarda Devre Dışı Bırak",
+                    description: "Duyuru kanalları gibi mesaj gönderemediğin kanallarda gönderilen mesajlarda göstermeyi devre dışı bırak"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "Çıkartma Paketi Dosyasını Aç",
                 stickers: "Çıkartmalar+",
                 categoryTitle: "Kategori, {{title}}",
-                searchStickers: "Çıkartma ara",
+                searchStickers: "Mükemmel çıkartmayı bul",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext tanımsız",
                 recentlyUsed: "Son Kullanılanlar",
                 addFromUrl: "URL'den Ekle",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Örnek API Temel URL'si"
                 },
                 apiKey: {
-                    description: "Last.fm API anahtarı. Zorunlu değil ama paylaşılan anahtarımızla hız sınırına takılmamak için şiddetle önerilir",
+                    description: "Last.fm API anahtarı. Last.fm Pro hesabı gereklidir",
                     label: "API Anahtarı"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "Yalnızca şarkı adını kullan",
                 useAlbumNameFalls: "Albüm adını kullan (şarkının albümü yoksa özel durum metni)",
                 useGenericPlaceholder: "Genel yer tutucu kullan",
-                lastFm: "Last.FM",
                 howToCreateAn: "API anahtarı nasıl oluşturulur",
                 set: "Ayarla:",
                 applicationName: "Uygulama adı",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "Özel ListenBrainz sunucunu kullanmak için önce Plexcord'un ona bağlanmasına izin vermelisin.",
                 allowInstance: "Sunucuya İzin Ver",
                 listenBrainzCompatible: "ListenBrainz Uyumlu (kendi sunucunda)",
-                and: "ve"
+                and: "ve",
+                aboutApiKeys: "Last.fm API anahtarları hakkında",
+                proRequired: "API anahtarı almak için Last.fm Pro aboneliğine (aylık 5$) ihtiyacın var. Pro'n varsa bir API anahtarı oluştur ve ayarlara gir.",
+                scrapeFallback: "Pro'su olmayanlar için Plexcord verileri Last.fm'den kazımayı dener. Bu, kendi API anahtarını kullanmaktan daha az güvenilir olabilir.",
+                freeKeyTitle: "Ücretsiz API anahtarı nasıl alınır",
+                freeKeyApps: "Web Scrobbler, OpenScrobbler, fmbot gibi diğer Last.fm uygulamalarının API anahtarını kullanabilirsin.",
+                freeKeyCopy: "Bunlara giriş yapmaya başla, ardından açtıkları URL'ye bak ve şunun ardından gelen değeri kopyala:",
+                freeKeyExample: "API anahtarı şuna benzer görünür:",
+                freeKeyNotReal: "(bu gerçek değil)",
+                freeKeySafe: "Bu uygulamalar Last.fm tarafından özel muamele görür, bu yüzden endişelenmene gerek yok."
             }
         },
         noMiddleClickPaste: {

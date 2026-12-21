@@ -95,7 +95,7 @@ const translations: MatchStructure<typeof enTranslations> = {
             relaunchDiscord: "Starta om Discord",
             openSettingsFolder: "Öppna mappen Inställningar",
             viewSourceCode: "Se källkoden",
-            openPlayground: "Öppna komponentlekplats"
+            openPlayground: "Komponentlekplats"
         },
         specialCards: {
             donations: {
@@ -2020,7 +2020,14 @@ const translations: MatchStructure<typeof enTranslations> = {
                 fixUI: {
                     label: "Gränssnittsfix",
                     description: "I vissa fall kan timern bryta användargränssnittet. Aktivera det här alternativet för att fixa det."
+                },
+                showInHoverCard: {
+                    label: "Visa i hovringskort",
+                    description: "Visa hur länge en användare har varit ansluten när du hovrar över hen i en röstkanal"
                 }
+            },
+            text: {
+                inVoiceFor: "I röst i"
             }
         },
         channelBadges: {
@@ -2736,6 +2743,26 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clipsLink: {
                     label: "Klipplänk",
                     link: "Ändra FPS och varaktighet alternativ i Clips inställningar!"
+                },
+                forceAutoClips: {
+                    label: "Tvinga automatiska klipp",
+                    description: "Tvinga på automatiska klipp."
+                },
+                forceAutoMontage: {
+                    label: "Tvinga automatisk montage",
+                    description: "Tvinga på automatiska klippmontage."
+                },
+                forceDistributedClips: {
+                    label: "Tvinga distribuerade klipp",
+                    description: "Tvinga på länkning av POV-klipp från andra medlemmar i röstkanalen."
+                },
+                forceMediaComments: {
+                    label: "Tvinga mediekommentarer",
+                    description: "Tvinga på tidsstämplade kommentarer på klipp."
+                },
+                removeWatermark: {
+                    label: "Ta bort vattenstämpel",
+                    description: "Ta bort Discords vattenstämpel från exporterade och delade klipp."
                 }
             }
         },
@@ -4227,7 +4254,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 removeDecoration: "Ta bort Decor-dekoration",
                 decoration: "Decor-dekoration",
                 none: "Ingen",
-                decorationFile: "Dekorationsfil"
+                decorationFile: "Dekorationsfil",
+                changeDecoration: "Ändra Decor-dekoration"
             }
         },
         demonstration: {
@@ -4893,6 +4921,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 disableEmbedPermissionCheck: {
                     label: "Inaktivera kontroll av inbäddningsbehörighet",
                     description: "Om du ska inaktivera kontrollen av inbäddningstillstånd när du skickar falska emojis och klistermärken"
+                },
+                enableClipsBypass: {
+                    label: "Aktivera klippkringgående",
+                    description: "Tillåt användning av klipp utan Nitro"
                 }
             },
             modal: {
@@ -4927,7 +4959,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 setColor: "Så här ställer du in dina egna färger:",
                 step1: "• Använd färgväljarna nedan för att välja dina färger",
                 step2: "• Klicka på knappen {{copy}}",
-                step3: "• Klistra in den osynliga texten var som helst i din biografi",
+                step3: "• Klistra in den osynliga texten var som helst i din bio",
                 pickers: "Färgväljare",
                 primary: "Primär",
                 accent: "Accentfärg"
@@ -4939,6 +4971,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                     nitro: "Nitro färger",
                     fake: "Falska färger"
                 }
+            },
+            text: {
+                copied: "3y3 kopierat till urklipp!",
+                sectionHeading: "Falskt profiltema"
             }
         },
         fakeProfileThemesAndEffects: {
@@ -5139,6 +5175,32 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Volym",
                     description: "Volymen % som ska ställas in för Spotify-inbäddningar. Allt över 10 % är väldigt högt"
                 }
+            }
+        },
+        flattenCopyServerInfo: {
+            name: "FlattenCopyServerInfo",
+            description: "Flyttar undermenyobjekten i Kopiera serverinfo tillbaka till serverns snabbmeny."
+        },
+        folderNotificationSettings: {
+            name: "FolderNotificationSettings",
+            description: "Lägger till aviseringsinställningar i mappar för massändringar",
+            toast: {
+                muted: "Tystade {{count}} servrar i {{folder}}",
+                unmuted: "Slog på ljudet för {{count}} servrar i {{folder}}",
+                oneFolder: "1 mapp",
+                notificationsUpdated: "Uppdaterade aviseringsinställningar för {{count}} servrar i {{folder}}",
+                suppressionUpdated: "Uppdaterade undertryckningsinställningar för {{count}} servrar i {{folder}}"
+            },
+            context: {
+                allMessages: "Alla meddelanden",
+                onlyMentions: "Endast @omnämnanden",
+                nothing: "Ingenting",
+                muteFolder: "Tysta mapp",
+                unmuteFolder: "Slå på ljud för mapp",
+                notificationSettings: "Aviseringsinställningar",
+                mixed: "Blandat",
+                suppressEveryone: "Undertryck @everyone och @here",
+                suppressRoles: "Undertryck @roll-omnämnanden"
             }
         },
         followUser: {
@@ -8013,6 +8075,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 inverseShiftReply: {
                     label: "Omvänt skiftsvar",
                     description: "Invertera Discords skiftsvarsbeteende (aktivera för att få skiftsvar att nämna användare)"
+                },
+                dmMentionToggle: {
+                    label: "Omnämnandereglage i DM",
+                    description: "Visa reglaget för svarsomnämnande i DM och grupp-DM"
                 }
             }
         },
@@ -8134,6 +8200,20 @@ const translations: MatchStructure<typeof enTranslations> = {
             },
             notification: {
                 open: "Öppnad länk i inbyggd app"
+            }
+        },
+        openInMpv: {
+            name: "OpenInMpv",
+            description: "Öppnar videobilagor och inbäddningar i mpv.",
+            option: {
+                openOnClick: {
+                    label: "Öppna vid klick",
+                    description: "Öppna videor i mpv när de klickas. Håll ned Alt, Skift, Ctrl eller Meta för att spela dem direkt."
+                }
+            },
+            text: {
+                openInMpv: "Öppna i mpv",
+                failed: "Kunde inte öppna mpv: {{error}}"
             }
         },
         overrideForumDefaults: {
@@ -8664,7 +8744,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     autoEnroll: "Anmäl automatiskt till kompatibla Quests.",
                     autoEnrollTooltip: "Anmäl till berättigade, synliga, ej inlösta, ej ignorerade och ej utgångna Quests som upptäcks medan Discord körs.\n\nAnmäler till Quests utan att köa dem för automatisk slutföring. Väntar ut kända rate limit-nedkylningar. Stoppar vid okända fel, rate limits utan fördröjning för nytt försök eller upprepade anmälningsfel.",
                     autoCompleteTypes: "Slutför automatiskt Quests med dessa belönings- och uppgiftskombinationer:",
-                    autoCompleteTypesTooltip: "Titta på video på mobil-Quests fungerar bara för mobila Quests som går att anmäla sig till från datorn. Om anmälan till en Quest är låst till mobil måste du först anmäla dig på din mobila enhet innan du går tillbaka till datorn och uppdaterar dina Quests.\n\nAlla videorelaterade Quests skickar vanligtvis en stack trace med framstegsrapporterna. Det innebär att Discord vet exakt vilka funktioner som anropades och kan verifiera att deras egna funktioner startade framsteget. Questify raderar denna stack trace, men frånvaron av den avslöjar lika mycket som närvaron.\n\nSpela på dator-, Spela på PlayStation-, Spela på Xbox-, Spela aktivitet- och Prestation i aktivitet-Quests finns bara i officiella datorklienter på grund av en begränsning från Discord. Tredjepartsklienter som webbtillägg, Plextron och andra stöder inte automatisk slutföring av dessa Quest-typer.\n\nAlla spelrelaterade Quests skickar vanligtvis ett spelfingeravtryck med heartbeat-rapporterna. Det innebär att Discord kan använda data från tiotusentals användare för att avgöra om andra användare sannolikt använder ett riktigt spel eller emulerar den körbara filen. Det finns ingen rimlig metod att förfalska detta värde, så Questify lämnar det tomt, men frånvaron av det avslöjar lika mycket som ett dåligt förfalskat värde.\n\nValda belönings- och uppgiftskombinationer gäller både manuellt köade och automatiskt startade Quests. Automatisk slutföring startar från Quest-knappar på Quests-sidan eller automatisk bearbetning. Quests slutförs i den ordning de köades, om inte samtidig slutföring är aktiverad ovan.\n\nAtt slutföra Quests automatiskt är den mest riskfyllda farliga inställningen. Aktivera den på egen risk.",
+                    autoCompleteTypesTooltip: "Titta på video på mobil-Quests fungerar bara för mobila Quests som går att anmäla sig till från datorn. Om anmälan till en Quest är låst till mobil måste du först anmäla dig på din mobila enhet innan du går tillbaka till datorn och uppdaterar dina Quests.\n\nAlla videorelaterade Quests skickar vanligtvis en stack trace med framstegsrapporterna. Det innebär att Discord vet exakt vilka funktioner som anropades och kan verifiera att deras egna funktioner startade framsteget. Questify raderar denna stack trace, men frånvaron av den avslöjar lika mycket som närvaron.\n\nSpela på dator-, Spela aktivitet- och Prestation i aktivitet-Quests finns bara i officiella datorklienter på grund av en begränsning från Discord. Tredjepartsklienter som webbtillägg, Plextron och andra stöder inte automatisk slutföring av dessa Quest-typer. Spela på PlayStation- och Spela på Xbox-Quests finns bara på respektive plattform, såvida de inte också är Spela på dator-Quests.\n\nAlla spelrelaterade Quests skickar vanligtvis ett spelfingeravtryck med heartbeat-rapporterna. Det innebär att Discord kan använda data från tiotusentals användare för att avgöra om andra användare sannolikt använder ett riktigt spel eller emulerar den körbara filen. Det finns ingen rimlig metod att förfalska detta värde, så Questify lämnar det tomt, men frånvaron av det avslöjar lika mycket som ett dåligt förfalskat värde.\n\nValda belönings- och uppgiftskombinationer gäller både manuellt köade och automatiskt startade Quests. Automatisk slutföring startar från Quest-knappar på Quests-sidan eller automatisk bearbetning. Quests slutförs i den ordning de köades, om inte samtidig slutföring är aktiverad ovan.\n\nAtt slutföra Quests automatiskt är den mest riskfyllda farliga inställningen. Aktivera den på egen risk.",
                     stagger: "Sprid ut Quests som slutförs automatiskt i följd med fördröjningar på 5s-3m:",
                     staggerTooltip: "Väntar en slumpmässig fördröjning mellan 5 sekunder och 3 minuter efter att en Quest är klar innan nästa köade Quest startas.\n\nDen här inställningen gäller bara sekventiell automatisk slutföring och har ingen effekt när samtidig slutföring är aktiverad nedan.",
                     autoCompleteTypesPlaceholder: "Sök belönings- och uppgiftskombinationer..."
@@ -9446,6 +9526,10 @@ const translations: MatchStructure<typeof enTranslations> = {
                 groups: {
                     label: "Grupper",
                     description: "Meddela när du tas bort från en gruppchatt"
+                },
+                roles: {
+                    label: "Roller",
+                    description: "Meddela när en roll tas bort från dig"
                 }
             },
             notification: {
@@ -9457,7 +9541,8 @@ const translations: MatchStructure<typeof enTranslations> = {
                 noLongerServer: "Du är inte längre på servern {{server}}.",
                 noLongerFriend: "Du är inte längre vän med {{user}}.",
                 friendRequestRevoked: "Vänförfrågan från {{user}} har återkallats.",
-                ok: "OK"
+                ok: "OK",
+                lostRoles: "Du förlorade rollen/rollerna {{roles}} i {{server}}"
             },
             text: {
                 relationshipNotifier: "Relationsaviserare"
@@ -10156,6 +10241,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 defaultAllowedUsersAndRolesDropdownState: {
                     label: "Standardtillstånd för tillåtna användare och roller",
                     description: "Om rullgardinsmenyn för tillåtna användare och roller på dolda kanaler ska vara öppen som standard"
+                },
+                channelFilter: {
+                    label: "Kanalfilter",
+                    description: "Vilka dolda kanaler som ska visas. Andra dolda kanaler visar bara namn och ämne om Discord inte dolde dem, men i röstkanaler kan du ändå se vem som är ansluten.",
+                    all: "Alla dolda kanaler",
+                    voice: "Endast röst- och scenkanaler",
+                    voiceWithUsers: "Endast röst- och scenkanaler med anslutna användare"
                 }
             },
             channelType: {
@@ -10163,19 +10255,20 @@ const translations: MatchStructure<typeof enTranslations> = {
                 announcement: "meddelande",
                 forum: "forum",
                 voice: "röst",
-                stage: "etapp"
+                stage: "etapp",
+                media: "media"
             },
             sortOrder: {
-                latestActivity: "Senaste aktiviteten",
+                latestActivity: "Senaste aktivitet",
                 creationDate: "Skapandedatum"
             },
             forumLayout: {
                 default: "Inte inställt",
-                list: "Listvy",
-                grid: "Gallerivy"
+                list: "Lista",
+                grid: "Galleri"
             },
             videoQuality: {
-                auto: "Automatisk",
+                auto: "Auto",
                 full: "720p"
             },
             modal: {
@@ -10214,6 +10307,41 @@ const translations: MatchStructure<typeof enTranslations> = {
                 patched: "Discord har patchat det mesta av den här pluginens funktionalitet ({{link}}). Dolda kanaler visas nu som \"Ingen åtkomst\" istället, och det går inte längre att se saker som namn, ämne eller personer med åtkomst.",
                 announcement: "läs deras meddelande",
                 nothingToDo: "Det finns inget vi kan göra för att åtgärda detta. Du kan dock fortfarande veta att kanaler finns och se vem som är ansluten till privata röstkanaler."
+            },
+            lockScreen: {
+                off: "Av",
+                none: "Ingen",
+                hiddenCategory: "Dolt kategorinamn",
+                category: "Kategori",
+                created: "Skapad",
+                postSlowmode: "Långsamt läge för inlägg",
+                slowmode: "Långsamt läge",
+                slowmodeInPosts: "Långsamt läge i inlägg",
+                hidesInactivePosts: "Döljer inaktiva inlägg efter",
+                hidesInactiveThreads: "Döljer inaktiva trådar efter",
+                defaultLayout: "Standardlayout",
+                defaultSortOrder: "Standardsortering",
+                bitrate: "Bithastighet",
+                users: "{{count}} användare",
+                unlimited: "Obegränsat",
+                userLimit: "Användargräns",
+                videoQuality: "Videokvalitet",
+                region: "Region",
+                automatic: "Automatisk",
+                ageRestricted: "Åldersbegränsad",
+                spoiler: "Spoiler",
+                requireTag: "Inlägg kräver en tagg",
+                titleHidden: "Dold {{type}}kanal",
+                titleLocked: "Låst {{type}}kanal",
+                descObfuscated: "Du har inte åtkomst, så Discord döljer namn och innehåll.",
+                descHidden: "Du har inte åtkomst till den här {{type}}kanalen.",
+                descLocked: "Du har inte behörighet att ansluta till den här {{type}}kanalen.",
+                descLockedObfuscated: "Du har inte behörighet att ansluta till den här kanalen.",
+                unknownUser: "Okänd användare",
+                connected: "Anslutna",
+                nobodyConnected: "Ingen är ansluten just nu.",
+                details: "Detaljer",
+                subscriptionTiers: "Prenumerationsnivåer"
             }
         },
         showHiddenThings: {
@@ -11100,11 +11228,13 @@ const translations: MatchStructure<typeof enTranslations> = {
                 add: "Lägg till regel",
                 empty: "Tom regel",
                 rule: "Regel",
+                notIncludes: "Endast om inte innehåller"
             },
             text: {
                 optionallyOnlyApplyThis: "Tillämpa valfritt bara regeln om meddelandet innehåller den här texten.",
                 emptyRule: "Tom regel {{number}}",
-                ruleWithFind: "Regel {{number}} - {{find}}"
+                ruleWithFind: "Regel {{number}} - {{find}}",
+                optionallyOnlyApplyIfNot: "Tillämpa valfritt bara den här regeln om meddelandet inte innehåller den här texten."
             }
         },
         themeAttributes: {
@@ -11470,7 +11600,7 @@ const translations: MatchStructure<typeof enTranslations> = {
         },
         unitConverter: {
             name: "UnitConverter",
-            description: "Konverterar metriska enheter till imperialistiska enheter och vice versa",
+            description: "Omvandlar metriska enheter till brittiska enheter och tvärtom",
             tooltip: "Konvertera enheter",
             option: {
                 myUnits: {
@@ -11586,7 +11716,9 @@ const translations: MatchStructure<typeof enTranslations> = {
                 }
             },
             modal: {
-                inVoiceChat: "I röstchatt"
+                inVoiceChat: "I röstchatt",
+                inHiddenStage: "I en dold scenkanal",
+                inHiddenVoice: "I en dold röstkanal"
             },
             notification: {
                 cannotJoin: "Du kan inte gå med i användarens röstkanal."
@@ -12006,7 +12138,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 },
                 betterCodecs: {
                     label: "Bättre kodekar",
-                    description: "KAN ORSAKA PROBLEM! Föredra bättre kodekar som AV1 och VP9 vid streaming. Bör förbättra kvaliteten men kan leda till problem som streams som laddar oändligt."
+                    description: "KAN ORSAKA PROBLEM! Aktiverar AV1-kodeken, som föredras framför H264 när din enhet kan koda den i hårdvara. Bör förbättra kvaliteten men kan leda till problem som strömmar som laddar i all oändlighet."
                 }
             }
         },
@@ -12021,6 +12153,18 @@ const translations: MatchStructure<typeof enTranslations> = {
                 clickableAvatars: {
                     description: "När detta är aktiverat öppnar ett klick på en reagerande användares avatar deras profil i stället för att lägga till reaktionen",
                     label: "Klickbara avatarer"
+                },
+                reactionLimit: {
+                    label: "Reaktionsgräns",
+                    description: "Visa bara för meddelanden med högst så här många reaktioner"
+                },
+                reactorLimit: {
+                    label: "Reagerargräns",
+                    description: "Visa bara för reaktioner med högst så här många användare som reagerat (0 för att alltid visa)"
+                },
+                disableReadOnlyChannels: {
+                    label: "Inaktivera i skrivskyddade kanaler",
+                    description: "Visa inte för meddelanden i kanaler där du inte kan skicka meddelanden, som meddelandekanaler"
                 }
             }
         },
@@ -13191,7 +13335,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                 openStickerPackFile: "Öppna klistermärkespaketfil",
                 stickers: "Klistermärken+",
                 categoryTitle: "Kategori, {{title}}",
-                searchStickers: "Sök klistermärken",
+                searchStickers: "Hitta det perfekta klistermärket",
                 ffmpegstatecontextIsUndefined: "FFmpegStateContext är inte definierad",
                 recentlyUsed: "Senast använda",
                 addFromUrl: "Lägg till från URL",
@@ -13232,7 +13376,7 @@ const translations: MatchStructure<typeof enTranslations> = {
                     label: "Instansens API-bas-URL"
                 },
                 apiKey: {
-                    description: "Last.fm API-nyckel. Inte obligatorisk men starkt rekommenderad för att undvika hastighetsbegränsning med vår delade nyckel",
+                    description: "Last.fm API-nyckel. Ett Last.fm Pro-konto krävs",
                     label: "API-nyckel"
                 },
                 username: {
@@ -13295,7 +13439,6 @@ const translations: MatchStructure<typeof enTranslations> = {
                 useSongNameOnly: "Använd endast låtnamn",
                 useAlbumNameFalls: "Använd albumnamn (faller tillbaka på anpassad statustext om låten saknar album)",
                 useGenericPlaceholder: "Använd generisk platshållare",
-                lastFm: "Last.FM",
                 howToCreateAn: "Så skapar du en API-nyckel",
                 set: "Ange",
                 applicationName: "Applikationsnamn",
@@ -13312,7 +13455,16 @@ const translations: MatchStructure<typeof enTranslations> = {
                 allowConnectBody: "För att använda din egen ListenBrainz-instans måste du först tillåta Plexcord att ansluta till den.",
                 allowInstance: "Tillåt instans",
                 listenBrainzCompatible: "ListenBrainz-kompatibel (egen server)",
-                and: "och"
+                and: "och",
+                aboutApiKeys: "Om Last.fm API-nycklar",
+                proRequired: "För att få en API-nyckel behöver du en Last.fm Pro-prenumeration (5 $/månad). Om du har Pro, skapa en API-nyckel och ange den i inställningarna.",
+                scrapeFallback: "För personer utan Pro försöker Plexcord hämta data från Last.fm. Det kan vara mindre pålitligt än att använda din egen API-nyckel.",
+                freeKeyTitle: "Så får du en API-nyckel gratis",
+                freeKeyApps: "Du kan använda API-nyckeln från andra Last.fm-appar, som Web Scrobbler, OpenScrobbler, fmbot osv.",
+                freeKeyCopy: "Börja logga in i dem och titta sedan på URL:en de öppnar. Kopiera värdet efter",
+                freeKeyExample: "API-nyckeln ser ut ungefär så här:",
+                freeKeyNotReal: "(den här är inte äkta)",
+                freeKeySafe: "Dessa appar får särskild behandling av Last.fm, så du behöver inte oroa dig."
             }
         },
         noMiddleClickPaste: {

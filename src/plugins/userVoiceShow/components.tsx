@@ -13,8 +13,9 @@ import { Channel } from "@plexcord/discord-types";
 import ShowHiddenChannelsPlugin from "@plugins/showHiddenChannels";
 import { classNameFactory } from "@utils/css";
 import { classes } from "@utils/misc";
+import { areArraysTheSame, areStatesTheSame } from "@utils/react";
 import { findByPropsLazy, findCssClassesLazy } from "@webpack";
-import { ChannelRouter, ChannelStore, Parser, PermissionsBits, PermissionStore, React, showToast, Tooltip, useMemo, UserStore, UserSummaryItem, useStateFromStores, VoiceStateStore } from "@webpack/common";
+import { ChannelRouter, ChannelStore, Parser, PermissionsBits, PermissionStore, React, showToast, Tooltip, UserStore, UserSummaryItem, useStateFromStores, VoiceStateStore } from "@webpack/common";
 import { PropsWithChildren } from "react";
 
 const cl = classNameFactory("pc-uvs-");
@@ -91,17 +92,29 @@ interface VoiceChannelTooltipProps {
 }
 
 function VoiceChannelTooltip({ channel, isLocked }: VoiceChannelTooltipProps) {
-    const voiceStates = useStateFromStores([VoiceStateStore], () => VoiceStateStore.getVoiceStatesForChannel(channel.id));
-
-    const users = useMemo(
-        () => Object.values(voiceStates).map(voiceState => UserStore.getUser(voiceState.userId)).filter(user => user != null),
-        [voiceStates]
+    const users = useStateFromStores(
+        [VoiceStateStore, UserStore],
+        () => Object.values(VoiceStateStore.getVoiceStatesForChannel(channel.id))
+            .map(voiceState => UserStore.getUser(voiceState.userId))
+            .filter(user => user != null),
+        [channel.id],
+        areArraysTheSame
     );
 
     const Icon = isLocked ? LockedSpeakerIcon : SpeakerIcon;
+
+    const isHidden = channel.guild_id != null && !PermissionStore.can(PermissionsBits.VIEW_CHANNEL, channel);
+
+    let heading = t(plugin.userVoiceShow.modal.inVoiceChat);
+    if (isHidden) {
+        heading = channel.isGuildStageVoice()
+            ? t(plugin.userVoiceShow.modal.inHiddenStage)
+            : t(plugin.userVoiceShow.modal.inHiddenVoice);
+    }
+
     return (
         <>
-            <BaseText size="sm" weight="bold">{t(plugin.userVoiceShow.modal.inVoiceChat)}</BaseText>
+            <BaseText size="sm" weight="bold">{heading}</BaseText>
             <BaseText size="sm" weight="bold">{Parser.parse(`<#${channel.id}>`)}</BaseText>
             <div className={cl("pc-members")}>
                 <Icon size={18} />
@@ -128,15 +141,19 @@ export type VoiceChannelIndicatorProps = {
 const clickTimers = new Map<string, any>();
 
 export const VoiceChannelIndicator = ErrorBoundary.wrap(({ userId, isProfile, isMessage, isActionButton, shouldHighlight }: VoiceChannelIndicatorProps) => {
-    const channelId = useStateFromStores([VoiceStateStore], () => VoiceStateStore.getVoiceStateForUser(userId)?.channelId);
-
-    const { isMuted, isDeaf } = useStateFromStores([VoiceStateStore], () => {
-        const voiceState = VoiceStateStore.getVoiceStateForUser(userId);
-        return {
-            isMuted: voiceState?.mute || voiceState?.selfMute || false,
-            isDeaf: voiceState?.deaf || voiceState?.selfDeaf || false
-        };
-    });
+    const { channelId, isMuted, isDeaf } = useStateFromStores(
+        [VoiceStateStore],
+        () => {
+            const voiceState = VoiceStateStore.getVoiceStateForUser(userId);
+            return {
+                channelId: voiceState?.channelId,
+                isMuted: voiceState?.mute || voiceState?.selfMute || false,
+                isDeaf: voiceState?.deaf || voiceState?.selfDeaf || false
+            };
+        },
+        [userId],
+        areStatesTheSame
+    );
 
     const channel = channelId == null ? undefined : ChannelStore.getChannel(channelId);
     if (channel == null) return null;

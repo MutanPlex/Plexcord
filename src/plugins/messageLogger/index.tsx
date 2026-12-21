@@ -298,16 +298,24 @@ function buildViewSegments(diffParts: DiffPart[], view: "original" | "updated"):
     const segments: DiffPart[] = [];
 
     for (const part of diffParts) {
-        if (view === "original") {
-            if (part.type === "added") continue;
-            segments.push(part);
+        if ((view === "original" && part.type === "added") || (view === "updated" && part.type === "removed")) {
+            continue;
+        }
+        const last = segments[segments.length - 1];
+        if (last && last.type === part.type) {
+            last.text += part.text;
         } else {
-            if (part.type === "removed") continue;
-            segments.push(part);
+            segments.push({ ...part });
         }
     }
 
     return segments;
+}
+
+const DIFF_BREAKING_MARKDOWN_RE = /`|~~|\|\||\*|_|\[[^\]]*\]\([^)]*\)|^\s*(?:#{1,3} |-# |>>> |> |[-*] |\d+\. )/m;
+
+function diffWouldBreakMarkdown(previous: string, current: string): boolean {
+    return DIFF_BREAKING_MARKDOWN_RE.test(previous) || DIFF_BREAKING_MARKDOWN_RE.test(current);
 }
 
 export function parseEditContent(content: string, message: Message, previousContent?: string) {
@@ -316,7 +324,7 @@ export function parseEditContent(content: string, message: Message, previousCont
         key: string;
         aggregatedNodes: React.ReactNode;
     };
-    if (previousContent && content !== previousContent && settings.store.showEditDiffs && perMessageDiffEnabled) {
+    if (previousContent && content !== previousContent && settings.store.showEditDiffs && perMessageDiffEnabled && !diffWouldBreakMarkdown(previousContent, content)) {
         const diffParts = createMessageDiff(content, previousContent);
         const originalSegments = buildViewSegments(diffParts, "original");
         const updatedSegments = buildViewSegments(diffParts, "updated");
@@ -547,7 +555,8 @@ export default definePlugin({
 
             const { showEditDiffs, inlineEdits, separatedDiffs } = settings.use(["showEditDiffs", "inlineEdits", "separatedDiffs"]);
             const history = message.editHistory ?? [];
-            const useAggregatedDiff = inlineEdits && showEditDiffs && separatedDiffs && history.length > 0;
+            const useAggregatedDiff = inlineEdits && showEditDiffs && separatedDiffs && history.length > 0
+                && !diffWouldBreakMarkdown(history[0].content, message.content);
 
             if (useAggregatedDiff) {
                 const original = history[0];
@@ -745,7 +754,7 @@ export default definePlugin({
         }
     },
 
-    EditMarker({ message, className, children, ...props }: any) {
+    EditMarker: ErrorBoundary.wrap(({ message, className, children, ...props }: any) => {
         return (
             <span
                 {...props}
@@ -756,7 +765,7 @@ export default definePlugin({
                 {children}
             </span>
         );
-    },
+    }, { noop: true }),
 
     // DELETED_MESSAGE_COUNT: getMessage("{count, plural, =0 {No deleted messages} one {{count} deleted message} other {{count} deleted messages}}")
     // TODO: Find a better way to generate intl messages

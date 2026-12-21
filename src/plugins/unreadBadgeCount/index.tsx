@@ -41,28 +41,28 @@ export default definePlugin({
     patches: [
         // Kanged from typingindicators
         {
-            find: "UNREAD_IMPORTANT:",
+            find: "CHANNEL(void 0===",
             replacement: [
                 {
                     match: /\.Children\.count.+?:null(?<=,channel:\i.+?)/,
-                    replace: "$&,$self.CountBadge({channel: arguments[0].channel})",
+                    replace: "$&,$self.renderCountBadge({channel: arguments[0].channel})",
                 },
             ]
         },
         // Threads
         {
             // This is the thread "spine" that shows in the left
-            find: "M0 15H2c0 1.6569",
+            find: "collapsedMax:6,voiceStates:",
             replacement: [
                 {
                     match: /mentionsCount:\i.{0,50}?null/,
-                    replace: "$&,$self.CountBadge({channel: arguments[0].thread})",
+                    replace: "$&,$self.renderCountBadge({channel: arguments[0].thread})",
                 },
             ]
         },
     ],
 
-    CountBadge: ErrorBoundary.wrap(({ channel }: { channel: Channel; }) => {
+    renderCountBadge: ErrorBoundary.wrap(({ channel }: { channel: Channel; }) => {
         const unreadCount = useStateFromStores([ReadStateStore], () => ReadStateStore.getUnreadCount(channel.id));
         if (!unreadCount) return null;
 

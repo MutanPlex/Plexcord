@@ -21,7 +21,7 @@ import { plugin, t } from "@api/i18n";
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
-import { onChannelDelete, onGuildDelete, onRelationshipRemove, removeFriend, removeGroup, removeGuild } from "./functions";
+import { onChannelDelete, onGuildDelete, onGuildMemberUpdate, onRelationshipRemove, removeFriend, removeGroup, removeGuild, removeRole } from "./functions";
 import settings from "./settings";
 import { syncAndRunChecks, syncFriends, syncGroups, syncGuilds } from "./utils";
 
@@ -36,8 +36,8 @@ export default definePlugin({
         {
             find: "removeRelationship:(",
             replacement: {
-                match: /(removeRelationship:\((\i),\i,\i\)=>)/,
-                replace: "$1($self.removeFriend($2),0)||"
+                match: /removeRelationship:\((\i)(?:,\i)*\)=>/,
+                replace: "$&($self.removeFriend($1),0)||"
             }
         },
         {
@@ -53,6 +53,13 @@ export default definePlugin({
                 match: /(closePrivateChannel\((\i)\){)/,
                 replace: "$1$self.removeGroup($2);"
             }
+        },
+        {
+            find: "async updateMemberRoles(",
+            replacement: {
+                match: /(async updateMemberRoles\((\i),(\i),\i,\i,(\i)\)\{)/,
+                replace: "$1$self.removeRole($2,$3,$4);"
+            }
         }
     ],
 
@@ -67,7 +74,8 @@ export default definePlugin({
             onRelationshipRemove(e);
             syncFriends();
         },
-        CONNECTION_OPEN: syncAndRunChecks
+        CONNECTION_OPEN: syncAndRunChecks,
+        GUILD_MEMBER_UPDATE: onGuildMemberUpdate,
     },
 
     async start() {
@@ -78,5 +86,6 @@ export default definePlugin({
 
     removeFriend,
     removeGroup,
-    removeGuild
+    removeGuild,
+    removeRole
 });

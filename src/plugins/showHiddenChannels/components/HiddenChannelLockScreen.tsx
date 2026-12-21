@@ -18,127 +18,327 @@
 */
 
 import { plugin, t } from "@api/i18n";
-import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import { Text } from "@components/Text";
-import type { Channel } from "@plexcord/discord-types";
+import { Span } from "@components/Span";
+import type { Channel, ForumSortOrder } from "@plexcord/discord-types";
 import { ChannelFlags, ChannelType, ForumLayout, VideoQualityMode } from "@plexcord/discord-types/enums";
 import { cl } from "@plugins/showHiddenChannels";
+import { LazyComponent } from "@utils/lazyReact";
 import { classes } from "@utils/misc";
+import { areArraysTheSame } from "@utils/react";
 import { formatDurationVerbose } from "@utils/text";
-import { findCssClassesLazy } from "@webpack";
-import { PermissionsBits, PermissionStore } from "@webpack/common";
+import { filters, findCssClassesLazy, mapMangledModuleLazy } from "@webpack";
+import {
+    ChannelStore,
+    Clickable,
+    GuildMemberStore,
+    Parser,
+    PermissionsBits,
+    PermissionStore,
+    SnowflakeUtils,
+    Tooltip,
+    useRef,
+    UserStore,
+    useStateFromStores,
+    VoiceStateStore
+} from "@webpack/common";
+import type { ReactNode } from "react";
 
-const enum SortOrderTypes {
-    LATEST_ACTIVITY = 0,
-    CREATION_DATE = 1
-}
+import { PaidChannelBadge, SubscriptionTiers } from "./PaidChannel";
 
 const ChatScrollClasses = findCssClassesLazy("auto", "managedReactiveScroller", "customTheme");
+
+const UserPopoutModule = mapMangledModuleLazy('type:"popout",withMutualGuilds:', {
+    UserPopoutWrapper: filters.componentByCode(".getCurrentUser()")
+});
+
+const UserPopoutWrapper = LazyComponent(() => UserPopoutModule.UserPopoutWrapper);
+
+// Icon from the modal when clicking a message link you don't have access to view
+const HiddenChannelLogo = "/assets/433e3ec4319a9d11b0cbe39342614982.svg";
 
 const getChannelTypeName = (type: ChannelType) => {
     switch (type) {
         case ChannelType.GUILD_TEXT: return t(plugin.showHiddenChannels.channelType.text);
         case ChannelType.GUILD_ANNOUNCEMENT: return t(plugin.showHiddenChannels.channelType.announcement);
         case ChannelType.GUILD_FORUM: return t(plugin.showHiddenChannels.channelType.forum);
+        case ChannelType.GUILD_MEDIA: return t(plugin.showHiddenChannels.channelType.media);
         case ChannelType.GUILD_VOICE: return t(plugin.showHiddenChannels.channelType.voice);
         case ChannelType.GUILD_STAGE_VOICE: return t(plugin.showHiddenChannels.channelType.stage);
         default: return t(plugin.showHiddenChannels.modal.unknown);
     }
 };
 
-const getSortOrderName = (order: SortOrderTypes) => {
-    switch (order) {
-        case SortOrderTypes.LATEST_ACTIVITY: return t(plugin.showHiddenChannels.sortOrder.latestActivity);
-        case SortOrderTypes.CREATION_DATE: return t(plugin.showHiddenChannels.sortOrder.creationDate);
-        default: return t(plugin.showHiddenChannels.modal.unknown);
-    }
-};
-
 const getForumLayoutName = (layout: ForumLayout) => {
     switch (layout) {
-        case ForumLayout.DEFAULT: return t(plugin.showHiddenChannels.forumLayout.default);
         case ForumLayout.LIST: return t(plugin.showHiddenChannels.forumLayout.list);
         case ForumLayout.GRID: return t(plugin.showHiddenChannels.forumLayout.grid);
-        default: return t(plugin.showHiddenChannels.modal.unknown);
+        default: return t(plugin.showHiddenChannels.forumLayout.default);
     }
 };
 
-const getVideoQualityName = (quality: VideoQualityMode) => {
-    switch (quality) {
-        case VideoQualityMode.AUTO: return t(plugin.showHiddenChannels.videoQuality.auto);
-        case VideoQualityMode.FULL: return t(plugin.showHiddenChannels.videoQuality.full);
-        default: return t(plugin.showHiddenChannels.modal.unknown);
+const getSortOrderName = (order: ForumSortOrder) =>
+    order === 1 ? t(plugin.showHiddenChannels.sortOrder.creationDate) : t(plugin.showHiddenChannels.sortOrder.latestActivity);
+
+const getVideoQualityName = (quality: VideoQualityMode) =>
+    quality === VideoQualityMode.FULL ? t(plugin.showHiddenChannels.videoQuality.full) : t(plugin.showHiddenChannels.videoQuality.auto);
+
+interface ChannelDetail {
+    label: string;
+    value: ReactNode;
+}
+
+function hasThreads(channel: Channel) {
+    return channel.type === ChannelType.GUILD_TEXT
+        || channel.type === ChannelType.GUILD_ANNOUNCEMENT
+        || channel.isForumLikeChannel();
+}
+
+function formatSlowmode(seconds: number | undefined) {
+    if (!seconds) {
+        return t(plugin.showHiddenChannels.lockScreen.off);
     }
-};
 
-// Icon from the modal when clicking a message link you don't have access to view
-const HiddenChannelLogo = "/assets/433e3ec4319a9d11b0cbe39342614982.svg";
+    return formatDurationVerbose(seconds, "seconds");
+}
 
-function HiddenChannelLockScreen({ channel }: { channel: Channel; }) {
-    const {
-        type,
-        defaultForumLayout,
-        defaultAutoArchiveDuration,
-        rateLimitPerUser,
-        defaultThreadRateLimitPerUser,
-        defaultSortOrder,
-        bitrate,
-        rtcRegion,
-        videoQualityMode
-    } = channel;
+function getCategoryName(channel: Channel) {
+    if (channel.parent_id == null) {
+        return t(plugin.showHiddenChannels.lockScreen.none);
+    }
+
+    const category = ChannelStore.getChannel(channel.parent_id);
+    if (category == null || category.hasFlag(ChannelFlags.OBFUSCATED)) {
+        return t(plugin.showHiddenChannels.lockScreen.hiddenCategory);
+    }
+
+    return category.name;
+}
+
+function DateWithTooltip({ date }: { date: Date; }) {
+    const fullDate = date.toLocaleString(undefined, { dateStyle: "full", timeStyle: "short" });
 
     return (
-        <div className={classes(ChatScrollClasses.auto, ChatScrollClasses.customTheme, ChatScrollClasses.managedReactiveScroller)}>
-            <div className={cl("container")}>
-                <img className={cl("logo")} src={HiddenChannelLogo} />
+        <Tooltip text={fullDate}>
+            {tooltipProps => (
+                <time {...tooltipProps} dateTime={date.toISOString()}>
+                    {date.toLocaleDateString(undefined, { dateStyle: "long" })}
+                </time>
+            )}
+        </Tooltip>
+    );
+}
 
-                <div className={cl("heading-container")}>
-                    <Heading tag="h1" size="xxl">{t(plugin.showHiddenChannels.modal.thisIsA, { status: !PermissionStore.can(PermissionsBits.VIEW_CHANNEL, channel) ? t(plugin.showHiddenChannels.modal.hidden) : t(plugin.showHiddenChannels.modal.locked), channelType: getChannelTypeName(type) })}</Heading>
+function getChannelDetails(channel: Channel) {
+    const details: ChannelDetail[] = [];
+    details.push({ label: t(plugin.showHiddenChannels.lockScreen.category), value: getCategoryName(channel) });
+
+    const createdAt = new Date(SnowflakeUtils.extractTimestamp(channel.id));
+    details.push({ label: t(plugin.showHiddenChannels.lockScreen.created), value: <DateWithTooltip date={createdAt} /> });
+
+    // Discord only guarantees the id, type, position and parent of obfuscated channels, other settings may be fake or missing
+    if (channel.hasFlag(ChannelFlags.OBFUSCATED)) {
+        return details;
+    }
+
+    // Announcement channels don't support slowmode
+    if (channel.type !== ChannelType.GUILD_ANNOUNCEMENT) {
+        const slowmodeLabel = channel.isForumLikeChannel() ? t(plugin.showHiddenChannels.lockScreen.postSlowmode) : t(plugin.showHiddenChannels.lockScreen.slowmode);
+        details.push({ label: slowmodeLabel, value: formatSlowmode(channel.rateLimitPerUser) });
+    }
+
+    if (channel.isForumLikeChannel()) {
+        details.push({ label: t(plugin.showHiddenChannels.lockScreen.slowmodeInPosts), value: formatSlowmode(channel.defaultThreadRateLimitPerUser) });
+    }
+
+    if (hasThreads(channel)) {
+        // Discord falls back to 3 days when the channel doesn't set it
+        const autoArchiveMinutes = channel.defaultAutoArchiveDuration ?? 4320;
+        details.push({
+            label: channel.isForumLikeChannel() ? t(plugin.showHiddenChannels.lockScreen.hidesInactivePosts) : t(plugin.showHiddenChannels.lockScreen.hidesInactiveThreads),
+            value: formatDurationVerbose(autoArchiveMinutes, "minutes")
+        });
+    }
+
+    if (channel.isForumChannel()) {
+        details.push({ label: t(plugin.showHiddenChannels.lockScreen.defaultLayout), value: getForumLayoutName(channel.getDefaultLayout()) });
+    }
+
+    if (channel.isForumLikeChannel()) {
+        details.push({ label: t(plugin.showHiddenChannels.lockScreen.defaultSortOrder), value: getSortOrderName(channel.getDefaultSortOrder()) });
+    }
+
+    if (channel.isGuildVocal()) {
+        // Stage channels are capped at 64 kbps regardless of the stored bitrate
+        const bitrate = channel.isGuildStageVoice() ? Math.min(channel.bitrate, 64000) : channel.bitrate;
+        details.push({ label: t(plugin.showHiddenChannels.lockScreen.bitrate), value: `${Math.round(bitrate / 1000)} kbps` });
+
+        const userLimit = channel.userLimit > 0 ? t(plugin.showHiddenChannels.lockScreen.users, { count: channel.userLimit }) : t(plugin.showHiddenChannels.lockScreen.unlimited);
+        details.push({ label: t(plugin.showHiddenChannels.lockScreen.userLimit), value: userLimit });
+
+        const videoQualityMode = channel.videoQualityMode ?? VideoQualityMode.AUTO;
+        details.push({ label: t(plugin.showHiddenChannels.lockScreen.videoQuality), value: getVideoQualityName(videoQualityMode) });
+
+        // Stage channels don't have a region setting, and null means automatic
+        if (channel.isGuildVoice() && channel.rtcRegion !== undefined) {
+            details.push({ label: t(plugin.showHiddenChannels.lockScreen.region), value: channel.rtcRegion ?? t(plugin.showHiddenChannels.lockScreen.automatic) });
+        }
+    }
+
+    return details;
+}
+
+function getChannelTags(channel: Channel) {
+    const tags: string[] = [];
+
+    if (channel.nsfw) {
+        tags.push(t(plugin.showHiddenChannels.lockScreen.ageRestricted));
+    }
+
+    if (channel.hasFlag(ChannelFlags.IS_SPOILER_CHANNEL)) {
+        tags.push(t(plugin.showHiddenChannels.lockScreen.spoiler));
+    }
+
+    if (channel.hasFlag(ChannelFlags.REQUIRE_TAG)) {
+        tags.push(t(plugin.showHiddenChannels.lockScreen.requireTag));
+    }
+
+    return tags;
+}
+
+function ChannelHeader({ channel, isHidden }: { channel: Channel; isHidden: boolean; }) {
+    const typeName = getChannelTypeName(channel.type);
+    const isObfuscated = channel.hasFlag(ChannelFlags.OBFUSCATED);
+    const tags = getChannelTags(channel);
+
+    let title = isHidden ? t(plugin.showHiddenChannels.lockScreen.titleHidden, { type: typeName }) : t(plugin.showHiddenChannels.lockScreen.titleLocked, { type: typeName });
+    let description = t(plugin.showHiddenChannels.lockScreen.descObfuscated);
+
+    if (!isObfuscated) {
+        title = channel.name;
+        description = isHidden
+            ? t(plugin.showHiddenChannels.lockScreen.descHidden, { type: typeName })
+            : t(plugin.showHiddenChannels.lockScreen.descLocked, { type: typeName });
+    } else if (!isHidden) {
+        description = t(plugin.showHiddenChannels.lockScreen.descLockedObfuscated);
+    }
+
+    return (
+        <div className={cl("header")}>
+            <img className={cl("logo")} src={HiddenChannelLogo} alt="" />
+
+            <Heading tag="h1" className={cl("title")}>{title}</Heading>
+
+            <PaidChannelBadge channel={channel} />
+
+            {!isObfuscated && channel.topic && (
+                <Paragraph className={cl("topic")}>
+                    {Parser.parseTopic(channel.topic, true, { channelId: channel.id })}
+                </Paragraph>
+            )}
+
+            <Paragraph size="md" className={cl("description")}>{description}</Paragraph>
+
+            {!isObfuscated && tags.length > 0 && (
+                <div className={cl("tags")}>
+                    {tags.map(tag => (
+                        <Span key={tag} size="xs" weight="semibold" defaultColor={false} className={cl("tag")}>
+                            {tag}
+                        </Span>
+                    ))}
                 </div>
-
-                {(!channel.isGuildVoice() && !channel.isGuildStageVoice()) && (
-                    <Paragraph size="lg">
-                        {t(plugin.showHiddenChannels.modal.canNotSee, { type: channel.isForumChannel() ? t(plugin.showHiddenChannels.modal.posts) : t(plugin.showHiddenChannels.modal.messages) })}
-                    </Paragraph>
-                )}
-
-                {(rateLimitPerUser ?? 0) > 0 &&
-                    <Text size="md">{t(plugin.showHiddenChannels.modal.slowmode)} {formatDurationVerbose(rateLimitPerUser!, "seconds")}</Text>
-                }
-                {(defaultThreadRateLimitPerUser ?? 0) > 0 &&
-                    <Text size="md">
-                        {t(plugin.showHiddenChannels.modal.threadSlowmode)} {formatDurationVerbose(defaultThreadRateLimitPerUser!, "seconds")}
-                    </Text>
-                }
-                {((channel.isGuildVoice() || channel.isGuildStageVoice()) && bitrate != null) &&
-                    <Text size="md">{t(plugin.showHiddenChannels.modal.bitrate)} {bitrate} bits</Text>
-                }
-                {rtcRegion !== undefined &&
-                    <Text size="md">{t(plugin.showHiddenChannels.modal.region)} {rtcRegion ?? t(plugin.showHiddenChannels.modal.automatic)}</Text>
-                }
-                {(channel.isGuildVoice() || channel.isGuildStageVoice()) &&
-                    <Text size="md">{t(plugin.showHiddenChannels.modal.videoQuality)} {getVideoQualityName(videoQualityMode ?? VideoQualityMode.AUTO)}</Text>
-                }
-                {(defaultAutoArchiveDuration ?? 0) > 0 &&
-                    <Text size="md">
-                        {t(plugin.showHiddenChannels.modal.inactiveArchiveDuration, { type: channel.isForumChannel() ? t(plugin.showHiddenChannels.modal.posts) : t(plugin.showHiddenChannels.modal.threads) })}
-                        {" " + formatDurationVerbose(defaultAutoArchiveDuration!, "minutes")}
-                    </Text>
-                }
-                {defaultForumLayout != null &&
-                    <Text size="md">{t(plugin.showHiddenChannels.modal.defaultLayout)} {getForumLayoutName(defaultForumLayout)}</Text>
-                }
-                {defaultSortOrder != null &&
-                    <Text size="md">{t(plugin.showHiddenChannels.modal.defaultSort)} {getSortOrderName(defaultSortOrder)}</Text>
-                }
-                {channel.hasFlag(ChannelFlags.REQUIRE_TAG) &&
-                    <Text size="md">{t(plugin.showHiddenChannels.modal.requireTag)}</Text>
-                }
-            </div>
+            )}
         </div>
     );
 }
 
-export default ErrorBoundary.wrap(HiddenChannelLockScreen);
+function ConnectedUser({ userId, guildId }: { userId: string; guildId: string; }) {
+    const user = useStateFromStores([UserStore], () => UserStore.getUser(userId));
+    const nick = useStateFromStores([GuildMemberStore], () => GuildMemberStore.getNick(guildId, userId));
+
+    const rowRef = useRef<HTMLElement>(null);
+
+    const name = nick ?? user?.globalName ?? user?.username ?? t(plugin.showHiddenChannels.lockScreen.unknownUser);
+    const avatarUrl = user?.getAvatarURL(guildId, 40);
+
+    return (
+        <UserPopoutWrapper targetElementRef={rowRef} userId={userId} guildId={guildId} position="right" clickTrap>
+            {(popoutProps: any) => (
+                <Clickable {...popoutProps} innerRef={rowRef} className={cl("user")}>
+                    {avatarUrl != null && <img className={cl("user-avatar")} src={avatarUrl} alt="" />}
+                    <Span size="md" weight="medium" className={cl("user-name")}>{name}</Span>
+                </Clickable>
+            )}
+        </UserPopoutWrapper>
+    );
+}
+
+function ConnectedUsers({ channel }: { channel: Channel; }) {
+    const userIds = useStateFromStores(
+        [VoiceStateStore],
+        () => Object.keys(VoiceStateStore.getVoiceStatesForChannel(channel.id) ?? {}),
+        [channel.id],
+        areArraysTheSame
+    );
+
+    return (
+        <section className={cl("section")}>
+            <Heading tag="h2" size="md" weight="semibold" className={cl("section-title")}>
+                {t(plugin.showHiddenChannels.lockScreen.connected)}{userIds.length > 0 && ` - ${userIds.length}`}
+            </Heading>
+
+            {userIds.length === 0
+                ? <Paragraph size="sm" className={cl("empty")}>{t(plugin.showHiddenChannels.lockScreen.nobodyConnected)}</Paragraph>
+                : (
+                    <div className={cl("users")}>
+                        {userIds.map(userId => <ConnectedUser key={userId} userId={userId} guildId={channel.guild_id} />)}
+                    </div>
+                )
+            }
+        </section>
+    );
+}
+
+function ChannelDetails({ channel }: { channel: Channel; }) {
+    const details = getChannelDetails(channel);
+
+    return (
+        <section className={cl("section")}>
+            <Heading tag="h2" size="md" weight="semibold" className={cl("section-title")}>{t(plugin.showHiddenChannels.lockScreen.details)}</Heading>
+
+            <dl className={cl("details")}>
+                {details.map(({ label, value }) => (
+                    <div key={label} className={cl("detail")}>
+                        <dt className={cl("detail-label")}>
+                            <Span size="xs" weight="medium" defaultColor={false}>{label}</Span>
+                        </dt>
+                        <dd className={cl("detail-value")}>
+                            <Span weight="medium">{value}</Span>
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
+    );
+}
+
+export function HiddenChannelLockScreen({ channel }: { channel: Channel; }) {
+    const isHidden = !PermissionStore.can(PermissionsBits.VIEW_CHANNEL, channel);
+    const scrollerClasses = classes(
+        ChatScrollClasses.auto,
+        ChatScrollClasses.customTheme,
+        ChatScrollClasses.managedReactiveScroller
+    );
+
+    return (
+        <div className={scrollerClasses}>
+            <div className={cl("container")}>
+                <ChannelHeader channel={channel} isHidden={isHidden} />
+                {channel.isGuildVocal() && <ConnectedUsers channel={channel} />}
+                <ChannelDetails channel={channel} />
+                <SubscriptionTiers channel={channel} />
+            </div>
+        </div>
+    );
+}

@@ -9,6 +9,7 @@ import "./style.css";
 
 import { plugin, t } from "@api/i18n";
 import { definePluginSettings } from "@api/Settings";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
 import { Link } from "@components/Link";
 import { Margins } from "@components/margins";
@@ -262,7 +263,7 @@ export default definePlugin({
     tags: ["utility", "voice"],
     authors: [Devs.nin0, PcDevs.MutanPlex],
     settings,
-    renderVoiceSettings() { return <VoiceSettings />; },
+    renderVoiceSettings() { return <ErrorBoundary noop><VoiceSettings /></ErrorBoundary>; },
     patches: [
         {
             find: "}getAccessibilityLabel(){",
