@@ -28,7 +28,7 @@ jobs:
                   node-version: 24
 
             - name: Install pnpm
-              run: npm install -g pnpm@10.31.0
+              run: npm install -g pnpm@12.16.1
 
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
