@@ -6,10 +6,10 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import { ExtendedMessage } from "@plugins/scheduledMessages/types";
+import { phantomMessageMap } from "@plugins/scheduledMessages/utils";
 import { classNameFactory } from "@utils/css";
 
-import { ExtendedMessage } from "../types";
-import { phantomMessageMap } from "../utils";
 import { TimerIcon } from "./Icons";
 
 const cl = classNameFactory("pc-scheduled-msg-");

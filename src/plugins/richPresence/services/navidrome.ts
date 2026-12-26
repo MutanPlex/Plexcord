@@ -7,12 +7,11 @@
 
 import { Activity } from "@plexcord/discord-types";
 import { ActivityFlags, ActivityStatusDisplayType } from "@plexcord/discord-types/enums";
+import { settings } from "@plugins/richPresence/settings";
 import { Logger } from "@utils/Logger";
 import { parseUrl } from "@utils/misc";
 import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";
 import md5 from "md5";
-
-import { settings } from "../settings";
 
 function md5Hex(str: string): string {
     return md5(str);

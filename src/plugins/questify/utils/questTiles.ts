@@ -8,15 +8,15 @@
 import { plugin, t } from "@api/i18n";
 import type { Quest, QuestTaskWatchVideo, QuestTaskWatchVideoOnMobile } from "@plexcord/discord-types";
 import { QuestTaskType } from "@plexcord/discord-types/enums";
+import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
+import { defaultClaimedSubsort, defaultExpiredSubsort, defaultIgnoredSubsort, defaultQuestOrder, defaultUnclaimedSubsort, type QuestOrderStatus, type QuestSubsort, type QuestTileColorSetting, type QuestTileGradient } from "@plugins/questify/settings/def";
+import { getIgnoredQuestIDs } from "@plugins/questify/settings/ignoredQuests";
+import { useQuestRerender } from "@plugins/questify/settings/rerender";
+import { markInjectedDesktopVideoTask } from "@plugins/questify/state";
 import { getIntlMessage } from "@utils/discord";
 import { LocaleStore, QuestStore, useMemo, useState, useStateFromStores } from "@webpack/common";
 import type { ReactNode } from "react";
 
-import { getQuestifySettings, useQuestifySettings } from "../settings/access";
-import { defaultClaimedSubsort, defaultExpiredSubsort, defaultIgnoredSubsort, defaultQuestOrder, defaultUnclaimedSubsort, type QuestOrderStatus, type QuestSubsort, type QuestTileColorSetting, type QuestTileGradient } from "../settings/def";
-import { getIgnoredQuestIDs } from "../settings/ignoredQuests";
-import { useQuestRerender } from "../settings/rerender";
-import { markInjectedDesktopVideoTask } from "../state";
 import { hasEnabledAutoCompleteTaskType, questTaskMatchesAutoCompleteCombinations } from "./filtering";
 import { getQuestStatus, isQuestHidden, QuestStatus } from "./questState";
 import { adjustRGB, decimalToRGB, isDarkish, q, type RGB } from "./ui";

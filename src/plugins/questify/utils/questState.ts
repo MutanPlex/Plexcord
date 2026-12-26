@@ -7,10 +7,10 @@
 
 import type { Quest } from "@plexcord/discord-types";
 import { QuestTaskType } from "@plexcord/discord-types/enums";
+import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
+import { ignoredQuestIDsKey } from "@plugins/questify/settings/def";
 import { QuestStore } from "@webpack/common";
 
-import { getQuestifySettings, useQuestifySettings } from "../settings/access";
-import { ignoredQuestIDsKey } from "../settings/def";
 import { getActiveAutoCompletes, getAutoCompleteQuestTarget, getQuestAutoCompleteEntry, hasEnabledAutoCompleteQuestTask } from "./completion";
 import { isQuestExemptFromRelevancy, isQuestHiddenByRelevancy, isQuestNotificationPrevented } from "./filtering";
 

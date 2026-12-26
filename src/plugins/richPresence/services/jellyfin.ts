@@ -7,12 +7,11 @@
 
 import { plugin, t } from "@api/i18n";
 import { Activity } from "@plexcord/discord-types";
+import { settings } from "@plugins/richPresence/settings";
+import { JfMediaData, JfSession } from "@plugins/richPresence/types/jellyfin";
 import { Logger } from "@utils/Logger";
 import { formatDurationMs } from "@utils/text";
 import { ApplicationAssetUtils, FluxDispatcher, showToast } from "@webpack/common";
-
-import { settings } from "../settings";
-import { JfMediaData, JfSession } from "../types/jellyfin";
 
 const APPLICATION_ID = "1381368130164625469";
 const SOCKET_ID = "RichPresence_JF";

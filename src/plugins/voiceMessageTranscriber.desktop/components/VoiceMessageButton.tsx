@@ -10,15 +10,15 @@ import { Button } from "@components/Button";
 import { Flex } from "@components/Flex";
 import { CheckmarkLargeBoldIcon, ClockIcon, CopyIcon, XLargeBoldIcon } from "@components/Icons";
 import { Span } from "@components/Span";
+import { settings } from "@plugins/voiceMessageTranscriber.desktop/settings";
+import { decodeAudio, fetchVoiceMessage } from "@plugins/voiceMessageTranscriber.desktop/utils/audio";
+import { cl, formatTranscript } from "@plugins/voiceMessageTranscriber.desktop/utils/misc";
+import { TranscriptionJob, TranscriptionResult } from "@plugins/voiceMessageTranscriber.desktop/utils/worker";
 import { copyToClipboard } from "@utils/clipboard";
 import { classes } from "@utils/misc";
 import { findComponentByCodeLazy } from "@webpack";
 import { openModal, ScrollerAuto, Tooltip, useEffect, useRef, useState } from "@webpack/common";
 
-import { settings } from "../settings";
-import { decodeAudio, fetchVoiceMessage } from "../utils/audio";
-import { cl, formatTranscript } from "../utils/misc";
-import { TranscriptionJob, TranscriptionResult } from "../utils/worker";
 import { LanguageSelectionModal } from "./LanguageSelectionModal";
 
 const ChannelListIcon = findComponentByCodeLazy("1-1-1ZM2 8a1");

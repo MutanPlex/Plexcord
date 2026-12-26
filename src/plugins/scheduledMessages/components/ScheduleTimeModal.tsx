@@ -10,12 +10,12 @@ import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
 import { RenderModalProps } from "@plexcord/discord-types";
+import { ScheduledAttachment } from "@plugins/scheduledMessages/types";
+import { addScheduledMessage, getChannelDisplayInfo } from "@plugins/scheduledMessages/utils";
 import { classNameFactory } from "@utils/css";
 import { findByPropsLazy } from "@webpack";
 import { ChannelStore, closeModal, DraftType, Modal, openModal, showToast, TextInput, UploadManager, useState } from "@webpack/common";
 
-import { ScheduledAttachment } from "../types";
-import { addScheduledMessage, getChannelDisplayInfo } from "../utils";
 import { ErrorIcon } from "./Icons";
 
 const cl = classNameFactory("pc-scheduled-msg-");

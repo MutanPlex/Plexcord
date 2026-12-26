@@ -6,15 +6,15 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
+import { resetDangerousSettings } from "@plugins/questify/settings/dangerous";
+import { autoCompleteQuestTaskTypes, isAutoCompleteCompatible, type QuestCombinationKey } from "@plugins/questify/settings/def";
+import { validateIgnoredQuests } from "@plugins/questify/settings/ignoredQuests";
+import { flushPendingAutoCompleteStagger } from "@plugins/questify/utils/completion";
+import { Alerts, q } from "@plugins/questify/utils/ui";
 import { useCallback, useMemo } from "@webpack/common";
 import type { JSX } from "react";
 
-import { getQuestifySettings, useQuestifySettings } from "../settings/access";
-import { resetDangerousSettings } from "../settings/dangerous";
-import { autoCompleteQuestTaskTypes, isAutoCompleteCompatible, type QuestCombinationKey } from "../settings/def";
-import { validateIgnoredQuests } from "../settings/ignoredQuests";
-import { flushPendingAutoCompleteStagger } from "../utils/completion";
-import { Alerts, q } from "../utils/ui";
 import { useQuestCombinationSelectProps } from "./questCombinationSelect";
 import { ManaButton, type ManaSelectOption, SettingsCard, SettingsComboSelect, SettingsDescription, SettingsHeader, SettingsNotice, SettingsParagraph, SettingsSelect, SettingsSubheader, SettingsSubtleSwitch } from "./shared";
 

@@ -20,9 +20,9 @@
 
 // @ts-check
 
+import { zipSync } from "fflate";
 import { readFileSync } from "fs";
-import { appendFile, mkdir, readdir, readFile, rm, writeFile } from "fs/promises";
-import JSZip from "jszip";
+import { appendFile, mkdir, readdir, readFile, rename, rm, writeFile } from "fs/promises";
 import { join, relative } from "path";
 
 import { BUILD_TIMESTAMP, buildOrWatchAll, commonOpts, commonRendererPlugins, globPlugins, IS_ANTI_CRASH_TEST, IS_COMPANION_TEST, IS_DEV, IS_REPORTER, IS_STANDALONE, stringifyValues, VERSION } from "./common.mjs";
@@ -113,17 +113,20 @@ async function globDir(dir) {
 }
 
 /**
- * @type {(dir: string, outDir: string) => Promise<Record<string, string>>}
+ * @type {(dir: string, outDir: string) => Promise<Record<string, Buffer>>}
  */
 async function loadDir(dir, outDir) {
     const files = await globDir(dir);
-    return Object.fromEntries(await Promise.all(files.map(async f => [join(outDir, relative(dir, f)), await readFile(f)])));
+    return Object.fromEntries(await Promise.all(files.map(async file => {
+        const path = join(outDir, relative(dir, file)).replaceAll("\\", "/");
+        return [path, await readFile(file)];
+    })));
 }
 
 /**
-  * @type {(target: string, files: string[]) => Promise<void>}
+ * @type {(target: string, archive: string, files: string[]) => Promise<void>}
  */
-async function buildExtension(target, files) {
+async function buildExtension(target, archive, files) {
     const entries = {
         "dist/Plexcord.js": await readFile("dist/browser/extension.js"),
         "dist/Plexcord.css": await readFile("dist/browser/extension.css"),
@@ -152,6 +155,9 @@ async function buildExtension(target, files) {
     }));
 
     console.info("Unpacked Extension written to dist/browser/" + target);
+
+    await writeFile(join("dist", archive), zipSync(entries));
+    console.info("Packed Extension written to dist/" + archive);
 }
 
 const appendCssRuntime = readFile("dist/Plexcord.user.css", "utf-8").then(content => {
@@ -163,18 +169,11 @@ const appendCssRuntime = readFile("dist/Plexcord.user.css", "utf-8").then(conten
 if (!process.argv.includes("--skip-extension")) {
     await Promise.all([
         appendCssRuntime,
-        buildExtension("chromium-unpacked", ["modifyResponseHeaders.json", "content.js", "manifest.json", "icons/icon-256.png", "icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-128.png", "service-worker.js"]),
-        buildExtension("firefox-unpacked", ["background.js", "content.js", "manifestv2.json", "icons/icon-256.png", "icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-128.png"]),
+        buildExtension("chromium-unpacked", "extension-chrome.zip", ["modifyResponseHeaders.json", "content.js", "manifest.json", "icons/icon-256.png", "icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-128.png", "service-worker.js"]),
+        buildExtension("firefox-unpacked", "extension-firefox.zip", ["background.js", "content.js", "manifestv2.json", "icons/icon-256.png", "icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-128.png"]),
     ]);
 
-    await createZipFromDirectory("dist/browser/chromium-unpacked", "dist/extension-chrome.zip");
-    console.info("Packed Chromium Extension written to dist/extension-chrome.zip");
-
-    await createZipFromDirectory("dist/browser/firefox-unpacked", "dist/extension-firefox.zip");
-    console.info("Packed Firefox Extension written to dist/extension-firefox.zip");
-
     // Copy unpacked extensions to dist/ for publishing
-    const { rename } = await import("fs/promises");
     await rename("dist/browser/chromium-unpacked", "dist/chromium-unpacked");
     await rename("dist/browser/firefox-unpacked", "dist/firefox-unpacked");
 
@@ -183,18 +182,4 @@ if (!process.argv.includes("--skip-extension")) {
     console.info("Cleaned up dist/browser directory");
 } else {
     await appendCssRuntime;
-}
-
-async function createZipFromDirectory(sourceDir, outPath) {
-    const zip = new JSZip();
-    const files = await globDir(sourceDir);
-
-    for (const filePath of files) {
-        const content = await readFile(filePath);
-        const relativePath = filePath.slice(sourceDir.length + 1).replace(/\\/g, "/");
-        zip.file(relativePath, content);
-    }
-
-    const zipContent = await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
-    await writeFile(outPath, zipContent);
 }

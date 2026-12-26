@@ -9,9 +9,9 @@ import { plugin, t } from "@api/i18n";
 import { Flex } from "@components/Flex";
 import { Text } from "@components/Text";
 import { RenderModalProps } from "@plexcord/discord-types";
+import { LANGUAGES } from "@plugins/voiceMessageTranscriber.desktop/utils/languages";
 import { Modal, openModal, SearchableSelect, useState } from "@webpack/common";
 
-import { LANGUAGES } from "../utils/languages";
 import { TranscriptionModal } from "./TranscriptionModal";
 
 type RadioGroup = React.ComponentType<{ options: { name: string; value: string; }[]; value: string; onChange: (v: string) => void; }>;

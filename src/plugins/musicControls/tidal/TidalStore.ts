@@ -6,12 +6,11 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import { settings } from "@plugins/musicControls/settings";
 import { SYM_LAZY_CACHED } from "@utils/lazy";
 import { Logger } from "@utils/Logger";
 import { proxyLazyWebpack } from "@webpack";
 import { Flux, FluxDispatcher } from "@webpack/common";
-
-import { settings } from "../settings";
 
 export interface Track {
     id: string;

@@ -6,11 +6,11 @@
  */
 
 import type { Quest } from "@plexcord/discord-types";
+import { initialQuestDataFetched } from "@plugins/questify/state";
+import { pruneIneligibleQueuedAutoCompletes } from "@plugins/questify/utils/completion";
+import { countIncludedUnclaimedQuests, getQuestStatus, isQuestHidden, QuestStatus } from "@plugins/questify/utils/questState";
 import { QuestStore } from "@webpack/common";
 
-import { initialQuestDataFetched } from "../state";
-import { pruneIneligibleQueuedAutoCompletes } from "../utils/completion";
-import { countIncludedUnclaimedQuests, getQuestStatus, isQuestHidden, QuestStatus } from "../utils/questState";
 import { getQuestifySettings } from "./access";
 import { ignoredQuestIDsKey } from "./def";
 import { rerenderQuests } from "./rerender";

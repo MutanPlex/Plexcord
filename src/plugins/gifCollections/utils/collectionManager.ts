@@ -7,10 +7,10 @@
 
 import * as DataStore from "@api/DataStore";
 import { plugin, t } from "@api/i18n";
+import { settings } from "@plugins/gifCollections/settings";
+import type { Collection, Gif } from "@plugins/gifCollections/types";
 import { showToast } from "@webpack/common";
 
-import { settings } from "../settings";
-import type { Collection, Gif } from "../types";
 import { getFormat } from "./getFormat";
 import { logger } from "./misc";
 

@@ -7,11 +7,10 @@
 
 import { Activity } from "@plexcord/discord-types";
 import { ActivityFlags, ActivityType } from "@plexcord/discord-types/enums";
+import { settings } from "@plugins/richPresence/settings";
 import { Logger } from "@utils/Logger";
 import { PluginNative } from "@utils/types";
 import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";
-
-import { settings } from "../settings";
 
 const Native = PlexcordNative.pluginHelpers.RichPresence as PluginNative<typeof import("../native")>;
 const logger = new Logger("RichPresence:GensokyoRadio");

@@ -8,7 +8,7 @@
 import { plugin, t } from "@api/i18n";
 import { normalizeCorsProxyUrl, toProxiedUrl } from "@plugins/fileUpload/constants";
 import { settings } from "@plugins/fileUpload/settings";
-import { fallbackServiceOrder, serviceLabels, ServiceType, ShareXUploaderConfig, UploadResponse } from "@plugins/fileUpload/types";
+import { fallbackServiceOrder, NativeRequestBody, serviceLabels, ServiceType, ShareXUploaderConfig, UploadResponse } from "@plugins/fileUpload/types";
 import { copyToClipboard } from "@utils/clipboard";
 import { insertTextIntoChatInputBox } from "@utils/discord";
 import { Logger } from "@utils/Logger";
@@ -16,7 +16,6 @@ import { PluginNative } from "@utils/types";
 import { chooseFile } from "@utils/web";
 import { showToast } from "@webpack/common";
 
-import { NativeRequestBody } from "../types";
 import { getExtensionFromBytes, getExtensionFromMime, getMimeFromExtension, getUrlExtension } from "./getMediaUrl";
 import { isS3Configured, uploadToS3 } from "./s3";
 import { parseShareXConfig, resolveShareXTemplate } from "./sharex";

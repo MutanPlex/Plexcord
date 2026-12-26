@@ -6,9 +6,9 @@
  */
 
 import type { QuestRewardType, QuestTaskType } from "@plexcord/discord-types/enums";
+import { allQuestRewardTypes, getQuestCombinationKey, getTaskFirstCombinationKey, parseQuestCombinationKey, type QuestCombinationKey, questRewardTypeLabels, questTaskTypeLabels } from "@plugins/questify/settings/def";
 import { useCallback, useMemo } from "@webpack/common";
 
-import { allQuestRewardTypes, getQuestCombinationKey, getTaskFirstCombinationKey, parseQuestCombinationKey, type QuestCombinationKey, questRewardTypeLabels, questTaskTypeLabels } from "../settings/def";
 import type { ManaComboSelectOption, ManaComboSelectProps } from "./shared";
 
 interface CombinationOption extends ManaComboSelectOption {

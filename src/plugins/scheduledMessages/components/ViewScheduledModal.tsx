@@ -9,10 +9,10 @@ import { plugin, t } from "@api/i18n";
 import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { ModalAction, RenderModalProps } from "@plexcord/discord-types";
+import { clearAllScheduledMessages, getChannelDisplayInfo, getScheduledMessages, removeScheduledMessage } from "@plugins/scheduledMessages/utils";
 import { classNameFactory } from "@utils/css";
 import { ChannelStore, closeModal, Modal, openModal, showToast, useState } from "@webpack/common";
 
-import { clearAllScheduledMessages, getChannelDisplayInfo, getScheduledMessages, removeScheduledMessage } from "../utils";
 import { CalendarIcon, TimerIcon } from "./Icons";
 
 const cl = classNameFactory("pc-scheduled-msg-");

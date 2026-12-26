@@ -7,13 +7,12 @@
 
 import { plugin, t } from "@api/i18n";
 import { CloudUploadPlatform } from "@plexcord/discord-types/enums";
+import type { FormFieldOption, FormSubmitExtras, PaletteCommand } from "@plugins/commandPalette/api/types";
+import { fuzzyScore } from "@plugins/commandPalette/search/ranker";
+import { SendIcon } from "@plugins/commandPalette/ui/icons";
 import { openPrivateChannel, sendMessage } from "@utils/discord";
 import { sleep } from "@utils/misc";
 import { ChannelStore, CloudUploader, IconUtils, RelationshipStore, showToast, UserStore } from "@webpack/common";
-
-import type { FormFieldOption, FormSubmitExtras, PaletteCommand } from "../api/types";
-import { fuzzyScore } from "../search/ranker";
-import { SendIcon } from "../ui/icons";
 
 function friendOptions(query: string): FormFieldOption[] {
     const options = RelationshipStore.getFriendIDs()

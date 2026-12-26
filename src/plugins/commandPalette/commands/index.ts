@@ -5,7 +5,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { registerCommands } from "../api/registry";
+import { registerCommands } from "@plugins/commandPalette/api/registry";
+
 import { loadCustomCommands, registerCustomCommands } from "./custom";
 import { discordCommands } from "./discordActions";
 import { navigationCommands } from "./navigation";

@@ -7,16 +7,16 @@
 
 import { plugin, t } from "@api/i18n";
 import type { Quest } from "@plexcord/discord-types";
+import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
+import { defaultQuestTileClaimedColorSetting, defaultQuestTileExpiredColorSetting, defaultQuestTileIgnoredColorSetting, defaultQuestTileUnclaimedColorSetting, type QuestTileColorSetting, type QuestTileGradient } from "@plugins/questify/settings/def";
+import { rerenderQuests } from "@plugins/questify/settings/rerender";
+import { getQuestTileClasses, getQuestTileStyle } from "@plugins/questify/utils/questTiles";
+import { q } from "@plugins/questify/utils/ui";
 import { findComponentByCodeLazy } from "@webpack";
 import { QuestStore, useMemo, useState, useStateFromStores } from "@webpack/common";
 import type { JSX } from "react";
 
 import { enabledOnStartup } from "..";
-import { getQuestifySettings, useQuestifySettings } from "../settings/access";
-import { defaultQuestTileClaimedColorSetting, defaultQuestTileExpiredColorSetting, defaultQuestTileIgnoredColorSetting, defaultQuestTileUnclaimedColorSetting, type QuestTileColorSetting, type QuestTileGradient } from "../settings/def";
-import { rerenderQuests } from "../settings/rerender";
-import { getQuestTileClasses, getQuestTileStyle } from "../utils/questTiles";
-import { q } from "../utils/ui";
 import { ManaButton, type ManaSelectOption, SettingsCard, SettingsColorPicker, SettingsDescription, SettingsHeader, SettingsRow, SettingsRowItem, SettingsSelect, SettingsSubheader } from "./shared";
 
 const QuestTile = findComponentByCodeLazy(".rowIndex,trackGuildAndChannelMetadata") as React.ComponentType<{

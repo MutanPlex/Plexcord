@@ -7,9 +7,8 @@
 
 import { plugin, t } from "@api/i18n";
 import { Button } from "@components/Button";
+import { clearCache, getCacheSize } from "@plugins/voiceMessageTranscriber.desktop/utils/cache";
 import { useEffect, useState } from "@webpack/common";
-
-import { clearCache, getCacheSize } from "../utils/cache";
 
 export function DeleteCacheButton() {
     const [size, setSize] = useState(0);

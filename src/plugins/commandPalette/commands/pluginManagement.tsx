@@ -9,11 +9,10 @@ import { plugin as pluginI18n, t } from "@api/i18n";
 import { isPluginEnabled, pluginRequiresRestart, plugins, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
 import { Settings } from "@api/Settings";
 import { openPluginModal } from "@components/settings/tabs/plugins/PluginModal";
+import type { PaletteCommand, PaletteListItem } from "@plugins/commandPalette/api/types";
+import { GearIcon, PlugIcon } from "@plugins/commandPalette/ui/icons";
 import type { Plugin } from "@utils/types";
 import { showToast } from "@webpack/common";
-
-import type { PaletteCommand, PaletteListItem } from "../api/types";
-import { GearIcon, PlugIcon } from "../ui/icons";
 
 const nameOf = (plugin: Plugin) => typeof plugin.name === "function" ? plugin.name() : plugin.name;
 

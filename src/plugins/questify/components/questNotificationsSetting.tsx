@@ -7,12 +7,12 @@
 
 import { type AudioPlayerInterface, createAudioPlayer, defaultAudioNames } from "@api/AudioPlayer";
 import { plugin, t } from "@api/i18n";
+import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
+import { startAutoFetchingQuests } from "@plugins/questify/settings/fetching";
+import { q } from "@plugins/questify/utils/ui";
 import { useEffect, useMemo, useRef, useState } from "@webpack/common";
 import type { JSX, MouseEvent } from "react";
 
-import { getQuestifySettings, useQuestifySettings } from "../settings/access";
-import { startAutoFetchingQuests } from "../settings/fetching";
-import { q } from "../utils/ui";
 import { ManaSelectFormattedOption, ManaSelectOption, SettingsCard, SettingsDescription, SettingsHeader, SettingsRow, SettingsRowItem, SettingsSelect, SettingsSlider, SettingsSubheader, SettingsSubtleSwitch } from "./shared";
 
 function getQuestFetchIntervalOptions(): ManaSelectOption[] {

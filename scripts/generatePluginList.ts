@@ -17,13 +17,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
+import { PluginTarget, PluginTargets } from "@utils/pluginTargets";
 import { Dirent, readdirSync, readFileSync, writeFileSync } from "fs";
 import { access, readFile } from "fs/promises";
 import { join, sep } from "path";
 import { normalize as posixNormalize, sep as posixSep } from "path/posix";
 import { ArrowFunction, BigIntLiteral, createSourceFile, FunctionExpression, Identifier, isArrayLiteralExpression, isArrowFunction, isAsExpression, isCallExpression, isExportAssignment, isFunctionExpression, isIdentifier, isObjectLiteralExpression, isPropertyAccessExpression, isPropertyAssignment, isSatisfiesExpression, isStringLiteral, isVariableStatement, NamedDeclaration, NodeArray, ObjectLiteralExpression, ScriptTarget, StringLiteral, SyntaxKind } from "typescript";
 
-import { PluginTarget, PluginTargets } from "../src/utils/pluginTargets";
 import { getPluginTarget } from "./utils.mjs";
 
 interface BaseDev {

@@ -6,12 +6,12 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import { deletePreset, movePreset, renamePreset, updatePresetFromCurrent } from "@plugins/profileSets/utils/actions";
+import { PresetSection, type ProfilePresetEx } from "@plugins/profileSets/utils/storage";
 import { classes } from "@utils/misc";
 import { ContextMenuApi, IconUtils, Menu, React, TextInput, UserStore } from "@webpack/common";
 
 import { cl } from "..";
-import { deletePreset, movePreset, renamePreset, updatePresetFromCurrent } from "../utils/actions";
-import { PresetSection, type ProfilePresetEx } from "../utils/storage";
 
 interface PresetListProps {
     presets: ProfilePresetEx[];

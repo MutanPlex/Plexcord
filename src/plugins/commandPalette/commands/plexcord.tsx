@@ -6,9 +6,9 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import type { PaletteCommand } from "@plugins/commandPalette/api/types";
+import { BoltIcon, GearIcon, PaintIcon, RestartIcon } from "@plugins/commandPalette/ui/icons";
 
-import type { PaletteCommand } from "../api/types";
-import { BoltIcon, GearIcon, PaintIcon, RestartIcon } from "../ui/icons";
 import { openSettingsPage } from "./openSettings";
 
 const SECTION = "Plexcord";

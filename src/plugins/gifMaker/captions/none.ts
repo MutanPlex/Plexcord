@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { CaptionDefinition } from "../types";
+import type { CaptionDefinition } from "@plugins/gifMaker/types";
 
 export const noneCaption: CaptionDefinition = {
     type: "none",

@@ -150,7 +150,6 @@ export default definePlugin({
             replacement: [
                 // Every 5 minutes, Discord generates a thumbnail and makes a copy of the stream for it
                 // However, they don't mute it, leading to a loud audio spike every 5 minutes
-                // https://github.com/Plexcord/Vesktop/issues/1355
                 {
                     match: /(\i)\.srcObject=(\i),\1\.play\(\)(?=.{0,50}?\.getContext\("2d"\))/,
                     replace: "$1.muted=true,$&"

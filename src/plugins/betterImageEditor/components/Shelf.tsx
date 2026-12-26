@@ -7,10 +7,9 @@
 
 import { plugin, t } from "@api/i18n";
 import { DeleteIcon, SearchIcon } from "@components/Icons";
+import { Entry, getFile, Group, Kind } from "@plugins/betterImageEditor/library";
 import { classNameFactory } from "@utils/css";
 import { React, useCallback, useEffect, useRef, useState } from "@webpack/common";
-
-import { Entry, getFile, Group, Kind } from "../library";
 
 export const cl = classNameFactory("pc-bie-");
 

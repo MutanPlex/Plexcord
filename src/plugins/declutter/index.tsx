@@ -399,8 +399,9 @@ export default definePlugin({
             // ? Another button tooltips
             find: "#{intl::USER_SETTINGS_WITH_BUILD_OVERRIDE}",
             replacement: {
-                match: /tooltipText:\i,tooltipPositionKey/,
-                replace: "tooltipText:void 0,tooltipPositionKey",
+                // Canary has a ternary followed by tooltipShouldShow, stable a plain variable
+                match: /tooltipText:\i(?:\?\i:\i)?(?=,tooltip(?:ShouldShow:|PositionKey))/,
+                replace: "tooltipText:void 0",
             },
             predicate: () => settings.store.removeButtonTooltips,
         },

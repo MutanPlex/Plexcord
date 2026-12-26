@@ -6,12 +6,12 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
+import { allQuestTaskTypes, type QuestCombinationKey } from "@plugins/questify/settings/def";
+import { validateIgnoredQuests } from "@plugins/questify/settings/ignoredQuests";
 import { useCallback, useEffect, useRef, useState } from "@webpack/common";
 import type { JSX } from "react";
 
-import { getQuestifySettings, useQuestifySettings } from "../settings/access";
-import { allQuestTaskTypes, type QuestCombinationKey } from "../settings/def";
-import { validateIgnoredQuests } from "../settings/ignoredQuests";
 import { useQuestCombinationSelectProps } from "./questCombinationSelect";
 import { SettingsCard, SettingsComboSelect, SettingsDescription, SettingsHeader, SettingsSubheader, SettingsTextInput } from "./shared";
 

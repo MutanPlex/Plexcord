@@ -6,10 +6,10 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import type { PaletteAction } from "@plugins/commandPalette/api/types";
 import { classNameFactory } from "@utils/css";
 import { useEffect, useRef } from "@webpack/common";
 
-import type { PaletteAction } from "../api/types";
 import { PaletteIcon } from "./PaletteIcon";
 
 const cl = classNameFactory("pc-cmdpal-");

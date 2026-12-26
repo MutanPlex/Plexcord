@@ -8,11 +8,10 @@
 import { plugin, t } from "@api/i18n";
 import { getUserSettingLazy } from "@api/UserSettings";
 import type { Theme } from "@plexcord/discord-types";
+import type { PaletteCommand } from "@plugins/commandPalette/api/types";
+import { CircleIcon, HeadphonesIcon, MicIcon, MoonIcon } from "@plugins/commandPalette/ui/icons";
 import { findByCodeLazy } from "@webpack";
 import { showToast, ThemeStore, VoiceActions } from "@webpack/common";
-
-import type { PaletteCommand } from "../api/types";
-import { CircleIcon, HeadphonesIcon, MicIcon, MoonIcon } from "../ui/icons";
 
 const SECTION = "Discord";
 

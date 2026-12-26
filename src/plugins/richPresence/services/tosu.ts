@@ -7,10 +7,9 @@
 
 import { Activity } from "@plexcord/discord-types";
 import { ActivityType } from "@plexcord/discord-types/enums";
+import { settings } from "@plugins/richPresence/settings";
+import { BanchoStatusEnum, GameState, Modes, TosuApi } from "@plugins/richPresence/types/tosu";
 import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";
-
-import { settings } from "../settings";
-import { BanchoStatusEnum, GameState, Modes, TosuApi } from "../types/tosu";
 
 const OSU_APP_ID = "367827983903490050";
 const OSU_STARDARD_SMALL_IMAGE = "373370493127884800";

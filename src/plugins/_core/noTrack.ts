@@ -79,7 +79,8 @@ export default definePlugin({
                     replace: "$&if(!$self.isBadgeEvent($1.event,$1.properties))return false;"
                 },
                 {
-                    match: /function \i\((\i),\i\){(?=let \i=Date\.now\(\))/,
+                    // Canary destructures options first, stable starts with Date.now()
+                    match: /function \i\((\i),\i\){(?=let(?:{requireSingleRequest:| \i=Date\.now\(\)))/,
                     replace: "$&$1=$1.filter(e=>$self.isBadgeEvent(e.type,e.properties));if(!$1.length)return Promise.resolve();"
                 }
             ]

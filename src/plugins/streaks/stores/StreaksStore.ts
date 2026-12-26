@@ -6,11 +6,11 @@
  */
 
 import * as DataStore from "@api/DataStore";
+import { API_URL, LEGACY_DATA_KEY } from "@plugins/streaks/constants";
 import { proxyLazy } from "@utils/lazy";
 import { Logger } from "@utils/Logger";
 import { UserStore, zustandCreate } from "@webpack/common";
 
-import { API_URL, LEGACY_DATA_KEY } from "../constants";
 import { useAuthorizationStore } from "./AuthorizationStore";
 
 const logger = new Logger("Streaks");

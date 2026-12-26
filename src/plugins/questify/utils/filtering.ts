@@ -7,10 +7,10 @@
 
 import type { Quest } from "@plexcord/discord-types";
 import { QuestRewardType, QuestTaskJoinOperator, QuestTaskType } from "@plexcord/discord-types/enums";
+import { autoCompleteQuestTaskTypes, getQuestCombinationKey, parseQuestCombinationKey } from "@plugins/questify/settings/def";
+import { isInjectedDesktopVideoTask } from "@plugins/questify/state";
 import { QuestStore } from "@webpack/common";
 
-import { autoCompleteQuestTaskTypes, getQuestCombinationKey, parseQuestCombinationKey } from "../settings/def";
-import { isInjectedDesktopVideoTask } from "../state";
 import { getQuestAutoCompleteEntry } from "./completion";
 
 const autoCompleteQuestTaskTypeSet = new Set<QuestTaskType>(autoCompleteQuestTaskTypes);

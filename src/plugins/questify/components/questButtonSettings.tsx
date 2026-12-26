@@ -6,13 +6,13 @@
  */
 
 import { plugin, t } from "@api/i18n";
+import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
+import { type QuestButtonAction, type QuestButtonDisplayMode, type QuestButtonIndicatorMode } from "@plugins/questify/settings/def";
+import { startAutoFetchingQuests } from "@plugins/questify/settings/fetching";
+import { canShowBadge, canShowButton, canShowPill } from "@plugins/questify/utils/ui";
 import type { JSX } from "react";
 
 import { enabledOnStartup } from "..";
-import { getQuestifySettings, useQuestifySettings } from "../settings/access";
-import { type QuestButtonAction, type QuestButtonDisplayMode, type QuestButtonIndicatorMode } from "../settings/def";
-import { startAutoFetchingQuests } from "../settings/fetching";
-import { canShowBadge, canShowButton, canShowPill } from "../utils/ui";
 import { DummyQuestButton } from "./questButton";
 import { type ManaSelectOption, SettingsCard, SettingsColorPicker, SettingsDescription, SettingsHeader, SettingsRow, SettingsRowItem, SettingsSelect, SettingsSubheader } from "./shared";
 

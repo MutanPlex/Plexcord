@@ -7,11 +7,11 @@
 
 import { SettingsStore } from "@api/Settings";
 import type { Quest } from "@plexcord/discord-types";
+import { initialQuestDataFetched } from "@plugins/questify/state";
+import { processQuests, stopAutomaticAutoCompletes, stopQuestProcessing } from "@plugins/questify/utils/completion";
+import { QL } from "@plugins/questify/utils/logging";
 import { QuestStore } from "@webpack/common";
 
-import { initialQuestDataFetched } from "../state";
-import { processQuests, stopAutomaticAutoCompletes, stopQuestProcessing } from "../utils/completion";
-import { QL } from "../utils/logging";
 import { getQuestifySettings } from "./access";
 import { startAutoFetchingQuests } from "./fetching";
 

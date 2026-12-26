@@ -11,13 +11,12 @@ import { Heading } from "@components/Heading";
 import { Margins } from "@components/margins";
 import { Text } from "@components/Text";
 import { RenderModalProps } from "@plexcord/discord-types";
+import { settings } from "@plugins/voiceMessageTranscriber.desktop/settings";
+import { decodeAudio, fetchVoiceMessage } from "@plugins/voiceMessageTranscriber.desktop/utils/audio";
+import { cl, formatTranscript } from "@plugins/voiceMessageTranscriber.desktop/utils/misc";
+import { TranscriptionJob, TranscriptionResult } from "@plugins/voiceMessageTranscriber.desktop/utils/worker";
 import { copyToClipboard } from "@utils/clipboard";
 import { Modal, useEffect, useRef, useState } from "@webpack/common";
-
-import { settings } from "../settings";
-import { decodeAudio, fetchVoiceMessage } from "../utils/audio";
-import { cl, formatTranscript } from "../utils/misc";
-import { TranscriptionJob, TranscriptionResult } from "../utils/worker";
 
 export function TranscriptionModal(props: { modalProps: RenderModalProps, src: string, options: { language: string, task: string; }; }) {
     const { modalProps, src, options } = props;
